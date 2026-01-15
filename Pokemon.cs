@@ -46,10 +46,9 @@ class Pokemon{
 
     private Ability TakeAbility(){
         // Choose an ability from the list
-        if(Abilities.Count > 0){
-            return Abilities[0]; // For simplicity, just take the first ability
-        }
-        return null;
+        if(Abilities.Count == 0) throw new Exception ($"{Nickname} doesen't have any abilities!"); 
+        
+        return Abilities[0]; // For simplicity, just take the first ability
     }
 
     public void TakeDamage(int damage){
