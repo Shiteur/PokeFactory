@@ -1,8 +1,6 @@
 class Pokemon{
-    public string Name {get;}
+    public PokemonSpecies Species {get;}
     public string Nickname {get; set;}
-    public PokemonType Type1 {get;}
-    public PokemonType Type2 {get;}
 
     public int Level {get; private set;}
 
@@ -16,39 +14,47 @@ class Pokemon{
     public int Speed {get;}
 
     // Abilities
-    public List<Ability> Abilities {get;}
     public Ability CurrentAbility {get; private set;}
 
-    // Moves
-    public List<Move> Moves {get;}
+    public List<Move> Moves {get; private set;}
+
+
 
     // Constructeur
-    public Pokemon(string name, PokemonType type1, PokemonType type2, int level, int maxPv, int attack, int defense, int speAttack, int speDefense, int speed, List<Ability> abilities, List<Move> moves){
-        Name = name;
-        Nickname = name;
-        Type1 = type1;
-        Type2 = type2;
+    public Pokemon(PokemonSpecies species, int level){
+        Species = species;
+        Nickname = species.Name;
         Level = level;
 
-        MaxPv = maxPv;
-        Pv = maxPv;
-        Attack = attack;
-        Defense = defense;
-        SpeAttack = speAttack;
-        SpeDefense = speDefense;
-        Speed = speed;
+        MaxPv = Species.BaseMaxPv;
+        Pv = MaxPv;
+        Attack = Species.BaseAttack;
+        Defense = Species.BaseDefense;
+        SpeAttack = Species.BaseSpeAttack;
+        SpeDefense = Species.BaseSpeDefense;
+        Speed = Species.BaseSpeed;
 
-        Abilities = abilities;
         CurrentAbility = TakeAbility();
 
-        Moves = moves;
+        Moves = new List<Move>();
     }
 
     private Ability TakeAbility(){
         // Choose an ability from the list
-        if(Abilities.Count == 0) throw new Exception ($"{Nickname} doesen't have any abilities!"); 
-        
-        return Abilities[0]; // For simplicity, just take the first ability
+        if(Species.PossibleAbilities.Count == 0) throw new Exception ($"{Nickname} doesen't have any abilities!"); 
+
+        return Species.PossibleAbilities[0]; // For simplicity, just take the first ability
+    }
+
+    public void LearnMove(Move move){
+        if(Moves.Count >= 4) throw new Exception ($"{Nickname} can't learn more than 4 moves!");
+        Moves.Add(move);
+    }
+
+    public void ReplaceMove(Move oldMOve, Move newMove){
+        if(!Moves.Contains(oldMOve)) throw new Exception ($"{Nickname} doesen't know the move {oldMOve.Name}!");
+        Moves.Remove(oldMOve);
+        Moves.Add(newMove);
     }
 
     public void TakeDamage(int damage){

@@ -1,0 +1,31 @@
+class PokemonSpecies{
+    public string Name {get;}
+    public PokemonType Type1 {get;}
+    public PokemonType Type2 {get;}
+
+    public int BaseMaxPv {get;}
+    public int BaseAttack {get;}
+    public int BaseDefense {get;}
+    public int BaseSpeAttack {get;}
+    public int BaseSpeDefense {get;}
+    public int BaseSpeed {get;}
+
+    public List<Ability> PossibleAbilities {get;}
+    public List<Move> LearnableMoves {get;}
+
+    public PokemonSpecies(string name, PokemonType type1, PokemonType type2, int baseMaxPv, int baseAttack, int baseDefense, int baseSpeAttack, int baseSpeDefense, int baseSpeed, List<Ability> possibleAbilities, List<Move> learnableMoves){
+        Name = name;
+        Type1 = type1;
+        Type2 = type2;
+
+        BaseMaxPv = baseMaxPv;
+        BaseAttack = baseAttack;
+        BaseDefense = baseDefense;
+        BaseSpeAttack = baseSpeAttack;
+        BaseSpeDefense = baseSpeDefense;
+        BaseSpeed = baseSpeed;
+
+        PossibleAbilities = possibleAbilities;
+        LearnableMoves = learnableMoves;
+    }
+}
