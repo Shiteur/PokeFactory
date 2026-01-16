@@ -47,6 +47,7 @@ class SingleBattle {
             // create a struggle move 
         }
         else{
+            attacker.UseMove(move, target);
             if (move.Category == MoveCategory.Status)
             {
                 Console.WriteLine($"{attacker.Nickname} uses {move.Name} on {target.Nickname}! But it has no effect in this simplified version.");
