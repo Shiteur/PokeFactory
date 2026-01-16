@@ -17,9 +17,9 @@ class Move{
         PP = maxPP;
     }
 
-    public bool Use(){
-        if(PP <= 0) return false;
+    public bool HasPP => PP > 0;
+    public void UsePP(){
+        if(PP <= 0) throw new Exception ($"No PP left for move {Name}!");
         PP--;
-        return true;
     }
 }

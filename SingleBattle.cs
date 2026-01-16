@@ -2,6 +2,8 @@ class SingleBattle {
     private Pokemon pokemon1;
     private Pokemon pokemon2;
 
+    private static readonly Random random = new Random();
+
     public SingleBattle (Pokemon p1, Pokemon p2){
         pokemon1 = p1;
         pokemon2 = p2;
@@ -30,21 +32,22 @@ class SingleBattle {
     private Pokemon ChooseFirstActor(){
         if(pokemon1.Speed > pokemon2.Speed) return pokemon1;
         if(pokemon2.Speed > pokemon1.Speed) return pokemon2;
-        return new Random().Next(2) == 0 ? pokemon1 : pokemon2; // Random choice on tie
+        return random.Next(2) == 0 ? pokemon1 : pokemon2; // Random choice on tie
     }
 
     private void AttackTurn(Pokemon attacker, Pokemon target){
         int index=0;
         Move move =attacker.Moves[index++]; // For simplicity, always use the first move
 
-        while (!move.Us() && index < attacker.Moves.Count)
+        while (!move.HasPP && index < attacker.Moves.Count)
         {
             move = attacker.Moves[index++];
         }
 
-        if(!move.Use()){
+        if(!move.HasPP){
             Console.WriteLine($"{attacker.Nickname} has no PP left!");
             // create a struggle move 
+
         }
         else{
             attacker.UseMove(move, target);
@@ -55,6 +58,7 @@ class SingleBattle {
             else{
                 int  damage = CalculateDamage(attacker, target, move);
                 target.TakeDamage(damage);
+                Console.WriteLine($"{target.Nickname} lost {damage} HP! Remaining HP: {target.Pv}/{target.MaxPv}");
             }
         }
     }
@@ -62,14 +66,14 @@ class SingleBattle {
         int attackStat = move.Category == MoveCategory.Physical ? attacker.Attack : attacker.SpeAttack;
         int defenseStat = move.Category == MoveCategory.Physical ? target.Defense : target.SpeDefense;
 
-        int miss = new Random().Next(1, 101);
+        int miss = random.Next(1, 101);
         if(miss > move.Accuracy){
             Console.WriteLine($"{attacker.Nickname}'s {move.Name} missed!");
             return 0;
         }
 
         //Simplifed damage formula
-        return ( ( ( (attacker.Level * 2 /5)+2 ) * move.Power * attackStat / 50) /defenseStat);
+        return Math.Max(1, ( ( ( (attacker.Level * 2 /5)+2 ) * move.Power * attackStat / 50) /defenseStat));
     }
 
     
