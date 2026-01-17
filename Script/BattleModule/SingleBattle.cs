@@ -36,7 +36,7 @@ class SingleBattle {
     }
 
     private void AttackTurn(Pokemon attacker, Pokemon target){
-        Move move = null;
+        Move? move = null;
 
         if(attacker.Moves.Count == 0){
             Console.WriteLine($"{attacker.Nickname} has no moves to use!");
@@ -90,8 +90,8 @@ class SingleBattle {
         return Math.Max(1, (int)Math.Floor(damage));
     }
 
-    public Move GetBestMove(Pokemon attacker, Pokemon target){
-        DamageCalcul bestDamageCalcul = null;
+    public Move? GetBestMove(Pokemon attacker, Pokemon target){
+        DamageCalcul? bestDamageCalcul = null;
 
         foreach(var move in attacker.Moves){
             if(!move.HasPP || move.Category == MoveCategory.Status) continue;
