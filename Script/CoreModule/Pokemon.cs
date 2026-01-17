@@ -78,7 +78,7 @@ class Pokemon{
     }
 
     public void UseMove(Move move, Pokemon target){
-        if(!Moves.Contains(move)) throw new Exception ($"{Nickname} doesen't know the move {move.Name}!");
+        if(!Moves.Contains(move)  && move.Name != "Struggle") throw new Exception ($"{Nickname} doesen't know the move {move.Name}!");
         Console.WriteLine($"{Nickname} uses {move.Name} on {target.Nickname}!");
     }
 }

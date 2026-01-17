@@ -9,6 +9,8 @@ class SingleBattle {
 
     private static readonly Random random = new Random();
 
+    static readonly Move Struggle = new Move("Struggle", PokemonType.Normal, MoveCategory.Physical, 50, 100, int.MaxValue);
+
     public SingleBattle (Pokemon p1, Pokemon p2){
         pokemon1 = p1;
         pokemon2 = p2;
@@ -48,29 +50,45 @@ class SingleBattle {
             return;
         }
 
-        // Select first available move with PP
         move = GetBestMove(attacker, target);
 
         if(move == null){
             Console.WriteLine($"{attacker.Nickname} has no PP left!");
             // create a struggle move 
-
+            move = Struggle;
         }
-        else{
-            attacker.UseMove(move, target);
-            move.UsePP();
-            Console.WriteLine($"{move.Name} has {move.PP}/{move.MaxPP} PP left.");
-            if (move.Category == MoveCategory.Status)
-            {
-                Console.WriteLine($"{attacker.Nickname} uses {move.Name} on {target.Nickname}! But it has no effect in this simplified version.");
-            }
-            else{
-                int  damage = CalculateDamage(attacker, target, move);
-                target.TakeDamage(damage);
-                Console.WriteLine($"{target.Nickname} lost {damage} HP! Remaining HP: {target.Pv}/{target.MaxPv}");
-            }
+        ActiveAttack(attacker, target, move);
+        ExecuteAttack(attacker, target, move);
+    }
+
+    private void ActiveAttack(Pokemon attacker, Pokemon target, Move move){
+        attacker.UseMove(move, target);
+        move.UsePP();
+        Console.WriteLine($"{move.Name} has {move.PP}/{move.MaxPP} PP left.");
+    }
+
+    private void ExecuteAttack(Pokemon attacker, Pokemon target, Move move)
+    {
+        if (move.Category == MoveCategory.Status){
+            ApplyStatusMove(attacker, target, move);
+        }else{
+            ApplyDamageMove(attacker, target, move);
         }
     }
+
+    private void ApplyStatusMove(Pokemon attacker, Pokemon target, Move move)
+    {
+        // Placeholder for status move effects
+        Console.WriteLine($"{attacker.Nickname} uses {move.Name} on {target.Nickname}! But it has no effect in this simplified version.");
+    }
+
+    private void ApplyDamageMove(Pokemon attacker, Pokemon target, Move move)
+    {
+        int  damage = CalculateDamage(attacker, target, move);
+        target.TakeDamage(damage);
+        Console.WriteLine($"{target.Nickname} lost {damage} HP! Remaining HP: {target.Pv}/{target.MaxPv}");
+    }
+
     private int CalculateDamage(Pokemon attacker, Pokemon target, Move move){
         int attackStat = move.Category == MoveCategory.Physical ? attacker.Attack : attacker.SpeAttack;
         int defenseStat = move.Category == MoveCategory.Physical ? target.Defense : target.SpeDefense;
@@ -96,19 +114,17 @@ class SingleBattle {
     }
 
     public Move? GetBestMove(Pokemon attacker, Pokemon target){
-        DamageCalculator? bestDamageCalcul = null;
+        DamageResult? bestDamageCalcul = null;
 
         foreach(var move in attacker.Moves){
             if(!move.HasPP || move.Category == MoveCategory.Status) continue;
 
-            int damage = CalculateDamage(attacker, target, move);
+            int damage = DamageCalculator.CalculateDamage(move, attacker, target);
             if(bestDamageCalcul == null || damage > bestDamageCalcul.damage){
-                bestDamageCalcul = new DamageCalculator(move, damage);
+                bestDamageCalcul = new DamageResult(move, damage);
             }
         }
 
         return bestDamageCalcul?.move;
     }
-
-    
 }
