@@ -36,21 +36,25 @@ class SingleBattle {
     }
 
     private void AttackTurn(Pokemon attacker, Pokemon target){
-        int index=0;
-        Move move =attacker.Moves[index++]; // For simplicity, always use the first move
+        Move move = null;
 
-        while (!move.HasPP && index < attacker.Moves.Count)
-        {
-            move = attacker.Moves[index++];
+        if(attacker.Moves.Count == 0){
+            Console.WriteLine($"{attacker.Nickname} has no moves to use!");
+            return;
         }
 
-        if(!move.HasPP){
+        // Select first available move with PP
+        move = GetBestMove(attacker, target);
+
+        if(move == null){
             Console.WriteLine($"{attacker.Nickname} has no PP left!");
             // create a struggle move 
 
         }
         else{
             attacker.UseMove(move, target);
+            move.UsePP();
+            Console.WriteLine($"{move.Name} has {move.PP}/{move.MaxPP} PP left.");
             if (move.Category == MoveCategory.Status)
             {
                 Console.WriteLine($"{attacker.Nickname} uses {move.Name} on {target.Nickname}! But it has no effect in this simplified version.");
@@ -73,7 +77,27 @@ class SingleBattle {
         }
 
         //Simplifed damage formula
-        return Math.Max(1, ( ( ( (attacker.Level * 2 /5)+2 ) * move.Power * attackStat / 50) /defenseStat));
+        double Stab = attacker.Species.Type1 == move.Type || attacker.Species.Type2 == move.Type ? 1.5 : 1.0;
+        double TypeEffectiveness1 = TypeChart.GetEffectivness(move.Type, target.Species.Type1);
+        double TypeEffectiveness2 = TypeChart.GetEffectivness(move.Type, target.Species.Type2);
+        double damage = ((( ( ( (attacker.Level * 2 /5)+2 ) * move.Power * attackStat / 50) /defenseStat) +2)* random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
+        
+        return Math.Max(1, (int)Math.Floor(damage));
+    }
+
+    public Move GetBestMove(Pokemon attacker, Pokemon target){
+        DamageCalcul bestDamageCalcul = null;
+
+        foreach(var move in attacker.Moves){
+            if(!move.HasPP || move.Category == MoveCategory.Status) continue;
+
+            int damage = CalculateDamage(attacker, target, move);
+            if(bestDamageCalcul == null || damage > bestDamageCalcul.damage){
+                bestDamageCalcul = new DamageCalcul(move, damage);
+            }
+        }
+
+        return bestDamageCalcul?.move;
     }
 
     

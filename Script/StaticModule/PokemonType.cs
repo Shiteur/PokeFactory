@@ -16,7 +16,7 @@ public enum PokemonType{
     Ghost,
     Dragon,
     Steel,
-    Darke,
+    Dark,
     Fairy,
     Stellar,
 }

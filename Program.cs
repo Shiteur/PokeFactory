@@ -1,6 +1,6 @@
-class Game
+﻿class Game
 {
-    static void Main(string[] arg)
+    static void Main()
     {
         
         // Create Abilitys
@@ -27,7 +27,7 @@ class Game
             65,
             45,
             new List<Ability> { overgrow },
-            new List<Move> { tacle, vineWhip });
+            new List<Move> { tacle, vineWhip, bodySlam });
 
         PokemonSpecies charmanderSpecies = new PokemonSpecies(
             "Charmander",
@@ -40,7 +40,7 @@ class Game
             50,
             65,
             new List<Ability> { balze },
-            new List<Move> { tacle, ember });
+            new List<Move> { tacle, ember, bodySlam });
 
         PokemonSpecies squirtleSpecies = new PokemonSpecies(
             "Squirtle",
@@ -53,15 +53,20 @@ class Game
             64,
             43,
             new List<Ability> { torrent },
-            new List<Move> { tacle, waterGun });
+            new List<Move> { tacle, waterGun, bodySlam });
 
         // Create Pokemons
         Pokemon bulbasaur = new Pokemon(bulbasaurSpecies, 5);
         Pokemon charmander = new Pokemon(charmanderSpecies, 5);
         Pokemon squirtle = new Pokemon(squirtleSpecies, 5);
 
-        // Teach MOve to Pokemons
+        // Teach Move to Pokemons
+        bulbasaur.LearnMove(tacle);
+        bulbasaur.LearnMove(vineWhip);
         bulbasaur.LearnMove(bodySlam);
+        squirtle.LearnMove(tacle);
+        squirtle.LearnMove(waterGun);
+        squirtle.LearnMove(bodySlam);
 
         // Start a Battle
         SingleBattle battle = new SingleBattle(bulbasaur, squirtle);

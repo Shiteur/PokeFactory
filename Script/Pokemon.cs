@@ -7,11 +7,13 @@ class Pokemon{
     // Stats
     public int MaxPv {get; private set;}
     public int Pv {get; private set;}
-    public int Attack {get;}
-    public int Defense {get;}
-    public int SpeAttack {get;}
-    public int SpeDefense {get;}
-    public int Speed {get;}
+    public int Attack {get;  private set;}
+    public int Defense {get; private set;}
+    public int SpeAttack {get; private set;}
+    public int SpeDefense {get; private set;}
+    public int Speed {get; private set;}
+    public StatBlock IVs {get;}
+    public StatBlock EVs {get;}
 
     // Abilities
     public Ability CurrentAbility {get; private set;}
@@ -26,17 +28,24 @@ class Pokemon{
         Nickname = species.Name;
         Level = level;
 
-        MaxPv = Species.BaseMaxPv;
+        IVs = StatGenerator.RandomIVs();
+        EVs = StatGenerator.EmptyEVs(); // All EVs start at 0
+        CalculateStats();
         Pv = MaxPv;
-        Attack = Species.BaseAttack;
-        Defense = Species.BaseDefense;
-        SpeAttack = Species.BaseSpeAttack;
-        SpeDefense = Species.BaseSpeDefense;
-        Speed = Species.BaseSpeed;
 
         CurrentAbility = TakeAbility();
 
         Moves = new List<Move>();
+    }
+
+    public void CalculateStats()
+    {
+        MaxPv = ((IVs.HP + 2* Species.BaseMaxPv + (EVs.HP/4))* Level/100 )+ Level +10;
+        Attack = ((IVs.Attack + 2* Species.BaseAttack + (EVs.Attack/4)) * Level/100)+5;
+        Defense = ((IVs.Defense + 2* Species.BaseDefense + (EVs.Defense/4)) * Level/100)+5;
+        SpeAttack = ((IVs.SpecialAttack + 2* Species.BaseSpeAttack + (EVs.SpecialAttack/4)) * Level/100)+5;
+        SpeDefense = ((IVs.SpecialDefense + 2* Species.BaseSpeDefense + (EVs.SpecialDefense/4)) * Level/100)+5;
+        Speed = ((IVs.Speed + 2* Species.BaseSpeed + (EVs.Speed/4)) * Level/100)+5;
     }
 
     private Ability TakeAbility(){
@@ -48,12 +57,14 @@ class Pokemon{
 
     public void LearnMove(Move move){
         if(Moves.Count >= 4) throw new Exception ($"{Nickname} can't learn more than 4 moves!");
+        if(!Species.LearnableMoves.Contains(move)) throw new Exception ($"{Nickname} can't learn the move {move.Name}!");
         Moves.Add(move);
     }
 
-    public void ReplaceMove(Move oldMOve, Move newMove){
-        if(!Moves.Contains(oldMOve)) throw new Exception ($"{Nickname} doesen't know the move {oldMOve.Name}!");
-        Moves.Remove(oldMOve);
+    public void ReplaceMove(Move oldMove, Move newMove){
+        if(!Moves.Contains(oldMove)) throw new Exception ($"{Nickname} doesen't know the move {oldMove.Name}!");
+        if(!Species.LearnableMoves.Contains(newMove)) throw new Exception ($"{Nickname} can't learn the move {newMove.Name}!");
+        Moves.Remove(oldMove);
         Moves.Add(newMove);
     }
 
