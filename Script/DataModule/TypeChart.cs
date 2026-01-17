@@ -1,3 +1,5 @@
+using PokemonGame.CoreModule;
+namespace PokemonGame.DataModule;
 static class TypeChart
 {
     private static readonly Dictionary<(PokemonType, PokemonType), double> _chart = new(){

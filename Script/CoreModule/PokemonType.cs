@@ -1,3 +1,5 @@
+namespace PokemonGame.CoreModule;
+
 public enum PokemonType{
     None,
     Normal,

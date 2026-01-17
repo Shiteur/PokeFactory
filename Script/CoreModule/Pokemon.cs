@@ -1,3 +1,6 @@
+using PokemonGame.DataModule;
+
+namespace PokemonGame.CoreModule;
 class Pokemon{
     public PokemonSpecies Species {get;}
     public string Nickname {get; set;}

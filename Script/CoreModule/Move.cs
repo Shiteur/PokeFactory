@@ -1,3 +1,4 @@
+namespace PokemonGame.CoreModule;
 class Move{
     public string Name {get;}
     public PokemonType Type {get;}

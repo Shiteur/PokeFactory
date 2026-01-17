@@ -1,3 +1,8 @@
+using PokemonGame.CoreModule;
+using PokemonGame.DataModule;
+using PokemonGame.FightModule;
+
+namespace PokemonGame.BattleModule;
 class SingleBattle {
     private Pokemon pokemon1;
     private Pokemon pokemon2;
@@ -91,14 +96,14 @@ class SingleBattle {
     }
 
     public Move? GetBestMove(Pokemon attacker, Pokemon target){
-        DamageCalcul? bestDamageCalcul = null;
+        DamageCalculator? bestDamageCalcul = null;
 
         foreach(var move in attacker.Moves){
             if(!move.HasPP || move.Category == MoveCategory.Status) continue;
 
             int damage = CalculateDamage(attacker, target, move);
             if(bestDamageCalcul == null || damage > bestDamageCalcul.damage){
-                bestDamageCalcul = new DamageCalcul(move, damage);
+                bestDamageCalcul = new DamageCalculator(move, damage);
             }
         }
 
