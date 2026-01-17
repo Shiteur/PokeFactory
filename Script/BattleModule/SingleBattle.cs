@@ -80,7 +80,12 @@ class SingleBattle {
         double Stab = attacker.Species.Type1 == move.Type || attacker.Species.Type2 == move.Type ? 1.5 : 1.0;
         double TypeEffectiveness1 = TypeChart.GetEffectivness(move.Type, target.Species.Type1);
         double TypeEffectiveness2 = TypeChart.GetEffectivness(move.Type, target.Species.Type2);
-        double damage = ((( ( ( (attacker.Level * 2 /5)+2 ) * move.Power * attackStat / 50) /defenseStat) +2)* random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
+        bool isCritical = CriticalHit.IsCritical();
+        double criticalMultiplier = isCritical ? 1.5 : 1.0;
+        if(isCritical){
+            Console.WriteLine("A critical hit!");
+        }
+        double damage = ((( ( ( (attacker.Level * 2 /5)+2 ) * move.Power * attackStat / 50) /defenseStat) +2)* criticalMultiplier * random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
         
         return Math.Max(1, (int)Math.Floor(damage));
     }
