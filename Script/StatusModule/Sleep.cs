@@ -4,17 +4,10 @@ namespace PokemonGame.StatusModule;
 class Sleep : StatusPrototype
 {
     public override string Name => "Sleep";
-    public int sleepTurns;
-    public Sleep(Move move, Pokemon pokemon)
+    public int sleepTurns {get; private set;}
+    public Sleep(int turns)
     {
-        if (move.Name == "Rest" && pokemon.CurrentAbility.Name == "Early Bird")
-            sleepTurns = 1; // Early Bird halves sleep duration when using Rest
-        else if (move.Name == "Rest")
-            sleepTurns = 2; // Rest causes 2 turns of sleep
-        else if (pokemon.CurrentAbility.Name == "Early Bird")
-            sleepTurns = new Random().Next(1, 4); // 1 to 3 turns of sleep
-        else 
-            sleepTurns = new Random().Next(1, 7); // 1 to 6 turns of sleep
+       sleepTurns = turns;
     }
     public override bool CanAct(Pokemon pokemon)
     {
@@ -30,5 +23,9 @@ class Sleep : StatusPrototype
     {
         if (sleepTurns > 0)
             sleepTurns--;
+    }
+    public void ReduceDuration(double factor)
+    {
+        sleepTurns = Math.Max(1, (int)Math.Ceiling(sleepTurns * factor));
     }
 }
