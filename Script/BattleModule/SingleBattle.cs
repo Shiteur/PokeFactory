@@ -1,6 +1,7 @@
 using PokemonGame.CoreModule;
 using PokemonGame.DataModule;
 using PokemonGame.FightModule;
+using PokemonGame.StatsModule;
 
 namespace PokemonGame.BattleModule;
 class SingleBattle {
@@ -90,11 +91,12 @@ class SingleBattle {
     }
 
     private int CalculateDamage(Pokemon attacker, Pokemon target, Move move){
-        int attackStat = move.Category == MoveCategory.Physical ? attacker.Attack : attacker.SpeAttack;
-        int defenseStat = move.Category == MoveCategory.Physical ? target.Defense : target.SpeDefense;
+        int attackStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(attacker.Attack * StatBattleMultiplier.Get(attacker.BattleStats.AttackStage)) : (int)Math.Floor(attacker.SpeAttack * StatBattleMultiplier.Get(attacker.BattleStats.SpeAttackStage));
+        int defenseStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(target.Defense * StatBattleMultiplier.Get(target.BattleStats.DefenseStage)) : (int)Math.Floor(target.SpeDefense * StatBattleMultiplier.Get(target.BattleStats.SpeDefenseStage));
 
         int miss = random.Next(1, 101);
-        if(miss > move.Accuracy){
+        int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.AccuracyStage)  / StatBattleMultiplier.Get(target.BattleStats.EvasionStage)  );
+        if(miss > accuracy){
             Console.WriteLine($"{attacker.Nickname}'s {move.Name} missed!");
             return 0;
         }

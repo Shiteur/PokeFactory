@@ -1,11 +1,12 @@
 using PokemonGame.DataModule;
 using PokemonGame.CoreModule;
+using PokemonGame.StatsModule;
 namespace PokemonGame.FightModule;
 static class DamageCalculator
 {
     public static int CalculateDamage(Move move,Pokemon attacker, Pokemon target){
-        int attackStat = move.Category == MoveCategory.Physical ? attacker.Attack : attacker.SpeAttack;
-        int defenseStat = move.Category == MoveCategory.Physical ? target.Defense : target.SpeDefense;
+        int attackStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(attacker.Attack * StatBattleMultiplier.Get(attacker.BattleStats.AttackStage)) : (int)Math.Floor(attacker.SpeAttack * StatBattleMultiplier.Get(attacker.BattleStats.SpeAttackStage));
+        int defenseStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(target.Defense * StatBattleMultiplier.Get(target.BattleStats.DefenseStage)) : (int)Math.Floor(target.SpeDefense * StatBattleMultiplier.Get(target.BattleStats.SpeDefenseStage));
 
         //Simplifed damage formula
         double Stab = attacker.Species.Type1 == move.Type || attacker.Species.Type2 == move.Type ? 1.5 : 1.0;

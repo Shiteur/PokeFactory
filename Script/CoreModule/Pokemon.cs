@@ -1,4 +1,5 @@
 using PokemonGame.DataModule;
+using PokemonGame.StatsModule;
 
 namespace PokemonGame.CoreModule;
 class Pokemon{
@@ -6,6 +7,8 @@ class Pokemon{
     public string Nickname {get; set;}
 
     public int Level {get; private set;}
+
+    public Nature Nature {get;}
 
     // Stats
     public int MaxPv {get; private set;}
@@ -17,6 +20,8 @@ class Pokemon{
     public int Speed {get; private set;}
     public StatBlock IVs {get;}
     public StatBlock EVs {get;}
+
+    public BattleStats BattleStats {get;}
 
     // Abilities
     public Ability CurrentAbility {get; private set;}
@@ -30,9 +35,11 @@ class Pokemon{
         Species = species;
         Nickname = species.Name;
         Level = level;
+        Nature = NatureDatabase.GetRondomNature();
 
         IVs = StatGenerator.RandomIVs();
         EVs = StatGenerator.EmptyEVs(); // All EVs start at 0
+        BattleStats = new BattleStats();
         CalculateStats();
         Pv = MaxPv;
 
@@ -44,11 +51,11 @@ class Pokemon{
     public void CalculateStats()
     {
         MaxPv = ((IVs.HP + 2* Species.BaseMaxPv + (EVs.HP/4))* Level/100 )+ Level +10;
-        Attack = ((IVs.Attack + 2* Species.BaseAttack + (EVs.Attack/4)) * Level/100)+5;
-        Defense = ((IVs.Defense + 2* Species.BaseDefense + (EVs.Defense/4)) * Level/100)+5;
-        SpeAttack = ((IVs.SpecialAttack + 2* Species.BaseSpeAttack + (EVs.SpecialAttack/4)) * Level/100)+5;
-        SpeDefense = ((IVs.SpecialDefense + 2* Species.BaseSpeDefense + (EVs.SpecialDefense/4)) * Level/100)+5;
-        Speed = ((IVs.Speed + 2* Species.BaseSpeed + (EVs.Speed/4)) * Level/100)+5;
+        Attack = (int)Math.Floor((((IVs.Attack + 2* Species.BaseAttack + (EVs.Attack/4)) * Level/100)+5)* Nature.GetStatModifier(StatsModule.StatNatureType.Attack));
+        Defense = (int)Math.Floor((((IVs.Defense + 2* Species.BaseDefense + (EVs.Defense/4)) * Level/100)+5)* Nature.GetStatModifier(StatsModule.StatNatureType.Defense));
+        SpeAttack = (int)Math.Floor((((IVs.SpecialAttack + 2* Species.BaseSpeAttack + (EVs.SpecialAttack/4)) * Level/100)+5)* Nature.GetStatModifier(StatsModule.StatNatureType.SpeAttack));
+        SpeDefense = (int)Math.Floor((((IVs.SpecialDefense + 2* Species.BaseSpeDefense + (EVs.SpecialDefense/4)) * Level/100)+5)* Nature.GetStatModifier(StatsModule.StatNatureType.SpeDefense));
+        Speed = (int)Math.Floor((((IVs.Speed + 2* Species.BaseSpeed + (EVs.Speed/4)) * Level/100)+5)* Nature.GetStatModifier(StatsModule.StatNatureType.Speed));
     }
 
     private Ability TakeAbility(){
