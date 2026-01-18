@@ -1,6 +1,7 @@
 ﻿using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 using PokemonGame.DataModule;
+using PokemonGame.AbilityModule;
 
 class Game
 {
@@ -8,9 +9,9 @@ class Game
     {
         
         // Create Abilities
-        Ability overgrow = new Ability("Overgrow", "Powers up Grass-type moves when the Pokémon is in trouble.");
-        Ability blaze = new Ability("Blaze", "Powers up Fire-type moves when the Pokémon is in trouble.");
-        Ability torrent = new Ability("Torrent", "Powers up Water-type moves when the Pokémon is in trouble.");
+        Ability overgrow = new Overgrow();
+        Ability blaze = new Blaze();
+        Ability torrent = new Torrent();
        
         // Create Moves
         Move tackle = new Move("Tackle", PokemonType.Normal, MoveCategory.Physical, 40, 100, 35);

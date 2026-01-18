@@ -93,6 +93,7 @@ class SingleBattle {
     private int CalculateDamage(Pokemon attacker, Pokemon target, Move move){
         int attackStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(attacker.Attack * StatBattleMultiplier.Get(attacker.BattleStats.AttackStage)) : (int)Math.Floor(attacker.SpeAttack * StatBattleMultiplier.Get(attacker.BattleStats.SpeAttackStage));
         int defenseStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(target.Defense * StatBattleMultiplier.Get(target.BattleStats.DefenseStage)) : (int)Math.Floor(target.SpeDefense * StatBattleMultiplier.Get(target.BattleStats.SpeDefenseStage));
+        int power = (int)(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target)); 
 
         int miss = random.Next(1, 101);
         int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.AccuracyStage)  / StatBattleMultiplier.Get(target.BattleStats.EvasionStage)  );
@@ -110,7 +111,7 @@ class SingleBattle {
         if(isCritical){
             Console.WriteLine("A critical hit!");
         }
-        double damage = ((( ( ( (attacker.Level * 2 /5)+2 ) * move.Power * attackStat / 50) /defenseStat) +2)* criticalMultiplier * random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
+        double damage = ((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat) +2)* criticalMultiplier * random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
         
         return Math.Max(1, (int)Math.Floor(damage));
     }

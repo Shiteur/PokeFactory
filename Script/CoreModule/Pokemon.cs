@@ -1,5 +1,6 @@
 using PokemonGame.DataModule;
 using PokemonGame.StatsModule;
+using PokemonGame.AbilityModule;
 
 namespace PokemonGame.CoreModule;
 class Pokemon{

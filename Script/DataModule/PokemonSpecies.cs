@@ -1,4 +1,6 @@
 using PokemonGame.CoreModule;
+using PokemonGame.AbilityModule;
+
 namespace PokemonGame.DataModule;
 class PokemonSpecies{
     public string Name {get;}

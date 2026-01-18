@@ -4,7 +4,7 @@ namespace PokemonGame.StatusModule;
 class Sleep : StatusPrototype
 {
     public override string Name => "Sleep";
-    private int sleepTurns;
+    public int sleepTurns;
     public Sleep(Move move, Pokemon pokemon)
     {
         if (move.Name == "Rest" && pokemon.CurrentAbility.Name == "Early Bird")

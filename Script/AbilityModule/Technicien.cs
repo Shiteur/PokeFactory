@@ -1,0 +1,12 @@
+using PokemonGame.CoreModule;
+
+namespace PokemonGame.AbilityModule;
+class Technician : Ability
+{
+    public Technician() : base("Technician", "Boosts the power of weaker moves."){}
+
+    public override double ModifyDamage(Move move , Pokemon attacker, Pokemon target)
+    {
+        return move.Power <= 60 ? 1.5 : 1.0;
+    }
+}
