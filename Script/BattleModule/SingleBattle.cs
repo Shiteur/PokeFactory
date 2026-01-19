@@ -38,8 +38,10 @@ class SingleBattle {
     }
 
     private Pokemon ChooseFirstActor(){
-        if(pokemon1.Speed > pokemon2.Speed) return pokemon1;
-        if(pokemon2.Speed > pokemon1.Speed) return pokemon2;
+        int Pokmeon1Speed = (int)Math.Floor(pokemon1.Speed * StatBattleMultiplier.Get(pokemon1.BattleStats.SpeedStage));
+        int Pokmeon2Speed = (int)Math.Floor(pokemon2.Speed * StatBattleMultiplier.Get(pokemon2.BattleStats.SpeedStage));
+        if(Pokmeon1Speed > Pokmeon2Speed) return pokemon1;
+        if(Pokmeon2Speed > Pokmeon1Speed) return pokemon2;
         return random.Next(2) == 0 ? pokemon1 : pokemon2; // Random choice on tie
     }
 

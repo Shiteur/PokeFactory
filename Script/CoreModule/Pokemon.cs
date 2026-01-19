@@ -1,6 +1,7 @@
 using PokemonGame.DataModule;
 using PokemonGame.StatsModule;
 using PokemonGame.AbilityModule;
+using PokemonGame.StatusModule;
 
 namespace PokemonGame.CoreModule;
 class Pokemon{
@@ -23,6 +24,7 @@ class Pokemon{
     public StatBlock EVs {get;}
 
     public BattleStats BattleStats {get;}
+    public StatusPrototype? CurrentStatus {get; set;}
 
     // Abilities
     public Ability CurrentAbility {get; private set;}
@@ -45,6 +47,7 @@ class Pokemon{
         Pv = MaxPv;
 
         CurrentAbility = TakeAbility();
+        CurrentStatus = null;
 
         Moves = new List<Move>();
     }
@@ -64,6 +67,12 @@ class Pokemon{
         if(Species.PossibleAbilities.Count == 0) throw new Exception ($"{Nickname} doesen't have any abilities!"); 
 
         return Species.PossibleAbilities[0]; // For simplicity, just take the first ability
+    }
+
+    public void ApplyStatus(StatusPrototype status)
+    {
+        CurrentStatus = status;
+        CurrentAbility?.OnStatusApplied(this, status);
     }
 
     public void LearnMove(Move move){

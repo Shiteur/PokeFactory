@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.StatusModule;
 
 namespace PokemonGame.AbilityModule;
 abstract class Ability{
@@ -11,4 +12,6 @@ abstract class Ability{
     }
 
     public virtual double ModifyDamage(Move move , Pokemon attacker, Pokemon target) => 1.0;
+    public virtual void OnStatusApplied(Pokemon pokemon, StatusPrototype status) {}
+    public virtual bool PreventStatus(StatusPrototype status) => false;
 }
