@@ -24,7 +24,7 @@ class Pokemon{
     public StatBlock EVs {get;}
 
     public BattleStats BattleStats {get;}
-    public StatusPrototype? CurrentStatus {get; set;}
+    public StatusPrototype? CurrentStatus {get; private set;}
 
     // Abilities
     public Ability CurrentAbility {get; private set;}
@@ -71,8 +71,41 @@ class Pokemon{
 
     public void ApplyStatus(StatusPrototype status)
     {
+        if(CurrentStatus != null)
+        {
+            Console.WriteLine($"{Nickname} is already affected by {CurrentStatus.Name}!");
+            return;
+        }
+
         CurrentStatus = status;
         CurrentAbility?.OnStatusApplied(this, status);
+    }
+
+    public bool CanAct()
+    {
+        if(CurrentStatus == null) return true;
+        if(CurrentStatus.IsFinished) CureStatus();
+        return CurrentStatus.CanAct(this);
+    }
+    public void CureStatus()
+    {
+        if(CurrentStatus == null) return;
+        Console.WriteLine($"{Nickname} is cured of {CurrentStatus.Name}.");
+        CurrentStatus = null;
+    }
+    public void OnTurnStart()
+    {
+        CurrentStatus?.OnTurnStart(this);
+    }
+    public void OnTurnEnd()
+    {
+        CurrentStatus?.OnTurnEnd(this);
+        if (CurrentStatus?.IsFinished == true) CureStatus();
+    }
+
+    public void CureStatusWithMethod()
+    {
+        if(CurrentStatus?.CanBeCured == true) CureStatus();
     }
 
     public void LearnMove(Move move){

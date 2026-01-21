@@ -4,28 +4,28 @@ namespace PokemonGame.StatusModule;
 class Sleep : StatusPrototype
 {
     public override string Name => "Sleep";
-    public int sleepTurns {get; private set;}
+    private int sleepTurns;
     public Sleep(int turns)
     {
        sleepTurns = turns;
     }
-    public override bool CanAct(Pokemon pokemon)
+    public override void OnTurnStart(Pokemon pokemon)
     {
         if (sleepTurns > 0)
         {
             Console.WriteLine($"{pokemon.Nickname} is asleep and can't move!");
-            return false;
+            
         }
         Console.WriteLine($"{pokemon.Nickname} woke up!");
-        return true;
     }
+    public override bool CanAct(Pokemon pokemon) => sleepTurns <= 0;
     public override void OnTurnEnd(Pokemon pokemon)
     {
-        if (sleepTurns > 0)
-            sleepTurns--;
+        sleepTurns--;
     }
+    public override bool IsFinished => sleepTurns <= 0;
     public void ReduceDuration(double factor)
     {
-        sleepTurns = Math.Max(1, (int)Math.Ceiling(sleepTurns * factor));
+        sleepTurns = Math.Max(2, (int)Math.Ceiling(sleepTurns * factor));
     }
 }
