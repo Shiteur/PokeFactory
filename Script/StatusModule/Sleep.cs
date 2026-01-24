@@ -4,6 +4,7 @@ namespace PokemonGame.StatusModule;
 class Sleep : StatusPrototype
 {
     public override string Name => "Sleep";
+    public override StatusPrototype Clone() => new Sleep(sleepTurns);
     private int sleepTurns;
     public Sleep(int turns)
     {
@@ -19,11 +20,14 @@ class Sleep : StatusPrototype
         Console.WriteLine($"{pokemon.Nickname} woke up!");
     }
     public override bool CanAct(Pokemon pokemon) => sleepTurns <= 0;
+    public override bool isSynchronizable => false;
     public override void OnTurnEnd(Pokemon pokemon)
     {
         sleepTurns--;
     }
     public override bool IsFinished => sleepTurns <= 0;
+
+    public override bool CanReplace(StatusPrototype? currentStatus) => true;
     public void ReduceDuration(double factor)
     {
         sleepTurns = Math.Max(2, (int)Math.Ceiling(sleepTurns * factor));

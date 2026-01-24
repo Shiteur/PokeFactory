@@ -69,33 +69,43 @@ class Pokemon{
         return Species.PossibleAbilities[0]; // For simplicity, just take the first ability
     }
 
-    public void ApplyStatus(StatusPrototype status)
+    public bool TryApplyStatus(StatusPrototype newStatus, bool force = false, Pokemon? source = null)
     {
-        if(CurrentStatus != null)
-        {
-            Console.WriteLine($"{Nickname} is already affected by {CurrentStatus.Name}!");
-            return;
-        }
+        if(CurrentAbility?.PreventStatus(newStatus) == true) return false;
 
-        CurrentStatus = status;
-        CurrentAbility?.OnStatusApplied(this, status);
+        if (CurrentStatus != null)
+        {
+            if (!force && !newStatus.CanReplace(CurrentStatus))
+            {
+                Console.WriteLine($"{Nickname} is already affected by {CurrentStatus.Name} and cannot be affected by {newStatus.Name}.");
+                return false;
+            }
+            CurrentStatus.OnRemove(this);
+        }
+        CurrentStatus = newStatus;
+        CurrentStatus.OnApply(this);
+        CurrentAbility?.OnStatusApplied(this, newStatus, source);
+
+        Console.WriteLine($"{Nickname} is now affected by {newStatus.Name}.");
+        return true;
     }
 
     public bool CanAct()
     {
         if(CurrentStatus == null) return true;
-        if(CurrentStatus.IsFinished) CureStatus();
         return CurrentStatus.CanAct(this);
     }
     public void CureStatus()
     {
         if(CurrentStatus == null) return;
+        CurrentStatus.OnRemove(this);
         Console.WriteLine($"{Nickname} is cured of {CurrentStatus.Name}.");
         CurrentStatus = null;
     }
     public void OnTurnStart()
     {
         CurrentStatus?.OnTurnStart(this);
+        if(CurrentStatus?.IsFinished == true) CureStatus();
     }
     public void OnTurnEnd()
     {

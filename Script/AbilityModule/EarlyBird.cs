@@ -5,7 +5,7 @@ namespace PokemonGame.AbilityModule;
 class EarlyBird : Ability {
     public EarlyBird() : base("Early Bird", "") {}
 
-    public override void OnStatusApplied(Pokemon pokemon, StatusPrototype status)
+    public override void OnStatusApplied(Pokemon pokemon, StatusPrototype status, Pokemon? source)
     {
         if( status is Sleep sleep)
         {

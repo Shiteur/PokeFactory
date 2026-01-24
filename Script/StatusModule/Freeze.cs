@@ -4,9 +4,11 @@ namespace PokemonGame.StatusModule;
 class Freeze : StatusPrototype
 {
     public override string Name => "Freeze";
+    public override StatusPrototype Clone() => new Freeze();
 
     private static readonly Random random = new Random();
     private bool thawed = false;
+    public override bool isSynchronizable => false;
     public override void OnTurnStart(Pokemon pokemon)
     {
         if(random.Next(100) < 20)

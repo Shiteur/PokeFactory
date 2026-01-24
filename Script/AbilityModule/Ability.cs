@@ -12,6 +12,8 @@ abstract class Ability{
     }
 
     public virtual double ModifyDamage(Move move , Pokemon attacker, Pokemon target) => 1.0;
-    public virtual void OnStatusApplied(Pokemon pokemon, StatusPrototype status) {}
+    public virtual void OnStatusApplied(Pokemon pokemon, StatusPrototype status, Pokemon? source) {}
     public virtual bool PreventStatus(StatusPrototype status) => false;
+    public virtual void OnTurnStart(Pokemon pokemon) {}
+    public virtual void OnTurnEnd(Pokemon pokemon) {}
 }
