@@ -13,4 +13,8 @@ class BadlyPoisoned : StatusPrototype
         Console.WriteLine($"{pokemon.Nickname} is hurt by badly poison and loses {damage} HP!");
         turnCount++;
     }
+    public override void OnSwitchIn(Pokemon pokemon)
+    {
+        turnCount = 1;
+    }
 }

@@ -17,4 +17,5 @@ abstract class StatusPrototype
 
     public virtual void OnApply(Pokemon pokemon){}
     public virtual void OnRemove(Pokemon pokemon){}
+    public virtual void OnSwitchIn(Pokemon pokemon){}
 }
