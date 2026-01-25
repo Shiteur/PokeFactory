@@ -8,10 +8,10 @@ class BadlyPoisoned : StatusPrototype
     private int turnCount = 1;
     public override void OnTurnEnd(Pokemon pokemon)
     {
-        int damage  = pokemon.MaxPv / 16 * turnCount;
+        int damage  = Math.Max(1, pokemon.MaxPv * turnCount / 16);
         pokemon.TakeDamage(damage);
         Console.WriteLine($"{pokemon.Nickname} is hurt by badly poison and loses {damage} HP!");
-        turnCount++;
+        turnCount = Math.Min(turnCount + 1, 16);
     }
     public override void OnSwitchIn(Pokemon pokemon)
     {
