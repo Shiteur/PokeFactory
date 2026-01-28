@@ -1,14 +1,18 @@
-namespace PokemonGame.CoreModule;
+using PokemonGame.CoreModule;
+namespace PokemonGame.MoveModule;
 class Move{
     public string Name {get;}
-    public PokemonType Type {get;}
+    public IReadOnlyList<PokemonType> Type {get;}
     public MoveCategory Category {get;}
     public int Power {get;}
     public int Accuracy {get;}
     public int PP {get; private set;}
     public int MaxPP {get;}
 
-    public Move(string name, PokemonType type, MoveCategory category, int power, int accuracy, int maxPP){
+    public MoveTarget Target {get;}
+    public List<IMoveEffect> Effects {get;}
+
+    public Move(string name, IReadOnlyList<PokemonType> type, MoveCategory category, int power, int accuracy, int maxPP, MoveTarget target, IEnumerable<IMoveEffect> effects){
         Name = name;
         Type = type;
         Category = category;
@@ -16,6 +20,8 @@ class Move{
         Accuracy = accuracy;
         MaxPP = maxPP;
         PP = maxPP;
+        Target = target;
+        Effects = effects.ToList();
     }
 
     public bool HasPP => PP > 0;

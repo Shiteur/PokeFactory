@@ -1,5 +1,6 @@
 using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
+using PokemonGame.MoveModule;
 
 namespace PokemonGame.AbilityModule;
 abstract class Ability{

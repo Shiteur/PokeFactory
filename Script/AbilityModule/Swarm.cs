@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.MoveModule;
 
 namespace PokemonGame.AbilityModule;
 class Swarm : Ability
@@ -7,6 +8,13 @@ class Swarm : Ability
 
     public override double ModifyDamage(Move move , Pokemon attacker, Pokemon target)
     {
-        return move.Type == PokemonType.Bug && attacker.Pv <= attacker.MaxPv / 3 ? 1.5 : 1.0;
+        foreach(var moveType in move.Type)
+        {
+            if(moveType == PokemonType.Bug)
+            {
+                return attacker.Pv <= attacker.MaxPv / 3 ? 1.5 : 1.0;
+            }
+        }
+        return 1.0;
     }
 }

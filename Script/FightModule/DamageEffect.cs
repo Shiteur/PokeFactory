@@ -1,0 +1,15 @@
+using PokemonGame.CoreModule;
+using PokemonGame.MoveModule;
+
+namespace PokemonGame.FightModule;
+class DamageEffect : IMoveEffect
+{
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move)
+    {
+        foreach (var target in targets)
+        {
+            int damage = DamageCalculator.CalculateDamage(move, user, target);
+            target.TakeDamage(damage);
+        }
+    }
+}

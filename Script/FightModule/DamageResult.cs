@@ -1,4 +1,4 @@
-using PokemonGame.CoreModule;
+using PokemonGame.MoveModule;
 namespace PokemonGame.FightModule;
 class DamageResult
 {

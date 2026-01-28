@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.MoveModule;
 
 namespace PokemonGame.AbilityModule;
 class Blaze : Ability
@@ -7,6 +8,13 @@ class Blaze : Ability
 
     public override double ModifyDamage(Move move , Pokemon attacker, Pokemon target)
     {
-        return move.Type == PokemonType.Fire && attacker.Pv <= attacker.MaxPv / 3 ? 1.5 : 1.0;
+        foreach(var moveType in move.Type)
+        {
+            if(moveType == PokemonType.Fire)
+            {
+                return attacker.Pv <= attacker.MaxPv / 3 ? 1.5 : 1.0;
+            }
+        }
+        return 1.0;
     }
 }

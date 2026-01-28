@@ -2,6 +2,7 @@ using PokemonGame.CoreModule;
 using PokemonGame.DataModule;
 using PokemonGame.FightModule;
 using PokemonGame.StatsModule;
+using PokemonGame.MoveModule;
 
 namespace PokemonGame.BattleModule;
 class SingleBattle {
@@ -38,8 +39,8 @@ class SingleBattle {
     }
 
     private Pokemon ChooseFirstActor(){
-        int Pokmeon1Speed = (int)Math.Floor(pokemon1.Speed * StatBattleMultiplier.Get(pokemon1.BattleStats.SpeedStage));
-        int Pokmeon2Speed = (int)Math.Floor(pokemon2.Speed * StatBattleMultiplier.Get(pokemon2.BattleStats.SpeedStage));
+        int Pokmeon1Speed = (int)Math.Floor(pokemon1.Speed * StatBattleMultiplier.Get(pokemon1.BattleStats.GetStage(BattleStatsType.Speed)));
+        int Pokmeon2Speed = (int)Math.Floor(pokemon2.Speed * StatBattleMultiplier.Get(pokemon2.BattleStats.GetStage(BattleStatsType.Speed)));
         if(Pokmeon1Speed > Pokmeon2Speed) return pokemon1;
         if(Pokmeon2Speed > Pokmeon1Speed) return pokemon2;
         return random.Next(2) == 0 ? pokemon1 : pokemon2; // Random choice on tie
@@ -93,21 +94,29 @@ class SingleBattle {
     }
 
     private int CalculateDamage(Pokemon attacker, Pokemon target, Move move){
-        int attackStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(attacker.Attack * StatBattleMultiplier.Get(attacker.BattleStats.AttackStage)) : (int)Math.Floor(attacker.SpeAttack * StatBattleMultiplier.Get(attacker.BattleStats.SpeAttackStage));
-        int defenseStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(target.Defense * StatBattleMultiplier.Get(target.BattleStats.DefenseStage)) : (int)Math.Floor(target.SpeDefense * StatBattleMultiplier.Get(target.BattleStats.SpeDefenseStage));
+        int attackStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(attacker.Attack * StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Attack))) : (int)Math.Floor(attacker.SpeAttack * StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.SpeAttack)));
+        int defenseStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(target.Defense * StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense))) : (int)Math.Floor(target.SpeDefense * StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.SpeDefense)));
         int power = (int)(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target)); 
 
         int miss = random.Next(1, 101);
-        int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.AccuracyStage)  / StatBattleMultiplier.Get(target.BattleStats.EvasionStage)  );
+        int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Accuracy))  / StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Evasion))  );
         if(miss > accuracy){
             Console.WriteLine($"{attacker.Nickname}'s {move.Name} missed!");
             return 0;
         }
 
         //Simplifed damage formula
-        double Stab = attacker.Species.Type1 == move.Type || attacker.Species.Type2 == move.Type ? 1.5 : 1.0;
-        double TypeEffectiveness1 = TypeChart.GetEffectivness(move.Type, target.Species.Type1);
-        double TypeEffectiveness2 = TypeChart.GetEffectivness(move.Type, target.Species.Type2);
+        double Stab = 1.0;
+        double TypeEffectiveness1=1.0;
+        double TypeEffectiveness2=1.0;
+        foreach(var moveType in move.Type){
+            TypeEffectiveness1 = TypeChart.GetEffectivness(moveType, target.Species.Type1);
+            TypeEffectiveness2 = TypeChart.GetEffectivness(moveType, target.Species.Type2);
+            if(attacker.Species.Type1 == moveType || attacker.Species.Type2 == moveType){
+                Stab = 1.5;
+                break;
+            }
+        }
         bool isCritical = CriticalHit.IsCritical();
         double criticalMultiplier = isCritical ? 1.5 : 1.0;
         if(isCritical){

@@ -1,5 +1,6 @@
 using PokemonGame.CoreModule;
 using PokemonGame.AbilityModule;
+using PokemonGame.MoveModule;
 
 namespace PokemonGame.DataModule;
 class PokemonSpecies{

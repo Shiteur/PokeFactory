@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.MoveModule;
 
 namespace PokemonGame.AbilityModule;
 class Technician : Ability

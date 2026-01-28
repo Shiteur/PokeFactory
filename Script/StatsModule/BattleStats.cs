@@ -1,16 +1,29 @@
 namespace PokemonGame.StatsModule;
 class BattleStats
 {
-    public int AttackStage {get; private set;}
-    public int DefenseStage {get; private set;}
-    public int SpeAttackStage {get; private set;}
-    public int SpeDefenseStage {get; private set;}
-    public int SpeedStage {get; private set;}
-    public int AccuracyStage {get; private set;}
-    public int EvasionStage {get; private set;}
-
-    public void ChangeStat(ref int statStage, int change)
+    private readonly Dictionary<BattleStatsType, int> stages = new();
+    public BattleStats()
     {
-        statStage = Math.Clamp(statStage + change, -6, 6);
+        foreach (BattleStatsType statType in Enum.GetValues(typeof(BattleStatsType)))
+        {
+            stages[statType] = 0;
+        }
+    }
+    public int GetStage(BattleStatsType stat) => stages[stat];
+
+    public void ChangeStage(BattleStatsType stat, int amount)
+    {
+        int old = stages[stat];
+        stages[stat] = Math.Clamp(old + amount, -6, 6);
+
+        if(stages[stat] != old)
+            Console.WriteLine($"The {stat} stage changed to {stages[stat]}!");
+    }
+    public void ChangeStages(IEnumerable<StatStageChange> changes)
+    {
+        foreach (var change in changes)
+        {
+            ChangeStage(change.StatType, change.Amount);
+        }
     }
 }

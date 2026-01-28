@@ -2,6 +2,7 @@ using PokemonGame.DataModule;
 using PokemonGame.StatsModule;
 using PokemonGame.AbilityModule;
 using PokemonGame.StatusModule;
+using PokemonGame.MoveModule;
 
 namespace PokemonGame.CoreModule;
 class Pokemon{
