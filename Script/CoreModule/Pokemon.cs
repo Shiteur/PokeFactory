@@ -26,6 +26,7 @@ class Pokemon{
 
     public BattleStats BattleStats {get;}
     public StatusPrototype? CurrentStatus {get; private set;}
+    public List<IVolatileStatus> VolatileStatuses {get;} = new();
 
     // Abilities
     public Ability CurrentAbility {get; private set;}
@@ -49,6 +50,7 @@ class Pokemon{
 
         CurrentAbility = TakeAbility();
         CurrentStatus = null;
+        VolatileStatuses = new List<IVolatileStatus>();
 
         Moves = new List<Move>();
     }
@@ -68,6 +70,12 @@ class Pokemon{
         if(Species.PossibleAbilities.Count == 0) throw new Exception ($"{Nickname} doesen't have any abilities!"); 
 
         return Species.PossibleAbilities[0]; // For simplicity, just take the first ability
+    }
+
+    public void AddVolatileStatus(IVolatileStatus status, Pokemon? source)
+    {
+        status.OnApply(this, source);
+        VolatileStatuses.Add(status);
     }
 
     public bool TryApplyStatus(StatusPrototype newStatus, bool force = false, Pokemon? source = null)
@@ -93,6 +101,11 @@ class Pokemon{
 
     public bool CanAct()
     {
+        foreach (var v in VolatileStatuses)
+        {
+            if (!v.OnBeforeMove(this)) return false;
+        }
+
         if(CurrentStatus == null) return true;
         return CurrentStatus.CanAct(this);
     }
@@ -110,6 +123,16 @@ class Pokemon{
     }
     public void OnTurnEnd()
     {
+        foreach (var v in VolatileStatuses.ToList())
+        {
+            v.OnTurnEnd(this);
+            if (v.IsFinished)
+            {
+                v.OnRemove(this);
+                VolatileStatuses.Remove(v);
+            }
+        }
+
         CurrentStatus?.OnTurnEnd(this);
         if (CurrentStatus?.IsFinished == true) CureStatus();
     }
@@ -136,6 +159,12 @@ class Pokemon{
         if (damage < 0) damage = 0;
         Pv -= damage;
         if(Pv < 0) Pv = 0;
+    }
+
+    public void Heal(int heal){
+        if (heal < 0) heal = 0;
+        Pv += heal;
+        if(Pv > MaxPv) Pv = MaxPv;
     }
 
     public void UseMove(Move move, Pokemon target){

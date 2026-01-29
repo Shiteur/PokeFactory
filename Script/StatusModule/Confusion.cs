@@ -1,15 +1,17 @@
 using PokemonGame.CoreModule;
 
 namespace PokemonGame.StatusModule;
-class Confusion
+class Confusion : IVolatileStatus
 {
     private int confusionTurns;
     private static readonly Random random = new Random();
+    public string Name => "Confusion";
+    public bool IsFinished => confusionTurns <= 0;
     public Confusion()
     {
         confusionTurns = random.Next(2, 6); // 2 to 5 turns of confusion
     }
-    public bool Check(Pokemon pokemon)
+    public bool OnBeforeMove(Pokemon pokemon)
     {
         confusionTurns--;
         if (random.Next(100) < 33)
@@ -22,6 +24,10 @@ class Confusion
         return true;
     }
 
-    public bool IsOver => confusionTurns <= 0;
-    
+    public void OnTurnEnd(Pokemon pokemon){}
+    public void OnApply(Pokemon target, Pokemon? source) 
+    {
+        Console.WriteLine($"{target.Nickname} became confused!");
+    }
+    public void OnRemove(Pokemon target){}
 }
