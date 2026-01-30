@@ -12,6 +12,9 @@ static class MoveDatabase
     {
         ["Struggle"]= new Move(name:"Struggle",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 50,accuracy: 100,maxPP: int.MaxValue,target: MoveTarget.random_foe,effects: new IMoveEffect[]{ new DamageEffect(), new RecoilEffect(0.25)}),
         ["Tackle"] = new Move(name:"Tackle",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 40,accuracy: 100,maxPP: 35,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
+        ["Scratch"] = new Move(name:"Scratch",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 40,accuracy: 100,maxPP: 35,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
+        ["Smokescreen"] = new Move(name:"Smokescreen",type: new[]{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Accuracy, -1)}, affectUser: false)}),
+        ["Tail Whip"] = new Move(name:"Tail Whip",type: new[]{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 30,target: MoveTarget.adjacent_all_foe, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Defense, -1)}, affectUser: false)}),
         ["Vine Whip"] = new Move(name:"Vine Whip",type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power: 45,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
         ["Ember"] = new Move(name:"Ember",type: new[]{PokemonType.Fire},category: MoveCategory.Special,power: 40,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10)}),
         ["Water Gun"] = new Move(name:"Water Gun",type: new[]{PokemonType.Water},category: MoveCategory.Special,power: 40,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
@@ -19,6 +22,10 @@ static class MoveDatabase
         ["Growl"] = new Move(name:"Growl",type: new []{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 40, target: MoveTarget.adjacent_all_foe, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, -1)}, affectUser: false)}),
         ["Leech Seed"] = new Move(name:"Leech Seed",type: new[]{PokemonType.Grass},category:MoveCategory.Status,power:0,accuracy:90,maxPP:10,target:MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new VolatileStatusEffect(()=>new Seeding())}),
         ["Razor Leaf"] = new Move(name: "Razor Leaf",type: new[]{PokemonType.Grass},category:MoveCategory.Physical,power:55,accuracy: 95,maxPP: 25,target: MoveTarget.adjacent_all_foe, effects: new IMoveEffect[]{ new DamageEffect()}),
+        ["Dragon Breath"]= new Move(name: "Dragon Breath", type: new[]{PokemonType.Dragon},category:MoveCategory.Special,power:60,accuracy:100,maxPP:20,target:MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 30)}),
+        ["Withdrow"] = new Move(name:"Withdrow",type: new[]{PokemonType.Water},category: MoveCategory.Status,power: 0,accuracy: int.MaxValue,maxPP: 40,target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Defense, 1)}, affectUser: true)}),
+        ["Rapid Spin"] = new Move(name:"Rapid Spin",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 50, accuracy: 100,maxPP:100,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
+        
     };
 
     public static Move Get(string name)
