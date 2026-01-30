@@ -2,6 +2,7 @@ using PokemonGame.CoreModule;
 using PokemonGame.MoveModule;
 using PokemonGame.FightModule;
 using PokemonGame.StatusModule;
+using PokemonGame.StatsModule;
 
 namespace PokemonGame.DataModule;
 
@@ -9,12 +10,13 @@ static class MoveDatabase
 {
     private static readonly Dictionary<string, Move> moves = new()
     {
-        ["Struggle"]= new Move("Struggle", new[]{PokemonType.Normal}, MoveCategory.Physical, 50, 100, int.MaxValue,target: MoveTarget.random_foe,effects: new IMoveEffect[]{ new DamageEffect(), new RecoilEffect(0.25)}),
-        ["Tackle"] = new Move("Tackle",new[]{PokemonType.Normal}, MoveCategory.Physical, 40, 100, 35,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
-        ["Vine Whip"] = new Move("Vine Whip", new[]{PokemonType.Grass}, MoveCategory.Physical, 45, 100, 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
-        ["Ember"] = new Move("Ember", new[]{PokemonType.Fire},MoveCategory.Special, 40, 100, 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10)}),
-        ["Water Gun"] = new Move("Water Gun", new[]{PokemonType.Water},MoveCategory.Special, 40, 100, 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
-        ["Body Slam"] = new Move("Body Slam",new[]{PokemonType.Normal}, MoveCategory.Physical, 85, 100, 15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatusEffect(() => new Paralysis(), luck: 10)})
+        ["Struggle"]= new Move(name:"Struggle",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 50,accuracy: 100,maxPP: int.MaxValue,target: MoveTarget.random_foe,effects: new IMoveEffect[]{ new DamageEffect(), new RecoilEffect(0.25)}),
+        ["Tackle"] = new Move(name:"Tackle",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 40,accuracy: 100,maxPP: 35,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
+        ["Vine Whip"] = new Move(name:"Vine Whip",type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power: 45,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
+        ["Ember"] = new Move(name:"Ember",type: new[]{PokemonType.Fire},category: MoveCategory.Special,power: 40,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10)}),
+        ["Water Gun"] = new Move(name:"Water Gun",type: new[]{PokemonType.Water},category: MoveCategory.Special,power: 40,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()}),
+        ["Body Slam"] = new Move(name:"Body Slam",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 85,accuracy: 100,maxPP: 15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatusEffect(() => new Paralysis(), luck: 10)}),
+        ["Growl"] = new Move(name:"Growl",type: new []{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 40, target: MoveTarget.adjacent_all_foe, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, -1)}, affectUser: false)}),
     };
 
     public static Move Get(string name)
