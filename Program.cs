@@ -2,6 +2,7 @@
 using PokemonGame.CoreModule;
 using PokemonGame.DataModule;
 using PokemonGame.AbilityModule;
+using PokemonGame.MoveModule;
 
 class Game
 {
@@ -14,11 +15,11 @@ class Game
         Ability torrent = new Torrent();
        
         // Create Moves
-        Move tackle = new Move("Tackle", PokemonType.Normal, MoveCategory.Physical, 40, 100, 35);
-        Move vineWhip = new Move("Vine Whip", PokemonType.Grass, MoveCategory.Physical, 45, 100, 25);
-        Move ember = new Move("Ember", PokemonType.Fire, MoveCategory.Special, 40, 100, 25);
-        Move waterGun = new Move("Water Gun", PokemonType.Water, MoveCategory.Special, 40, 100, 25);
-        Move bodySlam = new Move("Body Slam", PokemonType.Normal, MoveCategory.Physical, 85, 100, 15);
+        Move tackle = MoveDatabase.Get("Tackle");
+        Move vineWhip = MoveDatabase.Get("Vine Whip");
+        Move ember = MoveDatabase.Get("Ember");
+        Move waterGun = MoveDatabase.Get("Water Gun");
+        Move bodySlam = MoveDatabase.Get("Body Slam");
 
         // Create PokemonSpecies
         PokemonSpecies bulbasaurSpecies = new PokemonSpecies(

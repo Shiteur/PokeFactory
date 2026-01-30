@@ -11,7 +11,7 @@ class SingleBattle {
 
     private static readonly Random random = new Random();
 
-    static readonly Move Struggle = new Move("Struggle", PokemonType.Normal, MoveCategory.Physical, 50, 100, int.MaxValue);
+    static readonly Move Struggle = MoveDatabase.Get("Struggle");
 
     public SingleBattle (Pokemon p1, Pokemon p2){
         pokemon1 = p1;

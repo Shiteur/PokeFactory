@@ -29,4 +29,6 @@ class Move{
         if(PP <= 0) throw new Exception ($"No PP left for move {Name}!");
         PP--;
     }
+
+    public Move Clone() => new Move(Name, Type, Category, Power,  Accuracy,  MaxPP,  Target, Effects);
 }
