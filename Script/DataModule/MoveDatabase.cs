@@ -28,7 +28,7 @@ static class MoveDatabase
         ["Fake Out"]= new Move(name:"Fake Out",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power:40,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon, effects:new IMoveEffect[]{new DamageEffect{},new VolatileStatusEffect(()=> new Flinch())},priority:3),
         ["Extreme Speed"]= new Move(name:"Extreme Speed", type: new[]{PokemonType.Normal}, category: MoveCategory.Physical,power:80,accuracy:100,maxPP:5,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect()}, priority:2),
         ["Scald"]= new Move(name:"Scald", type: new[]{PokemonType.Water},category: MoveCategory.Special, power: 80,accuracy:100, maxPP:15,target:MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{new DamageEffect(),new StatusEffect(() => new Burn(),luck:30)}),
-        ["Rest"]= new Move(name:"Rest",type: new[]{PokemonType.Psychic},category: MoveCategory.Status,power: 0,accuracy:100,maxPP:5,target:MoveTarget.user,effects: new IMoveEffect[]{ new HealEffect(1),new StatusEffect(()=> new Sleep(2))})
+        ["Rest"]= new Move(name:"Rest",type: new[]{PokemonType.Psychic},category: MoveCategory.Status,power: 0,accuracy:100,maxPP:5,target:MoveTarget.user,effects: new IMoveEffect[]{ new HealEffect(1), new CureStatusEffect(cureUser: true,force: false),new StatusEffect(()=> new Sleep(2))})
         
     };
 
