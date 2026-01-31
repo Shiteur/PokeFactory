@@ -6,20 +6,26 @@ class Move{
     public MoveCategory Category {get;}
     public int Power {get;}
     public int Accuracy {get;}
+    public int Priority{get;}
     public int PP {get; private set;}
     public int MaxPP {get;}
+    public int CritStage{get;}
+    public bool NeverMiss{get;}
 
     public MoveTarget Target {get;}
     public List<IMoveEffect> Effects {get;}
 
-    public Move(string name, IReadOnlyList<PokemonType> type, MoveCategory category, int power, int accuracy, int maxPP, MoveTarget target, IEnumerable<IMoveEffect> effects){
+    public Move(string name, IReadOnlyList<PokemonType> type, MoveCategory category, int power, int accuracy, int maxPP, MoveTarget target, IEnumerable<IMoveEffect> effects, int priority=0,int critStage=0,bool neverMiss=false){
         Name = name;
         Type = type;
         Category = category;
         Power = power;
         Accuracy = accuracy;
+        Priority = priority;
         MaxPP = maxPP;
         PP = maxPP;
+        CritStage=critStage;
+        NeverMiss=neverMiss;
         Target = target;
         Effects = effects.ToList();
     }
