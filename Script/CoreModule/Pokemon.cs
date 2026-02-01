@@ -118,6 +118,7 @@ class Pokemon{
     }
     public void OnTurnStart()
     {
+        CurrentAbility.OnTurnStart(this);
         CurrentStatus?.OnTurnStart(this);
         if(CurrentStatus?.IsFinished == true) CureStatus();
     }
@@ -133,6 +134,7 @@ class Pokemon{
             }
         }
 
+        CurrentAbility.OnTurnEnd(this);
         CurrentStatus?.OnTurnEnd(this);
         if (CurrentStatus?.IsFinished == true) CureStatus();
     }
