@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PokeFactory")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+326783f828b26c5caf4cac3d48c13771f11d712a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+178de8f2743fca8c8f403b27e5015effd6cf11bd")]
 [assembly: System.Reflection.AssemblyProductAttribute("PokeFactory")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PokeFactory")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

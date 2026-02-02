@@ -36,7 +36,7 @@ static class DamageCalculator
 
         int miss = random.Next(1, 101);
         int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Accuracy))  / StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Evasion))  );
-        if(miss > accuracy){
+        if(miss > accuracy && !move.NeverMiss){
             Console.WriteLine($"{attacker.Nickname}'s {move.Name} missed!");
             return 0;
         }
