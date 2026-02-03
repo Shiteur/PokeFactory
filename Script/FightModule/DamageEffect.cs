@@ -1,10 +1,11 @@
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 using PokemonGame.MoveModule;
 
 namespace PokemonGame.FightModule;
 class DamageEffect : IMoveEffect
 {
-    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move)
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
         foreach (var target in targets)
         {

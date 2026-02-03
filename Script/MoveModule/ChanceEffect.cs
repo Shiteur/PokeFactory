@@ -1,3 +1,4 @@
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 
 namespace PokemonGame.MoveModule;
@@ -13,11 +14,11 @@ class ChanceEffect : IMoveEffect
         this.effect = effect;
     }
 
-    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move)
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
         if (random.Next(100) < chance)
         {
-            effect.Apply(user, targets, move);
+            effect.Apply(user, targets, move, field);
         }
     }
 }

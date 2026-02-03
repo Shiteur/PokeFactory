@@ -28,4 +28,15 @@ class Team
 
         Active = pokemon;
     }
+
+    public bool HasAlivePokemonExcept(Pokemon pokemon)
+    {
+        return _pokemons.Any(p => p != pokemon && p.Pv >0);
+    }
+
+    public IEnumerable<Pokemon> GetAliveExcept(Pokemon pokemon)
+    {
+        return _pokemons.Where(p => p != pokemon && p.Pv > 0);
+    }
+
 }

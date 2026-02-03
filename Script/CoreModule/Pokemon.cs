@@ -169,6 +169,11 @@ class Pokemon{
         if(Pv > MaxPv) Pv = MaxPv;
     }
 
+    public bool HasAnyMoveWithPP()
+    {
+        return Moves.Any(m => m.HasPP);
+    }
+
     public void UseMove(Move move, Pokemon target){
         if(!Moves.Contains(move)  && move.Name != "Struggle") throw new Exception ($"{Nickname} doesen't know the move {move.Name}!");
         Console.WriteLine($"{Nickname} uses {move.Name} on {target.Nickname}!");

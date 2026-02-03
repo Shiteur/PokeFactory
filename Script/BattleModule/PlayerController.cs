@@ -1,0 +1,100 @@
+using PokemonGame.CoreModule;
+using PokemonGame.DataModule;
+
+namespace PokemonGame.BattleModule;
+class PlayerController : IBattleController
+{
+    private Team _team;
+
+    public PlayerController(Team team)
+    {
+        _team=team;
+    }
+    public BattleAction ChooseAction(BattleField field)
+    {
+        BattleAction? battleAction=null;
+        while(battleAction== null)
+        {
+            Console.WriteLine("Select your Action!");
+            Console.WriteLine("1) for Attack");
+            Console.WriteLine("2) for Switch with another pokémon!");
+
+            if (!int.TryParse(Console.ReadLine(), out int choose)) continue;
+
+            if (choose == 1)
+            {
+                battleAction=ChooseAttackAction(_team.Active);
+            }else if (choose == 2)
+            {
+                battleAction=ChooseSwitchAction(_team);
+            }
+        }
+        return battleAction;
+    }
+
+    private BattleAction? ChooseAttackAction(Pokemon pokemon)
+    {
+        if (!pokemon.HasAnyMoveWithPP())
+        {
+            Console.WriteLine($"{pokemon.Nickname} has no PP left!");
+            Console.WriteLine($"{pokemon.Nickname} is forced to use Struggle!");
+            return new AttackAction(pokemon, MoveDatabase.Get("Struggle"));
+        }
+        
+        Console.WriteLine($"Move of {pokemon.Nickname}");
+        for(int i=0; i< pokemon.Moves.Count; i++)
+        {
+            var attack= pokemon.Moves[i];
+            if(attack.HasPP)
+            Console.WriteLine($"{i}) Name:{attack.Name} Type:{attack.Type} Category:{attack.Category} PP:{attack.PP}/{attack.MaxPP}");
+        }
+
+        if (!int.TryParse(Console.ReadLine(), out int move)) return null;
+        if(move <0 || move >= pokemon.Moves.Count) return null;
+
+        var moveChoose = pokemon.Moves[move];
+        if(!moveChoose.HasPP)
+        {
+            Console.WriteLine("This move has no PP left!");
+            return null;
+        }
+
+        return new AttackAction(pokemon,moveChoose);
+    }
+    private BattleAction? ChooseSwitchAction(Team team)
+    {
+        Console.WriteLine("Select the new Pokémon!");
+        for(int i=0; i < team._pokemons.Count; i++)
+        {
+            var pokemon = team._pokemons[i];
+            Console.WriteLine($"{i}) Name:{pokemon.Nickname} Lvl:{pokemon.Level} Pv:{pokemon.Pv}/{pokemon.MaxPv}");
+        }
+        
+        if (!int.TryParse(Console.ReadLine(), out int poke)) return null;
+
+        if(poke <0 || poke >= team._pokemons.Count || team.Active == team._pokemons[poke] || team._pokemons[poke].Pv <= 0) return null;
+
+        return new SwitchAction(team.Active, team, team._pokemons[poke]);
+    }
+
+    public Pokemon ChooseSwitch(Team team, Pokemon current)
+    {
+        while (true)
+        {
+            Console.WriteLine("Choose a Pokémon to switch to:");
+
+            for (int i = 0; i < team._pokemons.Count; i++)
+            {
+                var p = team._pokemons[i];
+                if (p != current && p.Pv > 0) Console.WriteLine($"{i}) Name:{p.Nickname} Lvl:{p.Level} Pv:{p.Pv}/{p.MaxPv}");
+            }
+
+            if (!int.TryParse(Console.ReadLine(), out int choice)) continue;
+            if (choice < 0 || choice >= team._pokemons.Count) continue;
+
+            var selected = team._pokemons[choice];
+            if (selected != current && selected.Pv > 0)
+                return selected;
+        }
+    }
+}

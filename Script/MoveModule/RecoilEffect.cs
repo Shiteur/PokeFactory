@@ -1,3 +1,4 @@
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 
 namespace PokemonGame.MoveModule;
@@ -8,7 +9,7 @@ class RecoilEffect : IMoveEffect
     {
         this.ratio = ratio;
     }
-    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move)
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField filed)
     {
         int recoilDamage = (int)(user.MaxPv * ratio);
         user.TakeDamage(recoilDamage);

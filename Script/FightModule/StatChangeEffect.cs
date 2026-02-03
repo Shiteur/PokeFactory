@@ -1,3 +1,4 @@
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 using PokemonGame.StatsModule;
 
@@ -12,7 +13,7 @@ class StatChangeEffect : IMoveEffect
         this.changes = changes;
         this.affectUser = affectUser;
     }
-    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move)
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
         var realTargets = affectUser ? new[] { user } : targets;
         foreach (var target in realTargets)

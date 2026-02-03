@@ -1,3 +1,4 @@
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 
 namespace PokemonGame.MoveModule;
@@ -17,7 +18,7 @@ class HealEffect : IMoveEffect
     {
         if(basedOnDamage) lastDamage=damage;
     }
-    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move)
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
         int healAmount= basedOnDamage? (int)(lastDamage*ratio) : (int) (user.MaxPv*ratio);
         user.Heal(healAmount);

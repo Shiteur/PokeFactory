@@ -18,11 +18,11 @@ class AttackAction : BattleAction
         var targets = ResolveTargets(field);
 
         Console.WriteLine($"{User.Nickname} used {_move.Name}!");
-
+        _move.UsePP();
 
         foreach(var effect in _move.Effects)
         {
-            effect.Apply(User,targets,_move);
+            effect.Apply(User,targets,_move, field);
         }
     }
 

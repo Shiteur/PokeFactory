@@ -1,3 +1,4 @@
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 using PokemonGame.MoveModule;
 using PokemonGame.StatusModule;
@@ -14,7 +15,7 @@ class StatusEffect : IMoveEffect
         StatusFactory = statusFactory;
         Luck = luck;
     }
-    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move)
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
         foreach (var target in targets)
         {

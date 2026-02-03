@@ -1,3 +1,4 @@
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 namespace PokemonGame.MoveModule;
 class CureStatusEffect : IMoveEffect
@@ -9,7 +10,7 @@ class CureStatusEffect : IMoveEffect
         this.cureUser = cureUser;
         this.force = force;
     }
-    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move)
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
 
         var realTargets = cureUser ? new[] { user } : targets;
