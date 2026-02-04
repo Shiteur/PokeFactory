@@ -2,7 +2,7 @@ using PokemonGame.DataModule;
 using PokemonGame.CoreModule;
 using PokemonGame.StatsModule;
 using PokemonGame.MoveModule;
-using PokemonGame.StatusModule;
+
 namespace PokemonGame.FightModule;
 static class DamageCalculator
 {
