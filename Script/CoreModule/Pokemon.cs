@@ -55,7 +55,7 @@ class Pokemon{
         Moves = new List<Move>();
     }
 
-    public void RenamePOkemon()
+    public void RenamePokemon()
     {
         Console.WriteLine($"What is the new name of  {Nickname}");
         string? newName = Console.ReadLine();

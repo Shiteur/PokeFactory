@@ -57,7 +57,11 @@ class Battle
         //Execute Action
         foreach (BattleAction action in OrderedActions)
         {
-            if(action.User.Pv > 0 && action.User.CanAct())  action.Execute(field); //Dead Pokemon don't attack
+            if(action.User.Pv > 0 && action.User.CanAct())  //Dead Pokemon don't attack
+            {
+                action.Execute(field);
+            }
+
 
             field.ResolvePostMoveActions(); //Resolve Post Action
         }

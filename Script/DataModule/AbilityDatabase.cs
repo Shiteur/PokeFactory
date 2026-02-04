@@ -35,6 +35,6 @@ static class AbilityDatabase
     public static Ability Get(string name) {
         if(!_abilitys.ContainsKey(name)) throw new Exception($"Ability {name} not found!");
 
-        return _abilitys[name];
+        return _abilitys[name].Clone();
     }
 }

@@ -34,7 +34,10 @@ static class DamageCalculator
         
         double damage = ((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat )* burn) +2)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
         
-        return Math.Max(1, (int)Math.Floor(damage));
+        int damageInt = (int)Math.Floor(damage);
+        target.CurrentAbility.OnBeforeDamage(target,attacker,move, ref damageInt);
+        
+        return Math.Max(1, damageInt);
     }
 
     public static int CalculateDamage(Move move,Pokemon attacker, Pokemon target){
@@ -74,8 +77,10 @@ static class DamageCalculator
             Console.WriteLine("A critical hit!");
         }
         double damage = (((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat)* burn) +2)* criticalMultiplier * random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
+        int damageInt = (int)Math.Floor(damage);
+        target.CurrentAbility.OnBeforeDamage(target,attacker,move, ref damageInt);
         
-        return Math.Max(1, (int)Math.Floor(damage));
+        return Math.Max(1, damageInt);
     }
 
     public static int EstimateBestDamage(Pokemon attacker, Pokemon target)

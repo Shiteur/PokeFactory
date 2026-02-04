@@ -15,8 +15,8 @@ class PokemonSpecies{
     public int BaseSpeDefense {get;}
     public int BaseSpeed {get;}
 
-    public List<Ability> PossibleAbilities {get;}
-    public List<Move> LearnableMoves {get;}
+    public IReadOnlyList<Ability> PossibleAbilities {get;}
+    public IReadOnlyList<Move> LearnableMoves {get;}
 
     public PokemonSpecies(string name, PokemonType type1, PokemonType type2, int baseMaxPv, int baseAttack, int baseDefense, int baseSpeAttack, int baseSpeDefense, int baseSpeed, List<Ability> possibleAbilities, List<Move> learnableMoves){
         Name = name;

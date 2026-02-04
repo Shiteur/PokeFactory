@@ -1,0 +1,72 @@
+using PokemonGame.CoreModule;
+using PokemonGame.AbilityModule;
+using PokemonGame.MoveModule;
+
+namespace PokemonGame.DataModule;
+static class PokemonSpeciesDatabase
+{
+    private static readonly Dictionary<string, PokemonSpecies> _species = new();
+
+    static PokemonSpeciesDatabase()
+    {
+        Register(new PokemonSpecies(
+            "Bulbasaur",
+            PokemonType.Grass,
+            PokemonType.Poison,
+            45, 
+            49,
+            49,
+            65,
+            65,
+            45,
+            new List<Ability> {AbilityDatabase.Get("Overgrow")},
+            new List<Move> {MoveDatabase.Get("Tackle"),MoveDatabase.Get("Vine Whip"), MoveDatabase.Get("Body Slam") }
+        ));
+
+        Register(new PokemonSpecies(
+            "Charmander",
+            PokemonType.Fire,
+            PokemonType.None,
+            39,
+            52,
+            43,
+            60,
+            50,
+            65,
+            new List<Ability> { AbilityDatabase.Get("Blaze") },
+            new List<Move> { MoveDatabase.Get("Tackle"), MoveDatabase.Get("Ember"), MoveDatabase.Get("Body Slam") }
+        ));
+
+        Register(new PokemonSpecies(
+            "Squirtle",
+            PokemonType.Water,
+            PokemonType.None,
+            44,
+            48,
+            65,
+            50,
+            64,
+            43,
+            new List<Ability> { AbilityDatabase.Get("Torrent")  },
+            new List<Move> { MoveDatabase.Get("Tackle"), MoveDatabase.Get("Water Gun"), MoveDatabase.Get("Body Slam") }
+        ));
+
+        Register(new PokemonSpecies(
+            "Yanma",
+            PokemonType.Bug,
+            PokemonType.Flying,
+            65,
+            65,
+            45,
+            75,
+            45,
+            95,
+            new List<Ability> {AbilityDatabase.Get("Speed Boost")},
+            new List<Move> {MoveDatabase.Get("Tackle"), MoveDatabase.Get("Quick Attack"), MoveDatabase.Get("U-Turn")}
+        ));
+    }
+
+    private static void Register(PokemonSpecies species) => _species[species.Name] = species;
+
+    public static PokemonSpecies Get(string name) => _species[name];
+}
