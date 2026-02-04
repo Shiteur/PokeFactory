@@ -6,6 +6,8 @@ class Swarm : Ability
 {
     public Swarm() : base("Swarm", "Powers up Bug-type moves when the Pokémon is in trouble."){}
 
+    public override Ability Clone() => new Swarm();
+
     public override double ModifyDamage(Move move , Pokemon attacker, Pokemon target)
     {
         foreach(var moveType in move.Type)

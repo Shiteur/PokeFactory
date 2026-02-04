@@ -1,0 +1,40 @@
+using PokemonGame.AbilityModule;
+using PokemonGame.StatusModule;
+
+namespace PokemonGame.DataModule;
+static class AbilityDatabase
+{
+    private static readonly Dictionary<string, Ability> _abilitys = new();
+
+    static AbilityDatabase()
+    {
+        Register(new Overgrow());
+        Register(new Blaze());
+        Register(new Torrent());
+        Register(new Swarm());
+        Register(new Technician());
+        Register(new SpeedBoost());
+        Register(new Synchronise());
+        Register(new ShedSkin());
+        Register(new EarlyBird());
+        Register(new Moody());
+        Register(new Insomnia());
+        Register(new VitalSpirit());
+        Register(new Sturdy());
+        Register(new Levitate());
+        Register(new Static());
+        Register(new FlameBody());
+        Register(new PoisonPoint());
+        Register(new RoughSkin());
+        Register(new IronBarbs());
+
+    }
+
+    private static void Register(Ability ability) => _abilitys[ability.Name] = ability;
+
+    public static Ability Get(string name) {
+        if(!_abilitys.ContainsKey(name)) throw new Exception($"Ability {name} not found!");
+
+        return _abilitys[name];
+    }
+}

@@ -6,6 +6,8 @@ class Moody : Ability
 {
     public Moody() : base("Moody","Every turn, one of the Pokémon's stats will be boosted sharply but another stat will be lowered."){}
 
+    public override Ability Clone() => new Moody();
+
     private static readonly Random random = new();
 
     public override void OnTurnEnd(Pokemon pokemon)

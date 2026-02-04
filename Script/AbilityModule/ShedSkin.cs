@@ -3,6 +3,8 @@ using PokemonGame.CoreModule;
 namespace PokemonGame.AbilityModule;
 class ShedSkin : Ability {
     public ShedSkin() : base("Shed Skin", "The Pokémon may heal its own status conditions.") {}
+
+    public override Ability Clone() => new ShedSkin();
     private static readonly Random random = new Random();
 
     public override void OnTurnEnd(Pokemon pokemon)

@@ -7,6 +7,8 @@ abstract class Ability{
     public string Name {get;}
     public string Description {get;}
 
+    public abstract Ability Clone();
+
     public Ability(string name, string description){
         Name = name;
         Description = description;
@@ -17,4 +19,8 @@ abstract class Ability{
     public virtual bool PreventStatus(StatusPrototype status) => false;
     public virtual void OnTurnStart(Pokemon pokemon) {}
     public virtual void OnTurnEnd(Pokemon pokemon) {}
+
+    public virtual void OnBeforeDamage(Pokemon holder, Pokemon attacker, Move move, ref int damage){}
+    public virtual void OnContact(Pokemon holder, Pokemon attacker, Move move){}
+
 }

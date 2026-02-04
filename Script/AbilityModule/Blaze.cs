@@ -6,6 +6,7 @@ class Blaze : Ability
 {
     public Blaze() : base("Blaze", "Powers up Fire-type moves when the Pokémon is in trouble."){}
 
+    public override Ability Clone() => new Blaze();
     public override double ModifyDamage(Move move , Pokemon attacker, Pokemon target)
     {
         foreach(var moveType in move.Type)

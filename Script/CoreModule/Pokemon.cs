@@ -55,6 +55,14 @@ class Pokemon{
         Moves = new List<Move>();
     }
 
+    public void RenamePOkemon()
+    {
+        Console.WriteLine($"What is the new name of  {Nickname}");
+        string? newName = Console.ReadLine();
+        if(newName != null)
+        this.Nickname = newName;
+    }
+
     public void CalculateStats()
     {
         MaxPv = ((IVs.HP + 2* Species.BaseMaxPv + (EVs.HP/4))* Level/100 )+ Level +10;

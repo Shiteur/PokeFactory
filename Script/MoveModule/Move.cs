@@ -16,7 +16,9 @@ class Move{
     public MoveTarget Target {get;}
     public List<IMoveEffect> Effects {get;}
 
-    public Move(string name, IReadOnlyList<PokemonType> type, MoveCategory category, int power, int accuracy, int maxPP, MoveTarget target, IEnumerable<IMoveEffect> effects, int priority=0,int critStage=0,bool neverMiss=false){
+    public bool MakesContact{get;}
+
+    public Move(string name, IReadOnlyList<PokemonType> type, MoveCategory category, int power, int accuracy, int maxPP, MoveTarget target, IEnumerable<IMoveEffect> effects, int priority=0,int critStage=0,bool neverMiss=false,bool makesContact=false){
         Name = name;
         Type = type;
         Category = category;
@@ -29,6 +31,7 @@ class Move{
         NeverMiss=neverMiss;
         Target = target;
         Effects = effects.ToList();
+        MakesContact = makesContact;
     }
 
     public bool HasPP => PP > 0;
@@ -37,5 +40,5 @@ class Move{
         PP--;
     }
 
-    public Move Clone() => new Move(Name, Type, Category, Power,  Accuracy,  MaxPP,  Target, Effects);
+    public Move Clone() => new Move(Name, Type, Category, Power,  Accuracy,  MaxPP,  Target, Effects,Priority,CritStage,NeverMiss,MakesContact);
 }

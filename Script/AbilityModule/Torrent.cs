@@ -6,6 +6,8 @@ class Torrent : Ability
 {
     public Torrent() : base("Torrent", "Powers up Water-type moves when the Pokémon is in trouble."){}
 
+    public override Ability Clone() => new Torrent();
+
     public override double ModifyDamage(Move move , Pokemon attacker, Pokemon target)
     {
         foreach(var moveType in move.Type)
