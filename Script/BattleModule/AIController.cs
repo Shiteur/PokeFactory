@@ -12,6 +12,7 @@ class AIController : IBattleController
 {
     public string Name{get;}
     private static readonly Random random = new();
+    private bool canStruggle=false;
     public Team Team{get;}
     public AIController(string name,Team team)
     {
@@ -22,7 +23,15 @@ class AIController : IBattleController
     public BattleAction ChooseAction(BattleField field)
     {
         var actions = GenerateActionsPossible(field).ToList();
-        return actions.OrderByDescending(action => EvaluateAction(action, field)).First();
+        BattleAction action = actions.OrderByDescending(action => EvaluateAction(action, field)).First();
+
+        if(canStruggle && action.Equals(new AttackAction(Team.Active, MoveDatabase.Get("Struggle"))))
+        {
+            Console.WriteLine($"{Team.Active.Nickname} has no PP left!");
+            Console.WriteLine($"{Team.Active.Nickname} is forced to use Struggle!");
+        }
+
+        return action;
     }
 
     public Pokemon ChooseSwitch(Team team, Pokemon current)
@@ -34,6 +43,12 @@ class AIController : IBattleController
     {
         Pokemon active = Team.Active;
         IEnumerable<Pokemon> ennemi = field.GetOpponent(active);
+
+        if (!active.HasAnyMoveWithPP())
+        {
+            canStruggle=true;
+            yield return new AttackAction(active, MoveDatabase.Get("Struggle"));
+        }
 
         foreach (var move in active.Moves.Where(m => m.HasPP)) yield return new AttackAction(active, move);
 
@@ -74,12 +89,14 @@ class AIController : IBattleController
         bool iKO = dmgToOpponent >= ennemi.Pv;
         bool heKOsMe = dmgTakeByEnnemie >= user.Pv;
 
-        if(iKO && ActsBefore(user, ennemi, move) == TurnOrderResult.AlwaysBefore) scoreMove += 10000;
-        if(iKO && ActsBefore(user, ennemi, move) == TurnOrderResult.Uncertain) scoreMove += 3000;
+        if(iKO && ActsBefore(user, ennemi, move) == TurnOrderResult.AlwaysBefore) scoreMove += 100000;
+        if(iKO && ActsBefore(user, ennemi, move) == TurnOrderResult.Uncertain) scoreMove += 4000;
 
         if(iKO && !heKOsMe) scoreMove += 8000;
 
         if(heKOsMe && !iKO) scoreMove -= 3000;
+
+        if(ForcesUserSwitch(move) &&  Team.HasAlivePokemonExcept(user)) scoreMove += 1000;
 
         if(ForcesUserSwitch(move) && heKOsMe && Team.HasAlivePokemonExcept(user) && ActsBefore(user, ennemi, move) == TurnOrderResult.AlwaysBefore) scoreMove += 6000;
 
@@ -104,7 +121,7 @@ class AIController : IBattleController
     {
         Pokemon newPoke = action.Target;
         Pokemon ennemi = field.GetOpponent(action.User).First();
-        int score=0;
+        int score=-500;
 
         if(OpponentCanKo(action.User, ennemi))score += 1000;
         else score-= 1000;

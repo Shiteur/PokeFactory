@@ -35,4 +35,12 @@ class AttackAction : BattleAction
             _ => field.GetOpponent(User)
         };
     }
+
+    public bool Equals(AttackAction obj)
+    {
+        if (obj.Move.Name == this.Move.Name && this.User == obj.User) return true;
+        return false;
+    }
+    
+    
 }

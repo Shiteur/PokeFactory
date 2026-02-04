@@ -59,8 +59,9 @@ class Battle
         {
             if(action.User.Pv > 0)  action.Execute(field); //Dead Pokemon don't attack
 
-            
+            field.ResolvePostMoveActions(); //Resolve Post Action
         }
+
         //TrunEnd Action
         foreach (Pokemon pokemon in field.ActivesPokemons.OrderByDescending(p => SpeedPokemon(p)))
         {

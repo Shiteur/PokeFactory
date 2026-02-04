@@ -9,15 +9,15 @@ class SelfSwitchEffect : IMoveEffect
     {
         var team = field.GetTeamOf(user);
 
-        if(!team.HasAlivePokemonExcept(user)) return;
-        
+        if(!team.HasAlivePokemonExcept(user)) return;  
 
         field.EnqueuePostMoveActions(() =>
         {
-            var controller = field.GetController(team);
+            IBattleController controller = field.GetController(team);
             Console.WriteLine($"{user.Nickname} went back to its Trainer!");
-            var next = controller.ChooseSwitch(team,user);
-            Console.WriteLine($"{next} entered the battle !");
+            Pokemon next = controller.ChooseSwitch(team,user);
+            Console.WriteLine($"{next.Nickname} entered the battle !");
+            team.Switch(next);
         });
     }
 }

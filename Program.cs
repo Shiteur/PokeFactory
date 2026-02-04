@@ -115,6 +115,5 @@ class Game
         //Battle
         Battle battle = new Battle(stadium);
         battle.StartBattle();
-
     }
 }
