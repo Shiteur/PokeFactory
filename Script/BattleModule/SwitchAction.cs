@@ -5,6 +5,7 @@ class SwitchAction : BattleAction
 {
     private readonly Team _team;
     private readonly Pokemon _target;
+    public Pokemon Target => _target;
 
     public SwitchAction(Pokemon user, Team team, Pokemon target) : base(user, priority: 6)// 6 to be over the max priority move
     {

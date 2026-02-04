@@ -5,6 +5,11 @@ class Paralysis : StatusPrototype
 {
     public override string Name => "Paralysis";
     public override StatusPrototype Clone() => new Paralysis();
+
+    public override bool CanPreventAction => true;
+    public override bool ReducesSpeed => true;
+    public override int StrategicValue => 5;
+
     private static readonly Random random = new Random();
     public override bool CanAct(Pokemon pokemon)
     {

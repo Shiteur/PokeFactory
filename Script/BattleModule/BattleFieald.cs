@@ -5,26 +5,37 @@ class BattleField
     public Team team1{get;}
     public Team team2{get;}
 
+    public IEnumerable<IBattleController> Controllers => new[] {Controller1, Controller2};
+    public IEnumerable<Pokemon> ActivesPokemons => new[] {team1.Active,team2.Active};
+
     public IBattleController Controller1 {get;}
     public IBattleController Controller2 {get;}
 
     private readonly Queue<Action> _postMoveActions = new();
 
-    public BattleField(Team team1, IBattleController controller1, Team team2, IBattleController controller2)
+    public BattleField(IBattleController controller1, IBattleController controller2)
     {
-        this.team1=team1;
-        this.team2=team2;
-
         Controller1=controller1;
         Controller2=controller2;
+
+        this.team1=controller1.Team;
+        this.team2=controller2.Team;
     }
 
     public IEnumerable<Pokemon> GetOpponent(Pokemon pokemon)
     {
-        if(pokemon == team1.Active) yield return team2.Active;
-        if(pokemon == team2.Active) yield return team1.Active;
-
-        throw new ArgumentException("Pokemon is not active on the battlefield");
+        bool found = false;
+        if(pokemon == team1.Active)
+        {
+            yield return team2.Active;
+            found = true;
+        }
+        if(pokemon == team2.Active)
+        {
+            yield return team1.Active;
+            found = true;
+        }
+        if(!found) throw new ArgumentException("Pokemon is not active on the battlefield");
     }
 
     public IEnumerable<Pokemon> GetAllies(Pokemon pokemon)

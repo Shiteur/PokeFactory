@@ -5,6 +5,7 @@ namespace PokemonGame.BattleModule;
 class AttackAction : BattleAction
 {
     private Move _move;
+    public Move Move => _move;
 
     public AttackAction(Pokemon user, Move move) : base(user, move.Priority)
     {

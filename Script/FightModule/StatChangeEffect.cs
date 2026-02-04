@@ -5,8 +5,8 @@ using PokemonGame.StatsModule;
 namespace PokemonGame.MoveModule;
 class StatChangeEffect : IMoveEffect
 {
-    private readonly List<StatStageChange> changes;
-    private readonly bool affectUser;
+    public readonly List<StatStageChange> changes;
+    public readonly bool affectUser;
 
     public StatChangeEffect(List<StatStageChange> changes, bool affectUser)
     {

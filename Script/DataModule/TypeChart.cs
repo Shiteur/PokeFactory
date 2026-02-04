@@ -166,4 +166,8 @@ static class TypeChart
         if (_chart.TryGetValue((attacker, defender), out double multiplier)) return multiplier;
         return 1.0;
     }
+
+    public static double Advantage(Pokemon attacker, Pokemon defender) => GetEffectivness(attacker.Species.Type1, defender.Species.Type1) * GetEffectivness(attacker.Species.Type1, defender.Species.Type2) * GetEffectivness(attacker.Species.Type2, defender.Species.Type1)* GetEffectivness(attacker.Species.Type2, defender.Species.Type2);
+
+    public static double Disavantage(Pokemon attacker, Pokemon defender) => Advantage(defender, attacker);
 }

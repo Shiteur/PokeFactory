@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.StatusModule;
 namespace PokemonGame.MoveModule;
 class Move{
     public string Name {get;}

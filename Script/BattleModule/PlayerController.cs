@@ -4,11 +4,13 @@ using PokemonGame.DataModule;
 namespace PokemonGame.BattleModule;
 class PlayerController : IBattleController
 {
-    private Team _team;
+    public string Name{get;}
+    public Team Team{get;}
 
-    public PlayerController(Team team)
+    public PlayerController(string name,Team team)
     {
-        _team=team;
+        Name=name;
+        Team=team;
     }
     public BattleAction ChooseAction(BattleField field)
     {
@@ -18,15 +20,16 @@ class PlayerController : IBattleController
             Console.WriteLine("Select your Action!");
             Console.WriteLine("1) for Attack");
             Console.WriteLine("2) for Switch with another pokémon!");
+            Console.WriteLine($"{Team.Active.Nickname} has {Team.Active.Pv}/{Team.Active.MaxPv}");
 
             if (!int.TryParse(Console.ReadLine(), out int choose)) continue;
 
             if (choose == 1)
             {
-                battleAction=ChooseAttackAction(_team.Active);
+                battleAction=ChooseAttackAction(Team.Active);
             }else if (choose == 2)
             {
-                battleAction=ChooseSwitchAction(_team);
+                battleAction=ChooseSwitchAction(Team);
             }
         }
         return battleAction;
@@ -64,17 +67,17 @@ class PlayerController : IBattleController
     private BattleAction? ChooseSwitchAction(Team team)
     {
         Console.WriteLine("Select the new Pokémon!");
-        for(int i=0; i < team._pokemons.Count; i++)
+        for(int i=0; i < team.Pokemons.Count; i++)
         {
-            var pokemon = team._pokemons[i];
+            var pokemon = team.Pokemons[i];
             Console.WriteLine($"{i}) Name:{pokemon.Nickname} Lvl:{pokemon.Level} Pv:{pokemon.Pv}/{pokemon.MaxPv}");
         }
         
         if (!int.TryParse(Console.ReadLine(), out int poke)) return null;
 
-        if(poke <0 || poke >= team._pokemons.Count || team.Active == team._pokemons[poke] || team._pokemons[poke].Pv <= 0) return null;
+        if(poke <0 || poke >= team.Pokemons.Count || team.Active == team.Pokemons[poke] || team.Pokemons[poke].Pv <= 0) return null;
 
-        return new SwitchAction(team.Active, team, team._pokemons[poke]);
+        return new SwitchAction(team.Active, team, team.Pokemons[poke]);
     }
 
     public Pokemon ChooseSwitch(Team team, Pokemon current)
@@ -83,16 +86,16 @@ class PlayerController : IBattleController
         {
             Console.WriteLine("Choose a Pokémon to switch to:");
 
-            for (int i = 0; i < team._pokemons.Count; i++)
+            for (int i = 0; i < team.Pokemons.Count; i++)
             {
-                var p = team._pokemons[i];
+                var p = team.Pokemons[i];
                 if (p != current && p.Pv > 0) Console.WriteLine($"{i}) Name:{p.Nickname} Lvl:{p.Level} Pv:{p.Pv}/{p.MaxPv}");
             }
 
             if (!int.TryParse(Console.ReadLine(), out int choice)) continue;
-            if (choice < 0 || choice >= team._pokemons.Count) continue;
+            if (choice < 0 || choice >= team.Pokemons.Count) continue;
 
-            var selected = team._pokemons[choice];
+            var selected = team.Pokemons[choice];
             if (selected != current && selected.Pv > 0)
                 return selected;
         }

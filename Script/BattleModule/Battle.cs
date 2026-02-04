@@ -1,12 +1,103 @@
+using PokemonGame.CoreModule;
+using PokemonGame.StatsModule;
+
 namespace PokemonGame.BattleModule;
 class Battle
 {
-    BattleField field;
-    List<BattleAction> actionsQueue;
+    public BattleField field;
+    public IBattleController ControllerPlayer1;
+    public IBattleController ControllerPlayer2;
 
-    public Battle(BattleField field, List<BattleAction> actionsQueue)
+    public Battle(BattleField field)
     {
-        this.field= field;
-        this.actionsQueue= actionsQueue;
+        this.field = field;
+        ControllerPlayer1 = field.Controller1;
+        ControllerPlayer2 = field.Controller2;
+    }
+
+    public void StartBattle()
+    {
+        Console.WriteLine($"{ControllerPlayer1.Name} vs {ControllerPlayer2.Name} !");
+        Console.WriteLine($"{ControllerPlayer1.Name} choose to start with {field.team1.Active.Nickname}!");
+        Console.WriteLine($"{ControllerPlayer2.Name} choose to start with {field.team2.Active.Nickname}!");
+
+        BattleExecution();
+    }
+
+    public void BattleExecution()
+    {
+        while (!IsBattleOver(field))
+        {
+            TurnAction();
+        }
+        if (!field.team1.HasAlivePokemon()) Console.WriteLine($"{ControllerPlayer2.Name} wins!");
+        else Console.WriteLine($"{ControllerPlayer1.Name} wins!");
+    }
+
+    public void TurnAction()
+    {
+        //SelectActions
+        BattleAction player1Action = ControllerPlayer1.ChooseAction(field);
+        BattleAction player2Action = ControllerPlayer2.ChooseAction(field);
+
+        //OrderActions
+        List<BattleAction> OrderedActions = new[] {player1Action, player2Action}
+        .OrderByDescending( action => action.Priority)
+        .ThenByDescending(action => SpeedPokemon(action.User))
+        .ThenBy(_ => Random.Shared.Next())
+        .ToList();
+
+        //TrunStart Action
+        foreach (Pokemon pokemon in field.ActivesPokemons.OrderByDescending(p => SpeedPokemon(p)))
+        {
+            if(pokemon.Pv > 0)      //Security
+            pokemon.OnTurnStart();
+        }
+
+        //Execute Action
+        foreach (BattleAction action in OrderedActions)
+        {
+            if(action.User.Pv > 0)  action.Execute(field); //Dead Pokemon don't attack
+
+            
+        }
+        //TrunEnd Action
+        foreach (Pokemon pokemon in field.ActivesPokemons.OrderByDescending(p => SpeedPokemon(p)))
+        {
+            if(pokemon.Pv > 0)      //Security
+            pokemon.OnTurnEnd();
+        }
+        HandleDeaths(field);
+    }
+
+    public void HandleDeaths(BattleField field)
+    {
+        foreach(IBattleController controller in field.Controllers)
+        {
+            Team team = controller.Team;
+            if(team.Active.Pv <= 0)
+            {
+                Console.WriteLine($"{team.Active.Nickname} fainted!");
+
+                if(!team.HasAlivePokemon()) continue;
+
+                Pokemon newActive = controller.ChooseSwitch(team, team.Active);
+                team.Switch(newActive);
+
+                Console.WriteLine($"{newActive.Nickname} entered the battle !");
+            }
+        }
+    }
+
+    private bool IsBattleOver(BattleField field) => !field.team1.HasAlivePokemon() || !field.team2.HasAlivePokemon();
+
+    public int SpeedPokemon(Pokemon pokemon)
+    {
+        double para1=1.0;
+        if(pokemon.CurrentStatus != null && pokemon.CurrentStatus.ReducesSpeed)
+        {
+            para1=0.5;
+        }
+        return (int)Math.Floor(pokemon.Speed * StatBattleMultiplier.Get(pokemon.BattleStats.GetStage(BattleStatsType.Speed))*para1);
     }
 }

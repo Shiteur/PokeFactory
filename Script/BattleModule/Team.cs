@@ -4,22 +4,22 @@ class Team
 {
     private const int MaxSize = 6;
     private bool competitiveTeam;
-    public IReadOnlyList<Pokemon> _pokemons;
+    public IReadOnlyList<Pokemon> Pokemons;
     public Pokemon Active{get; private set;}
 
     public Team(IEnumerable<Pokemon> pokemons, bool competitiveTeam)
     {
-        _pokemons = pokemons.ToList();
+        Pokemons = pokemons.ToList();
         this.competitiveTeam = competitiveTeam;
 
-        if(_pokemons.Count == 0 || _pokemons.Count > MaxSize)throw new ArgumentException("A team must contain between 1 and 6 Pokémon.");
-        Active = _pokemons[0];
-        if(competitiveTeam && _pokemons.Select(p => p.Species).Distinct().Count() != _pokemons.Count()) throw new ArgumentException("Invalid team for competitive battle!");
+        if(Pokemons.Count == 0 || Pokemons.Count > MaxSize)throw new ArgumentException("A team must contain between 1 and 6 Pokémon.");
+        Active = Pokemons[0];
+        if(competitiveTeam && Pokemons.Select(p => p.Species).Distinct().Count() != Pokemons.Count()) throw new ArgumentException("Invalid team for competitive battle!");
     }
 
     public bool CanSwitchTo(Pokemon pokemon)
     {
-        return _pokemons.Contains(pokemon) && pokemon.Pv > 0 && pokemon != Active;
+        return Pokemons.Contains(pokemon) && pokemon.Pv > 0 && pokemon != Active;
     }
 
     public void Switch(Pokemon pokemon)
@@ -31,12 +31,13 @@ class Team
 
     public bool HasAlivePokemonExcept(Pokemon pokemon)
     {
-        return _pokemons.Any(p => p != pokemon && p.Pv >0);
+        return Pokemons.Any(p => p != pokemon && p.Pv >0);
     }
+    public bool HasAlivePokemon() => Pokemons.Any(p => p.Pv > 0);
 
     public IEnumerable<Pokemon> GetAliveExcept(Pokemon pokemon)
     {
-        return _pokemons.Where(p => p != pokemon && p.Pv > 0);
+        return Pokemons.Where(p => p != pokemon && p.Pv > 0);
     }
 
 }
