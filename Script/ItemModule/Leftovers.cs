@@ -1,0 +1,16 @@
+using PokemonGame.CoreModule;
+
+namespace PokemonGame.ItemModule;
+class Leftoverrs : IHeldItem
+{
+    public string Name => "Leftovers";
+    public double mod2 => 1;
+
+    public void OnTurnEnd(Pokemon holder)
+    {
+        int heal = holder.MaxPv / 16;
+        holder.Heal(heal);
+    }
+    public void OnBeforeDamage(Pokemon holder, ref int damage){}
+    public void OnAfterDamage(Pokemon holder, ref int damage){}
+}

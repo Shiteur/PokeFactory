@@ -2,6 +2,7 @@ using PokemonGame.DataModule;
 using PokemonGame.CoreModule;
 using PokemonGame.StatsModule;
 using PokemonGame.MoveModule;
+using System.Diagnostics.CodeAnalysis;
 
 namespace PokemonGame.FightModule;
 static class DamageCalculator
@@ -31,11 +32,13 @@ static class DamageCalculator
         {
             burn=0.5;
         }
+        double MOD2 = attacker.HeldItem !=null? attacker.HeldItem.mod2 : 1.0;
         
-        double damage = ((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat )* burn) +2)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
+        double damage = (((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat )* burn) +2) *MOD2/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
         
         int damageInt = (int)Math.Floor(damage);
         target.CurrentAbility.OnBeforeDamage(target,attacker,move, ref damageInt);
+        if(target.HeldItem != null) target.HeldItem.OnBeforeDamage(target, ref damageInt);
         
         return Math.Max(1, damageInt);
     }
@@ -76,9 +79,11 @@ static class DamageCalculator
         if(isCritical){
             Console.WriteLine("A critical hit!");
         }
-        double damage = (((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat)* burn) +2)* criticalMultiplier * random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
+        double MOD2 = attacker.HeldItem !=null? attacker.HeldItem.mod2 : 1.0;
+        double damage = (((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat)* burn) +2)* criticalMultiplier *MOD2* random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
         int damageInt = (int)Math.Floor(damage);
         target.CurrentAbility.OnBeforeDamage(target,attacker,move, ref damageInt);
+        if(target.HeldItem != null) target.HeldItem.OnBeforeDamage(target, ref damageInt);
         
         return Math.Max(1, damageInt);
     }

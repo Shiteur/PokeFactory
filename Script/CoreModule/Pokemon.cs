@@ -3,6 +3,7 @@ using PokemonGame.StatsModule;
 using PokemonGame.AbilityModule;
 using PokemonGame.StatusModule;
 using PokemonGame.MoveModule;
+using PokemonGame.ItemModule;
 
 namespace PokemonGame.CoreModule;
 class Pokemon{
@@ -11,7 +12,7 @@ class Pokemon{
 
     public int Level {get; private set;}
 
-    public Nature Nature {get;}
+    public Nature Nature {get; set;}
 
     // Stats
     public int MaxPv {get; private set;}
@@ -21,15 +22,17 @@ class Pokemon{
     public int SpeAttack {get; private set;}
     public int SpeDefense {get; private set;}
     public int Speed {get; private set;}
-    public StatBlock IVs {get;}
-    public StatBlock EVs {get;}
+    public StatBlock IVs {get; set;}
+    public StatBlock EVs {get; set;}
 
     public BattleStats BattleStats {get;}
     public StatusPrototype? CurrentStatus {get; private set;}
     public List<IVolatileStatus> VolatileStatuses {get;} = new();
 
+    public IHeldItem? HeldItem{get; set;}
+
     // Abilities
-    public Ability CurrentAbility {get; private set;}
+    public Ability CurrentAbility {get; set;}
 
     public List<Move> Moves {get; private set;}
 
@@ -53,6 +56,7 @@ class Pokemon{
         VolatileStatuses = new List<IVolatileStatus>();
 
         Moves = new List<Move>();
+        HeldItem = null;
     }
 
     public void RenamePokemon()
@@ -80,6 +84,17 @@ class Pokemon{
         return Species.PossibleAbilities[0]; // For simplicity, just take the first ability
     }
 
+    public void SetNickName(string name) => Nickname = name;
+    public void SetNature(Nature nature) => Nature = nature;
+    public void SetIVs(StatBlock ivs) => IVs = ivs;
+    public void SetEVs(StatBlock evs) => EVs = evs;
+    public void SetAbility(Ability ability)
+    {
+        //chek if ability is in PossibleAbillities
+        if(!Species.PossibleAbilities.Any(a => a.Name == ability.Name)) throw new Exception($"{Species.Name} can't have the ability {ability}");
+        CurrentAbility=ability;
+    }
+    public void SetItem(IHeldItem item) => HeldItem = item;
     public void AddVolatileStatus(IVolatileStatus status, Pokemon? source)
     {
         status.OnApply(this, source);
@@ -132,6 +147,7 @@ class Pokemon{
     }
     public void OnTurnEnd()
     {
+        HeldItem?.OnTurnEnd(this);
         foreach (var v in VolatileStatuses.ToList())
         {
             v.OnTurnEnd(this);
@@ -167,7 +183,7 @@ class Pokemon{
         if(!Moves.Contains(oldMove)) throw new Exception ($"{Nickname} doesen't know the move {oldMove.Name}!");
         if(!Species.LearnableMoves.Contains(newMove)) throw new Exception ($"{Nickname} can't learn the move {newMove.Name}!");
         Moves.Remove(oldMove);
-        Moves.Add(newMove);
+        LearnMove(newMove);
     }
 
     public void TakeDamage(int damage){
@@ -179,8 +195,10 @@ class Pokemon{
     public void Heal(int heal){
         if (heal < 0) heal = 0;
         Pv += heal;
-        if(Pv > MaxPv) Pv = MaxPv;
+        if(Pv > MaxPv) HealFull();
     }
+
+    public void HealFull() => Pv = MaxPv;
 
     public bool HasAnyMoveWithPP()
     {
