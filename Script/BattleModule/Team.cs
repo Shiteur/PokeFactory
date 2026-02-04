@@ -25,6 +25,7 @@ class Team
     public void Switch(Pokemon pokemon)
     {
         if(!CanSwitchTo(pokemon)) throw new InvalidOperationException("Invalid switch!");
+        Active.OnSwitchIn(); //Before the Switch reset stat, toxic count ...
 
         Active = pokemon;
     }

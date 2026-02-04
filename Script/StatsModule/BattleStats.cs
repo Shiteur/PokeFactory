@@ -26,4 +26,11 @@ class BattleStats
             ChangeStage(change.StatType, change.Amount);
         }
     }
+    public void ResetStat()
+    {
+        foreach (BattleStatsType statType in Enum.GetValues(typeof(BattleStatsType)))
+        {
+            stages[statType] = 0;
+        }
+    }
 }

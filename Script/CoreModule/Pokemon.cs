@@ -138,6 +138,11 @@ class Pokemon{
         CurrentStatus?.OnTurnEnd(this);
         if (CurrentStatus?.IsFinished == true) CureStatus();
     }
+    public void OnSwitchIn()
+    {
+        CurrentStatus?.OnSwitchIn(this);
+        BattleStats.ResetStat();
+    }
 
     public void CureStatusWithMethod()
     {
