@@ -17,10 +17,13 @@ class PlayerController : IBattleController
         BattleAction? battleAction=null;
         while(battleAction== null)
         {
+            Pokemon ennemi = field.GetOpponent(Team.Active).First();
             Console.WriteLine("Select your Action!");
             Console.WriteLine("1) for Attack");
             Console.WriteLine("2) for Switch with another pokémon!");
+            Console.WriteLine($"Opponant {ennemi.Nickname} has {ennemi.Pv}/{ennemi.MaxPv}");
             Console.WriteLine($"{Team.Active.Nickname} has {Team.Active.Pv}/{Team.Active.MaxPv}");
+            Console.WriteLine($"");
 
             if (!int.TryParse(Console.ReadLine(), out int choose)) continue;
 
