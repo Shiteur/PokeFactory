@@ -20,7 +20,12 @@ static class PokemonSpeciesDatabase
             65,
             45,
             new List<Ability> {AbilityDatabase.Get("Overgrow")},
-            new List<Move> {MoveDatabase.Get("Tackle"),MoveDatabase.Get("Vine Whip"), MoveDatabase.Get("Body Slam") }
+            new List<Move> {
+                MoveDatabase.Get("Tackle"),MoveDatabase.Get("Growl"),MoveDatabase.Get("Growth"),MoveDatabase.Get("Vine Whip"), 
+                MoveDatabase.Get("Leech Seed"),MoveDatabase.Get("Razor Leaf"),MoveDatabase.Get("Synthesis"),MoveDatabase.Get("Giga Drain"),
+                MoveDatabase.Get("Energy Ball"),MoveDatabase.Get("Seed Bomb"),MoveDatabase.Get("Solar Beam"),MoveDatabase.Get("Toxic"), 
+                MoveDatabase.Get("Acid Spray"),MoveDatabase.Get("Sludge Bomb"),MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Rest") 
+            }
         ));
 
         Register(new PokemonSpecies(

@@ -34,6 +34,9 @@ static class MoveDatabase
             new Move(name:"Growl",type: new []{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 40, target: MoveTarget.adjacent_all_foe, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, -1)}, affectUser: false)})
         );
         Register(
+            new Move(name:"Growth",type: new []{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 20, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, 1),new StatStageChange(BattleStatsType.SpeAttack, 1)}, affectUser: true)},neverMiss:true)
+        );
+        Register(
             new Move(name:"Body Slam",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 85,accuracy: 100,maxPP: 15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatusEffect(() => new Paralysis(), luck: 10)},makesContact:true)
         );
         Register(
@@ -57,6 +60,21 @@ static class MoveDatabase
         );
         Register(
             new Move(name: "Razor Leaf",type: new[]{PokemonType.Grass},category:MoveCategory.Physical,power:55,accuracy: 95,maxPP: 25,target: MoveTarget.adjacent_all_foe, effects: new IMoveEffect[]{ new DamageEffect()},critStage:1)
+        );
+        Register(
+            new Move(name:"Synthesis", type:new[]{PokemonType.Grass}, category: MoveCategory.Status, power:0, accuracy: 100,maxPP: 5,target: MoveTarget.user,effects:new IMoveEffect[]{new HealEffect(0.25)},neverMiss:true)
+        );
+        Register(
+            new Move(name:"Giga Drain", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:75,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new HealEffect(0.5,true)})
+        );
+        Register(
+            new Move(name:"Energy Ball", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:90,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser: false))})
+        );
+        Register(
+            new Move(name:"Seed Bomb", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:80,accuracy:100,maxPP:15,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect()})
+        );
+        Register(
+            new Move(name:"Solar Beam", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:120,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new VolatileStatusEffect(()=> new Charging()),new DamageEffect()})
         );
 
         Register(
@@ -85,6 +103,19 @@ static class MoveDatabase
 
         Register(
             new Move(name:"U-Turn",type:new[]{PokemonType.Bug}, category:MoveCategory.Physical,power: 70, accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new SelfSwitchEffect()},makesContact:true)
+        );
+
+        Register(
+            new Move(name:"Toxic",type: new[]{PokemonType.Poison}, category: MoveCategory.Status, power: 0, accuracy: 90, maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatusEffect(() => new BadlyPoisoned())})
+        );
+        Register(
+            new Move(name: "Acid Spray", type: new[]{PokemonType.Poison},category:MoveCategory.Special,power:40,accuracy:100,maxPP:20,target:MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(), new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -2)}, affectUser: false)})
+        );
+        Register(
+            new Move(name: "Sludge Bomb", type: new[]{PokemonType.Poison},category:MoveCategory.Special,power:90,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Poison(),luck: 30)})
+        );
+        Register(
+            new Move(name: "Sludge Wave", type: new[]{PokemonType.Poison},category:MoveCategory.Special,power:95,accuracy:100,maxPP:10,target:MoveTarget.adjacent_all_pokemon,effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Poison(),luck: 10)})
         );
 
         Register(

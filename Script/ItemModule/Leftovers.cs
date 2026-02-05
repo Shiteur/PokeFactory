@@ -1,7 +1,7 @@
 using PokemonGame.CoreModule;
 
 namespace PokemonGame.ItemModule;
-class Leftoverrs : IHeldItem
+class Leftovers : IHeldItem
 {
     public string Name => "Leftovers";
     public double mod2 => 1;

@@ -14,7 +14,7 @@ static class PokemonFactory
         if(set.HeldItem !=null)
         pokemon.SetItem(set.HeldItem);
 
-        pokemon.SetNature(set.Nature);
+        pokemon.SetNature(NatureDatabase.Get(set.NatureName));
         pokemon.SetIVs(set.IVs);
         pokemon.SetEVs(set.EVs);
         pokemon.SetAbility(AbilityDatabase.Get(set.AbilityName));

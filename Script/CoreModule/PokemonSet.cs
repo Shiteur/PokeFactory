@@ -11,7 +11,7 @@ sealed class PokemonSet
 
     public string? NicknamePoke {get;}
     public int Level{get;}
-    public Nature Nature{get;}
+    public string NatureName{get;}
     public StatBlock IVs {get;}
     public StatBlock EVs {get;}
 
@@ -20,13 +20,13 @@ sealed class PokemonSet
 
     public IHeldItem? HeldItem{get;}
 
-    public PokemonSet(string name, PokemonSpecies species, string? nicknamePoke, int level, Nature nature, StatBlock ivs, StatBlock evs, string abilityName, IEnumerable<string> movesName, IHeldItem? heldItem)
+    public PokemonSet(string name, PokemonSpecies species, int level, string nature, StatBlock ivs, StatBlock evs, string abilityName, IEnumerable<string> movesName, IHeldItem? heldItem=null, string? nicknamePoke=null)
     {
         Name = name;
         Species = species;
         NicknamePoke = nicknamePoke;
         Level = level;
-        Nature = nature;
+        NatureName = nature;
         IVs = ivs;
         EVs = evs;
         AbilityName = abilityName;
