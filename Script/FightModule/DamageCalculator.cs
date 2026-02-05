@@ -33,20 +33,73 @@ static class DamageCalculator
             burn=0.5;
         }
         double MOD2 = attacker.HeldItem !=null? attacker.HeldItem.mod2 : 1.0;
+
+        int damage = attacker.Level *2 / 5 + 2;
+        damage = damage * power * attackStat;
+        damage /= defenseStat;
+        damage /= 50;
+        damage += 2;
+
+        damage = ApplyModifier(damage,random.Next(85, 101)/100);
+
+        if(Stab > 1.0) damage = ApplyModifier(damage, Stab);
+
+        damage = ApplyModifier(damage, TypeEffectiveness1 * TypeEffectiveness2);
+
+        if(burn < 1.0) damage = ApplyModifier(damage, burn);
+        if(attacker.HeldItem != null) damage = ApplyModifier(damage, MOD2);// actually only LifeOrb modify here
         
-        double damage = (((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat )* burn) +2) *MOD2/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
-        
-        int damageInt = (int)Math.Floor(damage);
-        target.CurrentAbility.OnBeforeDamage(target,attacker,move, ref damageInt);
-        if(target.HeldItem != null) target.HeldItem.OnBeforeDamage(target, ref damageInt);
-        
-        return Math.Max(1, damageInt);
+        return Math.Max(1, damage);
     }
 
     public static int CalculateDamage(Move move,Pokemon attacker, Pokemon target){
-        int attackStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(attacker.Attack * StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Attack))) : (int)Math.Floor(attacker.SpeAttack * StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.SpeAttack)));
-        int defenseStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(target.Defense * StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense))) : (int)Math.Floor(target.SpeDefense * StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.SpeDefense)));
-        int power = (int)(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target)); 
+        //Loock if the attack is a critique
+        bool isCritical = CriticalHit.IsCritical();
+        double criticalMultiplier = isCritical ? 1.5 : 1.0;
+
+        // If critical hit we negate the malus for attaque and plus for deffense
+        double attackBoost;
+        double defenseBoost;
+        int attackStat;
+        int defenseStat;
+        if(isCritical){
+            Console.WriteLine("A critical hit!");
+            if (move.Category == MoveCategory.Physical)
+            {
+                attackBoost = StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Attack)) < 1 ? 1 : StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Attack));
+                defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense)) > 1 ? 1 : StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense));
+                attackStat = attacker.Attack;
+                defenseStat = target.Defense;
+            }
+            else
+            {
+                attackBoost = StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.SpeAttack)) < 1 ? 1 : StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.SpeAttack));
+                defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.SpeDefense)) > 1 ? 1 : StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense));
+                attackStat = attacker.SpeAttack;
+                defenseStat = target.SpeDefense;
+            }
+        }
+        else
+        {
+            if (move.Category == MoveCategory.Physical)
+            {
+                attackBoost = StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Attack));
+                defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense));
+                attackStat = attacker.Attack;
+                defenseStat = target.Defense;
+            }
+            else
+            {
+                attackBoost = StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.SpeAttack));
+                defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense));
+                attackStat = attacker.SpeAttack;
+                defenseStat = target.SpeDefense;
+            }
+        }
+
+        attackStat = (int)Math.Floor(attackStat * attackBoost);
+        defenseStat = (int)Math.Floor(defenseStat * defenseBoost);
+        int power = (int) Math.Floor(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target)); 
 
         int miss = random.Next(1, 101);
         int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Accuracy))  / StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Evasion))  );
@@ -73,20 +126,34 @@ static class DamageCalculator
         {
             burn=0.5;
         }
-
-        bool isCritical = CriticalHit.IsCritical();
-        double criticalMultiplier = isCritical ? 1.5 : 1.0;
-        if(isCritical){
-            Console.WriteLine("A critical hit!");
-        }
-        double MOD2 = attacker.HeldItem !=null? attacker.HeldItem.mod2 : 1.0;
-        double damage = (((( ( ( (attacker.Level * 2 /5)+2 ) * power * attackStat / 50) /defenseStat)* burn) +2)* criticalMultiplier *MOD2* random.Next(85, 101)/100)* Stab * TypeEffectiveness1 * TypeEffectiveness2;
-        int damageInt = (int)Math.Floor(damage);
-        target.CurrentAbility.OnBeforeDamage(target,attacker,move, ref damageInt);
-        if(target.HeldItem != null) target.HeldItem.OnBeforeDamage(target, ref damageInt);
         
-        return Math.Max(1, damageInt);
+        double MOD2 = attacker.HeldItem !=null? attacker.HeldItem.mod2 : 1.0;
+
+        //Calculate the damage
+        int damage = attacker.Level *2 / 5 + 2;
+        damage = damage * power * attackStat;
+        damage /= defenseStat;
+        damage /= 50;
+        damage += 2;
+
+        if(isCritical) damage  = ApplyModifier(damage,criticalMultiplier);
+
+        damage = ApplyModifier(damage,random.Next(85, 101)/100);
+
+        if(Stab > 1.0) damage = ApplyModifier(damage, Stab);
+
+        damage = ApplyModifier(damage, TypeEffectiveness1 * TypeEffectiveness2);
+
+        if(burn < 1.0) damage = ApplyModifier(damage, burn);
+        if(attacker.HeldItem != null) damage = ApplyModifier(damage, MOD2);// actually only LifeOrb modify here
+
+        target.CurrentAbility.OnBeforeDamage(target,attacker,move, ref damage);
+        target.HeldItem?.OnBeforeDamage(target, ref damage);
+        
+        return Math.Max(1, damage);
     }
+
+    static int ApplyModifier(int damage, double mod) =>(int)Math.Floor(damage * mod);
 
     public static int EstimateBestDamage(Pokemon attacker, Pokemon target)
     {
