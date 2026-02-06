@@ -65,7 +65,26 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Rapid Spin"),MoveDatabase.Get("Bite"),MoveDatabase.Get("Aqua Jet"),MoveDatabase.Get("Water Pulse"),
                 MoveDatabase.Get("Aqua Tail"),MoveDatabase.Get("Hydro Pump"),MoveDatabase.Get("Surf"),MoveDatabase.Get("Flip Turn"),
                 MoveDatabase.Get("Shell Smash"),MoveDatabase.Get("Ice Beam"),MoveDatabase.Get("Blizzard"),MoveDatabase.Get("Mud Shot"),
-                MoveDatabase.Get("Body Slam"), MoveDatabase.Get("Rest"), MoveDatabase.Get("Ice Punch")  
+                MoveDatabase.Get("Body Slam"), MoveDatabase.Get("Rest"), MoveDatabase.Get("Ice Punch"),MoveDatabase.Get("Iron Defense")
+            }
+        ));
+
+        Register(new  PokemonSpecies(
+            "Geodude",
+            PokemonType.Rock,
+            PokemonType.Ground,
+            40,
+            80,
+            100,
+            30,
+            30,
+            20,
+            new List<Ability>{AbilityDatabase.Get("Sturdy")},
+            new List<Move> {
+                MoveDatabase.Get("Tackle"),MoveDatabase.Get("Defense Curl"),MoveDatabase.Get("Rock Polish"),MoveDatabase.Get("Bulldoze"),
+                MoveDatabase.Get("Rock Throw"),MoveDatabase.Get("Earthquake"),MoveDatabase.Get("Stone Edge"),MoveDatabase.Get("Mud Shot"),
+                MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),MoveDatabase.Get("Rest"),
+                MoveDatabase.Get("Flamethrower"),MoveDatabase.Get("Earth Power"),MoveDatabase.Get("Iron Defense"),MoveDatabase.Get("High Horsepower")
             }
         ));
 
