@@ -51,6 +51,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Swords Dance",type: new[]{PokemonType.Normal}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, 2)}, affectUser: true)},neverMiss:true)
         );
+        Register(
+            new Move(name:"Shell Smash",type: new[]{PokemonType.Normal}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 15, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, 2),new StatStageChange(BattleStatsType.SpeAttack, 2),new StatStageChange(BattleStatsType.Speed, 2),new StatStageChange(BattleStatsType.Defense, -1),new StatStageChange(BattleStatsType.SpeDefense, -1),}, affectUser: true)},neverMiss:true)
+        );
 
         Register(
             new Move(name:"Vine Whip",type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power: 45,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),},makesContact:true)
@@ -103,7 +106,22 @@ static class MoveDatabase
             new Move(name:"Aqua Jet", type: new[]{PokemonType.Water},category: MoveCategory.Physical,power:40,accuracy:100,maxPP:30,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect()}, priority: 1,makesContact:true)
         );
         Register(
+            new Move(name:"Water Pulse",type: new[]{PokemonType.Water},category: MoveCategory.Special,power: 60,accuracy: 100,maxPP: 20, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20, new VolatileStatusEffect(() => new Confusion()))})
+        );
+        Register(
             new Move(name:"Scald", type: new[]{PokemonType.Water},category: MoveCategory.Special, power: 80,accuracy:100, maxPP:15,target:MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{new DamageEffect(),new StatusEffect(() => new Burn(),luck:30)})
+        );
+        Register(
+            new Move(name:"Aqua Tail", type: new[]{PokemonType.Water},category: MoveCategory.Physical,power:90,accuracy:90,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect()},makesContact:true)
+        );
+        Register(
+            new Move(name:"Hydro Pump",type: new[]{PokemonType.Water},category: MoveCategory.Special,power: 110,accuracy: 80,maxPP: 5, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()})
+        );
+        Register(
+            new Move(name:"Surf",type: new[]{PokemonType.Water},category: MoveCategory.Special,power: 90,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_all_pokemon, effects: new IMoveEffect[]{ new DamageEffect()})
+        );
+        Register(
+            new Move(name:"Flip Turn",type:new[]{PokemonType.Water}, category:MoveCategory.Physical,power: 60, accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new SelfSwitchEffect()},makesContact:true)
         );
 
         Register(
@@ -121,6 +139,10 @@ static class MoveDatabase
 
         Register(
             new Move(name:"U-Turn",type:new[]{PokemonType.Bug}, category:MoveCategory.Physical,power: 70, accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new SelfSwitchEffect()},makesContact:true)
+        );
+
+        Register(
+            new Move(name:"Mud Shot", type: new[]{PokemonType.Ground},category: MoveCategory.Special,power:55,accuracy:95,maxPP:15,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser: false)})
         );
 
         Register(
@@ -145,6 +167,12 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Ice Punch",type: new[]{PokemonType.Ice},category: MoveCategory.Physical,power: 75,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Freeze(), luck: 10)},makesContact:true)
+        );
+        Register(
+            new Move(name:"Ice Beam",type: new[]{PokemonType.Ice},category: MoveCategory.Special,power: 90,accuracy: 100,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Freeze(), luck: 10)})
+        );
+        Register(
+            new Move(name:"Blizzard",type: new[]{PokemonType.Ice},category: MoveCategory.Special,power: 110,accuracy: 70,maxPP: 5, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Freeze(), luck: 10)})
         );
 
         Register(

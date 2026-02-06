@@ -62,7 +62,9 @@ static class PokemonSpeciesDatabase
             new List<Ability> { AbilityDatabase.Get("Torrent")  },
             new List<Move> { 
                 MoveDatabase.Get("Tackle"), MoveDatabase.Get("Tail Whip"), MoveDatabase.Get("Water Gun"),MoveDatabase.Get("Withdrow"), 
-                MoveDatabase.Get("Rapid Spin"),MoveDatabase.Get("Bite"),MoveDatabase.Get("Aqua Jet"),
+                MoveDatabase.Get("Rapid Spin"),MoveDatabase.Get("Bite"),MoveDatabase.Get("Aqua Jet"),MoveDatabase.Get("Water Pulse"),
+                MoveDatabase.Get("Aqua Tail"),MoveDatabase.Get("Hydro Pump"),MoveDatabase.Get("Surf"),MoveDatabase.Get("Flip Turn"),
+                MoveDatabase.Get("Shell Smash"),MoveDatabase.Get("Ice Beam"),MoveDatabase.Get("Blizzard"),MoveDatabase.Get("Mud Shot"),
                 MoveDatabase.Get("Body Slam"), MoveDatabase.Get("Rest"), MoveDatabase.Get("Ice Punch")  
             }
         ));
