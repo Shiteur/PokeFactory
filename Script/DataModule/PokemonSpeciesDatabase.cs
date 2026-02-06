@@ -60,7 +60,11 @@ static class PokemonSpeciesDatabase
             64,
             43,
             new List<Ability> { AbilityDatabase.Get("Torrent")  },
-            new List<Move> { MoveDatabase.Get("Tackle"), MoveDatabase.Get("Water Gun"), MoveDatabase.Get("Body Slam") }
+            new List<Move> { 
+                MoveDatabase.Get("Tackle"), MoveDatabase.Get("Tail Whip"), MoveDatabase.Get("Water Gun"),MoveDatabase.Get("Withdrow"), 
+                MoveDatabase.Get("Rapid Spin"),MoveDatabase.Get("Bite"),MoveDatabase.Get("Aqua Jet"),
+                MoveDatabase.Get("Body Slam"), MoveDatabase.Get("Rest"), MoveDatabase.Get("Ice Punch")  
+            }
         ));
 
         Register(new PokemonSpecies(
