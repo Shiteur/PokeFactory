@@ -3,7 +3,6 @@ using PokemonGame.MoveModule;
 using PokemonGame.FightModule;
 using PokemonGame.StatusModule;
 using PokemonGame.StatsModule;
-using System.Data.SqlTypes;
 
 namespace PokemonGame.DataModule;
 
@@ -16,11 +15,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Struggle",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 50,accuracy: 100,maxPP: int.MaxValue,target: MoveTarget.random_foe,effects: new IMoveEffect[]{ new DamageEffect(), new RecoilEffect(0.25)},neverMiss:true,makesContact:true)
         );
-
         Register(
             new Move(name:"Tackle",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 40,accuracy: 100,maxPP: 35,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()},makesContact:true)
         );
-
         Register(
             new Move(name:"Scratch",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 40,accuracy: 100,maxPP: 35,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()},makesContact:true)
         );
@@ -51,9 +48,12 @@ static class MoveDatabase
         Register(
             new Move(name:"Extreme Speed", type: new[]{PokemonType.Normal}, category: MoveCategory.Physical,power:80,accuracy:100,maxPP:5,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect()}, priority:2,makesContact:true)
         );
+        Register(
+            new Move(name:"Swords Dance",type: new[]{PokemonType.Normal}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, 2)}, affectUser: true)},neverMiss:true)
+        );
 
         Register(
-            new Move(name:"Vine Whip",type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power: 45,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()},makesContact:true)
+            new Move(name:"Vine Whip",type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power: 45,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),},makesContact:true)
         );
         Register(
             new Move(name:"Leech Seed",type: new[]{PokemonType.Grass},category:MoveCategory.Status,power:0,accuracy:90,maxPP:10,target:MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new VolatileStatusEffect(()=>new Seeding())})
@@ -80,6 +80,18 @@ static class MoveDatabase
         Register(
             new Move(name:"Ember",type: new[]{PokemonType.Fire},category: MoveCategory.Special,power: 40,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10)})
         );
+        Register(
+            new Move(name:"Flamethrower",type: new[]{PokemonType.Fire},category: MoveCategory.Special,power: 90,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10)})
+        );
+        Register(
+            new Move(name:"Will-O-Wisp",type: new[]{PokemonType.Fire}, category: MoveCategory.Status, power: 0, accuracy: 85, maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatusEffect(() => new Burn())})
+        );
+        Register(
+            new Move(name:"Fire Fang",type: new[]{PokemonType.Fire},category: MoveCategory.Physical,power: 65,accuracy: 95,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10),new ChanceEffect(10,new VolatileStatusEffect(()=> new Flinch()))},makesContact:true)
+        );
+        Register(
+            new Move(name:"Fire Punch",type: new[]{PokemonType.Fire},category: MoveCategory.Physical,power: 75,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10)},makesContact:true)
+        );
 
         Register(
             new Move(name:"Water Gun",type: new[]{PokemonType.Water},category: MoveCategory.Special,power: 40,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()})
@@ -99,6 +111,12 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Volt Switch",type:new[]{PokemonType.Electric}, category:MoveCategory.Special,power: 70, accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new SelfSwitchEffect()})
+        );
+        Register(
+            new Move(name:"Thunder Fang",type: new[]{PokemonType.Electric},category: MoveCategory.Physical,power: 65,accuracy: 95,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 10),new ChanceEffect(10,new VolatileStatusEffect(()=> new Flinch()))},makesContact:true)
+        );
+        Register(
+            new Move(name:"Thunder Punch",type: new[]{PokemonType.Electric},category: MoveCategory.Physical,power: 75,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 10)},makesContact:true)
         );
 
         Register(
@@ -123,10 +141,27 @@ static class MoveDatabase
         );
 
         Register(
+            new Move(name:"Ice Fang",type: new[]{PokemonType.Ice},category: MoveCategory.Physical,power: 65,accuracy: 95,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Freeze(), luck: 10),new ChanceEffect(10,new VolatileStatusEffect(()=> new Flinch()))},makesContact:true)
+        );
+        Register(
+            new Move(name:"Ice Punch",type: new[]{PokemonType.Ice},category: MoveCategory.Physical,power: 75,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Freeze(), luck: 10)},makesContact:true)
+        );
+
+        Register(
             new Move(name: "Dragon Breath", type: new[]{PokemonType.Dragon},category:MoveCategory.Special,power:60,accuracy:100,maxPP:20,target:MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 30)})
         );
         Register(
             new Move(name:"Dargon Tail", type: new[]{PokemonType.Dragon}, category: MoveCategory.Physical,power:60,accuracy: 90, maxPP: 10, target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{new DamageEffect(), new ForceSwitchEffect()}, priority: -6,makesContact:true)
+        );
+        Register(
+            new Move(name:"Dragon Dance",type: new[]{PokemonType.Dragon}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, 1),new StatStageChange(BattleStatsType.Speed, 1)}, affectUser: true)},neverMiss:true)
+        );
+        Register(
+            new Move(name:"Breaking Swipe", type: new[]{PokemonType.Dragon}, category: MoveCategory.Physical,power:60,accuracy: 90, maxPP: 15, target: MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{new DamageEffect(),new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, -1)},affectUser:false)},makesContact:true)
+        );
+
+        Register(
+            new Move(name:"Crunch",type: new[]{PokemonType.Dark},category: MoveCategory.Physical,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Defense, -1)},affectUser:false))},makesContact:true)
         );
 
         Register(

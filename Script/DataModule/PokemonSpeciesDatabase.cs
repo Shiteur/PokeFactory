@@ -24,7 +24,8 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Tackle"),MoveDatabase.Get("Growl"),MoveDatabase.Get("Growth"),MoveDatabase.Get("Vine Whip"), 
                 MoveDatabase.Get("Leech Seed"),MoveDatabase.Get("Razor Leaf"),MoveDatabase.Get("Synthesis"),MoveDatabase.Get("Giga Drain"),
                 MoveDatabase.Get("Energy Ball"),MoveDatabase.Get("Seed Bomb"),MoveDatabase.Get("Solar Beam"),MoveDatabase.Get("Toxic"), 
-                MoveDatabase.Get("Acid Spray"),MoveDatabase.Get("Sludge Bomb"),MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Rest") 
+                MoveDatabase.Get("Acid Spray"),MoveDatabase.Get("Sludge Bomb"),MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Swords Dance"),
+                MoveDatabase.Get("Rest") 
             }
         ));
 
@@ -39,7 +40,13 @@ static class PokemonSpeciesDatabase
             50,
             65,
             new List<Ability> { AbilityDatabase.Get("Blaze") },
-            new List<Move> { MoveDatabase.Get("Tackle"), MoveDatabase.Get("Ember"), MoveDatabase.Get("Body Slam") }
+            new List<Move> { 
+                MoveDatabase.Get("Tackle"),MoveDatabase.Get("Growl"), MoveDatabase.Get("Ember"), MoveDatabase.Get("Smokescreen"),
+                MoveDatabase.Get("Will-O-Wisp"),MoveDatabase.Get("Flamethrower"),MoveDatabase.Get("Dragon Dance"),MoveDatabase.Get("Swords Dance"),
+                MoveDatabase.Get("Breaking Swip"),MoveDatabase.Get("Fire Fang"),MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),
+                MoveDatabase.Get("Crunch"),MoveDatabase.Get("Dragon Breath"),MoveDatabase.Get("Dargon Tail"),MoveDatabase.Get("Body Slam"),
+                MoveDatabase.Get("Rest") 
+            }
         ));
 
         Register(new PokemonSpecies(
