@@ -99,7 +99,12 @@ static class PokemonSpeciesDatabase
             45,
             95,
             new List<Ability> {AbilityDatabase.Get("Speed Boost")},
-            new List<Move> {MoveDatabase.Get("Tackle"), MoveDatabase.Get("Quick Attack"), MoveDatabase.Get("U-Turn")}
+            new List<Move> {
+                MoveDatabase.Get("Tackle"), MoveDatabase.Get("Quick Attack"), MoveDatabase.Get("U-Turn"),MoveDatabase.Get("Rest"),
+                MoveDatabase.Get("Giga Drain"),MoveDatabase.Get("Swords Dance"),MoveDatabase.Get("Aerial Ace"),MoveDatabase.Get("Leech Life"),
+                MoveDatabase.Get("Shadow Ball"),MoveDatabase.Get("Psychic"),MoveDatabase.Get("Air Cutter"),MoveDatabase.Get("Wing Attack"),
+                MoveDatabase.Get("Air Slash"),MoveDatabase.Get("Bug Buzz"),MoveDatabase.Get("Ancient Power"),MoveDatabase.Get("Hypnosis")
+            }
         ));
     }
 

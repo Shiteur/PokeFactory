@@ -140,9 +140,28 @@ static class MoveDatabase
         Register(
             new Move(name:"Thunder Punch",type: new[]{PokemonType.Electric},category: MoveCategory.Physical,power: 75,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 10)},makesContact:true)
         );
+        //Flying Moves
+        Register(
+            new Move(name:"Aerial Ace", type: new[]{PokemonType.Flying}, category: MoveCategory.Physical,power:60,accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect()}, neverMiss:true,makesContact:true)
+        );
+        Register(
+            new Move(name:"Air Cutter",type: new[]{PokemonType.Flying}, category: MoveCategory.Physical, power: 60, accuracy: 95, maxPP: 25, target: MoveTarget.adjacent_foe, effects: new IMoveEffect[]{new DamageEffect()},critStage:1)
+        );
+        Register(
+            new Move(name:"Wing Attack", type: new[]{PokemonType.Flying}, category: MoveCategory.Physical,power:60,accuracy:100,maxPP:35,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect()},makesContact:true)
+        );
+        Register(
+            new Move(name:"Air Slash", type: new[]{PokemonType.Flying}, category: MoveCategory.Special,power:75,accuracy:95,maxPP:15,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(()=> new Flinch()))})
+        );
         //Bug Moves
         Register(
             new Move(name:"U-Turn",type:new[]{PokemonType.Bug}, category:MoveCategory.Physical,power: 70, accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new SelfSwitchEffect()},makesContact:true)
+        );
+        Register(
+            new Move(name:"Leech Life", type: new[]{PokemonType.Bug},category: MoveCategory.Physical,power:80,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new HealEffect(0.5,true)},makesContact:true)
+        );
+        Register(
+            new Move(name:"Bug Buzz", type: new[]{PokemonType.Bug}, category: MoveCategory.Special,power:90,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, 1)},affectUser:false))})
         );
         //Rock Moves
         Register(
@@ -153,6 +172,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Stone Edge",type: new[]{PokemonType.Rock}, category: MoveCategory.Physical, power: 100, accuracy: 80, maxPP: 5, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new DamageEffect()},critStage:1)
+        );
+        Register(
+            new Move(name:"Ancient Power", type: new[]{PokemonType.Rock}, category: MoveCategory.Special,power:60,accuracy:100,maxPP:5,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, 1),new StatStageChange(BattleStatsType.Defense, 1),new StatStageChange(BattleStatsType.SpeAttack, 1),new StatStageChange(BattleStatsType.SpeDefense, 1),new StatStageChange(BattleStatsType.Speed, 1)},affectUser:true))})
         );
         //Ground Moves
         Register(
@@ -185,7 +207,17 @@ static class MoveDatabase
         );
         //Psychic Moves
         Register(
-            new Move(name:"Rest",type: new[]{PokemonType.Psychic},category: MoveCategory.Status,power: 0,accuracy:100,maxPP:5,target:MoveTarget.user,effects: new IMoveEffect[]{ new HealEffect(1), new CureStatusEffect(cureUser: true,force: false),new StatusEffect(()=> new Sleep(2))})
+            new Move(name:"Rest",type: new[]{PokemonType.Psychic},category: MoveCategory.Status,power: 0,accuracy:100,maxPP:5,target:MoveTarget.user,effects: new IMoveEffect[]{ new HealEffect(1), new CureStatusEffect(cureUser: true,force: false),new StatusEffect(()=> new Sleep(2))},neverMiss:true)
+        );
+        Register(
+            new Move(name:"Psychic",type: new[]{PokemonType.Psychic},category: MoveCategory.Special,power: 90,accuracy: 100,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser:false))})
+        );
+        Register(
+            new Move(name:"Hypnosis",type: new[]{PokemonType.Psychic},category: MoveCategory.Status,power: 0,accuracy:60,maxPP:20,target:MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{  new CureStatusEffect(cureUser: false,force: false),new StatusEffect(()=> new Sleep(Random.Shared.Next(7)))})
+        );
+        //Ghost Moves
+        Register(
+            new Move(name:"Shadow Ball",type: new[]{PokemonType.Ghost},category: MoveCategory.Special,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser:false))})
         );
         //Ice Moves
         Register(
