@@ -10,12 +10,12 @@ static class PokemonSetDatabase
     {
         Register(new PokemonSet("Bulbasure Set Training", 
         PokemonSpeciesDatabase.Get("Bulbasaur"),
-        10,
+        25,
         "Bold",
         StatGenerator.PerfectIVs(),
         StatGenerator.CustomBlockEVs(252,0,252,0,4,0),
         "Overgrow",
-        new[]{"Tackle","Vine Whip","Body Slam","Leech Seed"},
+        new[]{"Toxic","Giga Drain","Sludge Bomb","Leech Seed"},
         new Leftovers(),
         "Bulbi"));
     }

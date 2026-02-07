@@ -25,7 +25,7 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Leech Seed"),MoveDatabase.Get("Razor Leaf"),MoveDatabase.Get("Synthesis"),MoveDatabase.Get("Giga Drain"),
                 MoveDatabase.Get("Energy Ball"),MoveDatabase.Get("Seed Bomb"),MoveDatabase.Get("Solar Beam"),MoveDatabase.Get("Toxic"), 
                 MoveDatabase.Get("Acid Spray"),MoveDatabase.Get("Sludge Bomb"),MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Swords Dance"),
-                MoveDatabase.Get("Rest") 
+                MoveDatabase.Get("Rest"),MoveDatabase.Get("Charm")
             }
         ));
 
@@ -69,6 +69,26 @@ static class PokemonSpeciesDatabase
             }
         ));
 
+        Register(new PokemonSpecies(
+            "Pikachu",
+            PokemonType.Electric,
+            PokemonType.None,
+            35,
+            55,
+            40,
+            50,
+            50,
+            90,
+            new List<Ability>{AbilityDatabase.Get("Static")},
+            new List<Move>{
+                MoveDatabase.Get("Tail Whip"),MoveDatabase.Get("Growl"),MoveDatabase.Get("Quick Attack"),MoveDatabase.Get("Thunder Wave"),
+                MoveDatabase.Get("Disarming Voice"),MoveDatabase.Get("Draining Kiss"),MoveDatabase.Get("Volt Switch"),MoveDatabase.Get("Body Slam"),
+                MoveDatabase.Get("Rest"),MoveDatabase.Get("Thunder Punch"),MoveDatabase.Get("Surf"),MoveDatabase.Get("Nuzzle"),
+                MoveDatabase.Get("Thunder Shock"),MoveDatabase.Get("Charge Beam"),MoveDatabase.Get("Thunderbolt"),MoveDatabase.Get("Thunder"),
+                MoveDatabase.Get("Play Rough"),MoveDatabase.Get("Charm"),MoveDatabase.Get("Nasty Plot"),MoveDatabase.Get("Swift")
+            }
+        ));
+
         Register(new  PokemonSpecies(
             "Geodude",
             PokemonType.Rock,
@@ -89,6 +109,47 @@ static class PokemonSpeciesDatabase
         ));
 
         Register(new PokemonSpecies(
+            "Gastly",
+            PokemonType.Ghost,
+            PokemonType.Poison,
+            30,
+            35,
+            30,
+            100,
+            35,
+            80,
+            new List<Ability>{AbilityDatabase.Get("Levitate")},
+            new List<Move>{
+                MoveDatabase.Get("Hypnosis"),MoveDatabase.Get("Shadow Ball"),MoveDatabase.Get("Rest"),MoveDatabase.Get("Dark Pulse"),
+                MoveDatabase.Get("Psychic"),MoveDatabase.Get("Acid Spray"),MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),
+                MoveDatabase.Get("Ice Punch"),MoveDatabase.Get("Will-O-Wisp"),MoveDatabase.Get("Giga Drain"),MoveDatabase.Get("Energy Ball"),
+                MoveDatabase.Get("Thunderbolt"),MoveDatabase.Get("Nasty Plot"),MoveDatabase.Get("Sludge Bomb"),MoveDatabase.Get("Thunder"),
+                MoveDatabase.Get("Toxic"),MoveDatabase.Get("Sludge Wave")
+            }
+        ));
+
+        Register(new PokemonSpecies(
+            "Dratini",
+            PokemonType.Dragon,
+            PokemonType.None,
+            41,
+            64,
+            45,
+            50,
+            50,
+            50,
+            new List<Ability>{AbilityDatabase.Get("Shed Skin")},
+            new List<Move>{
+                MoveDatabase.Get("Thunder Wave"),MoveDatabase.Get("Dargon Tail"),MoveDatabase.Get("Aqua Tail"),MoveDatabase.Get("Dragon Dance"),
+                MoveDatabase.Get("Hyper Beam"),MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Rest"),MoveDatabase.Get("Surf"),
+                MoveDatabase.Get("Flamethrower"),MoveDatabase.Get("Thunderbolt"),MoveDatabase.Get("Ice Beam"),MoveDatabase.Get("Hydro Pump"),
+                MoveDatabase.Get("Blizzard"),MoveDatabase.Get("Giga Impact"),MoveDatabase.Get("Dragon Pulse"),MoveDatabase.Get("Thunder"),
+                MoveDatabase.Get("Breaking Swipe"),MoveDatabase.Get("Dragon Rush"),MoveDatabase.Get("Twister"),MoveDatabase.Get("Waterfall"),
+                MoveDatabase.Get("Iron Head")
+            }
+        ));
+
+        Register(new PokemonSpecies(
             "Yanma",
             PokemonType.Bug,
             PokemonType.Flying,
@@ -104,6 +165,27 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Giga Drain"),MoveDatabase.Get("Swords Dance"),MoveDatabase.Get("Aerial Ace"),MoveDatabase.Get("Leech Life"),
                 MoveDatabase.Get("Shadow Ball"),MoveDatabase.Get("Psychic"),MoveDatabase.Get("Air Cutter"),MoveDatabase.Get("Wing Attack"),
                 MoveDatabase.Get("Air Slash"),MoveDatabase.Get("Bug Buzz"),MoveDatabase.Get("Ancient Power"),MoveDatabase.Get("Hypnosis")
+            }
+        ));
+
+        Register(new PokemonSpecies(
+            "Ralts",
+            PokemonType.Psychic,
+            PokemonType.Fairy,
+            28,
+            25,
+            25,
+            45,
+            35,
+            40,
+            new List<Ability>{AbilityDatabase.Get("Synchronise")},
+            new List<Move>{
+                MoveDatabase.Get("Growl"),MoveDatabase.Get("Disarming Voice"),MoveDatabase.Get("Confusion"),MoveDatabase.Get("Hypnosis"),
+                MoveDatabase.Get("Draining Kiss"),MoveDatabase.Get("Psybeam"),MoveDatabase.Get("Charm"),MoveDatabase.Get("Calm Mind"),
+                MoveDatabase.Get("Psychic"),MoveDatabase.Get("Magical Leaf"),MoveDatabase.Get("Swift"),MoveDatabase.Get("Body Slam"),
+                MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),MoveDatabase.Get("Ice Punch"),MoveDatabase.Get("Dazzling Gleam"),
+                MoveDatabase.Get("Thunder Wave"),MoveDatabase.Get("Rest"),MoveDatabase.Get("Will-O-Wisp"),MoveDatabase.Get("Shadow Ball"),
+                MoveDatabase.Get("Thunderbolt")
             }
         ));
     }

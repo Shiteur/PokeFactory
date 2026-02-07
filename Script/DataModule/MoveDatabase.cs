@@ -58,6 +58,15 @@ static class MoveDatabase
         Register(
             new Move(name:"Defense Curl",type: new []{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 40, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Defense, 1)}, affectUser: true)},neverMiss:true)
         );
+        Register(
+            new Move(name:"Hyper Beam",type: new[]{PokemonType.Normal},category: MoveCategory.Special,power: 150,accuracy: 90,maxPP: 5,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new VolatileStatusEffect(() => new Recharge())})
+        );
+        Register(
+            new Move(name:"Giga Impact",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 150,accuracy: 90,maxPP: 5,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new VolatileStatusEffect(() => new Recharge())})
+        );
+        Register(
+            new Move(name:"Swift", type: new[]{PokemonType.Normal}, category: MoveCategory.Special,power:60,accuracy:100,maxPP:20,target: MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{ new DamageEffect()}, neverMiss:true,makesContact:true)
+        );
         //Grass Moves
         Register(
             new Move(name:"Vine Whip",type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power: 45,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),},makesContact:true)
@@ -82,6 +91,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Solar Beam", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:120,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new VolatileStatusEffect(()=> new Charging()),new DamageEffect()})
+        );
+        Register(
+            new Move(name:"Magical Leaf", type: new[]{PokemonType.Grass}, category: MoveCategory.Special,power:60,accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect()}, neverMiss:true,makesContact:true)
         );
         //Fire Moves
         Register(
@@ -127,6 +139,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Flip Turn",type:new[]{PokemonType.Water}, category:MoveCategory.Physical,power: 60, accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new SelfSwitchEffect()},makesContact:true)
         );
+        Register(
+            new Move(name:"Waterfall",type: new[]{PokemonType.Water},category: MoveCategory.Physical,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch()))},makesContact:true)
+        );
         //Electric Moves
         Register(
             new Move(name:"Thunder Wave",type: new[]{PokemonType.Electric}, category: MoveCategory.Status, power: 0, accuracy: 90, maxPP: 20, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatusEffect(() => new Paralysis())})
@@ -139,6 +154,21 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Thunder Punch",type: new[]{PokemonType.Electric},category: MoveCategory.Physical,power: 75,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 10)},makesContact:true)
+        );
+        Register(
+            new Move(name:"Nuzzle",type: new[]{PokemonType.Electric},category: MoveCategory.Physical,power: 20,accuracy: 100,maxPP: 20, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis()),},makesContact:true)
+        );
+        Register(
+            new Move(name:"Thunder Shock",type: new[]{PokemonType.Electric},category: MoveCategory.Special,power: 40,accuracy: 100,maxPP: 30, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 10)})
+        );
+        Register(
+            new Move(name:"Charge Beam",type: new[]{PokemonType.Electric},category: MoveCategory.Special,power: 50,accuracy: 90,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new ChanceEffect(70,new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeAttack, 1)}, affectUser: true))})
+        );
+        Register(
+            new Move(name:"Thunderbolt",type: new[]{PokemonType.Electric},category: MoveCategory.Special,power: 90,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 10)})
+        );
+        Register(
+            new Move(name:"Thunder",type: new[]{PokemonType.Electric},category: MoveCategory.Special,power: 110,accuracy: 70,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 30)})
         );
         //Flying Moves
         Register(
@@ -210,10 +240,19 @@ static class MoveDatabase
             new Move(name:"Rest",type: new[]{PokemonType.Psychic},category: MoveCategory.Status,power: 0,accuracy:100,maxPP:5,target:MoveTarget.user,effects: new IMoveEffect[]{ new HealEffect(1), new CureStatusEffect(cureUser: true,force: false),new StatusEffect(()=> new Sleep(2))},neverMiss:true)
         );
         Register(
+            new Move(name:"Confusion",type: new[]{PokemonType.Psychic},category: MoveCategory.Special,power: 50,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new VolatileStatusEffect(() => new Confusion()))})
+        );
+        Register(
+            new Move(name:"Psybeam",type: new[]{PokemonType.Psychic},category: MoveCategory.Special,power: 65,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new VolatileStatusEffect(() => new Confusion()))})
+        );
+        Register(
             new Move(name:"Psychic",type: new[]{PokemonType.Psychic},category: MoveCategory.Special,power: 90,accuracy: 100,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser:false))})
         );
         Register(
             new Move(name:"Hypnosis",type: new[]{PokemonType.Psychic},category: MoveCategory.Status,power: 0,accuracy:60,maxPP:20,target:MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{  new CureStatusEffect(cureUser: false,force: false),new StatusEffect(()=> new Sleep(Random.Shared.Next(7)))})
+        );
+        Register(
+            new Move(name:"Calm Mind",type: new[]{PokemonType.Psychic}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeAttack, 1),new StatStageChange(BattleStatsType.SpeDefense, 1),}, affectUser: true)},neverMiss:true)
         );
         //Ghost Moves
         Register(
@@ -245,6 +284,15 @@ static class MoveDatabase
         Register(
             new Move(name:"Breaking Swipe", type: new[]{PokemonType.Dragon}, category: MoveCategory.Physical,power:60,accuracy: 90, maxPP: 15, target: MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{new DamageEffect(),new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, -1)},affectUser:false)},makesContact:true)
         );
+        Register(
+            new Move(name:"Dragon Pulse",type: new[]{PokemonType.Dragon},category: MoveCategory.Special,power: 85,accuracy: 100,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect()})
+        );
+        Register(
+            new Move(name:"Dragon Rush",type: new[]{PokemonType.Dragon},category: MoveCategory.Physical,power: 100,accuracy: 75,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch()))},makesContact:true)
+        );
+        Register(
+            new Move(name: "Twister", type: new[]{PokemonType.Dragon},category:MoveCategory.Special,power:40,accuracy:100,maxPP:20,target:MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{ new DamageEffect(), new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch())) })
+        );
         //Dark Moves
         Register(
             new Move(name:"Bite",type: new[]{PokemonType.Dark},category: MoveCategory.Physical,power: 60,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(() => new Flinch()))},makesContact:true)
@@ -252,9 +300,18 @@ static class MoveDatabase
         Register(
             new Move(name:"Crunch",type: new[]{PokemonType.Dark},category: MoveCategory.Physical,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Defense, -1)},affectUser:false))},makesContact:true)
         );
+        Register(
+            new Move(name:"Nasty Plot",type: new []{PokemonType.Dark},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 20, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeAttack, 2)}, affectUser: true)}, neverMiss:true)
+        );
+        Register(
+            new Move(name:"Dark Pulse",type: new[]{PokemonType.Dark},category: MoveCategory.Special,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch()))})
+        );
         //Steel Moves
         Register(
             new Move(name:"Iron Defense",type: new[]{PokemonType.Steel}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 15, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Defense, 2)}, affectUser: true)},neverMiss:true)
+        );
+        Register(
+            new Move(name:"Iron Head",type: new[]{PokemonType.Steel},category: MoveCategory.Physical,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(() => new Flinch()))},makesContact:true)
         );
         //Fairy Moves
         Register(
@@ -262,6 +319,15 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Draining Kiss",type:new[]{PokemonType.Fairy}, category: MoveCategory.Special,power:50,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{new DamageEffect(), new HealEffect(0.75,true)},makesContact:true)
+        );
+        Register(
+            new Move(name:"Play Rough",type: new[]{PokemonType.Fairy},category: MoveCategory.Physical,power: 90,accuracy: 90,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new ChanceEffect(10,new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, -1)}, affectUser: false))},makesContact:true)
+        );
+        Register(
+            new Move(name:"Charm",type: new []{PokemonType.Fairy},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 20, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, -2)}, affectUser: false)})
+        );
+        Register(
+            new Move(name:"Dazzling Gleam", type: new[]{PokemonType.Fairy}, category: MoveCategory.Special,power: 80, accuracy:100,maxPP:10,target:MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{new DamageEffect()})
         );
     }
 
