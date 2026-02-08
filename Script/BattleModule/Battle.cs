@@ -87,7 +87,7 @@ class Battle
                 if(!team.HasAlivePokemon()) continue;
 
                 Pokemon newActive = controller.ChooseSwitch(team, team.Active);
-                team.Switch(newActive);
+                team.Switch(newActive,field.GetOpponent(team.Active).First());
 
                 Console.WriteLine($"{newActive.Nickname} entered the battle !");
             }

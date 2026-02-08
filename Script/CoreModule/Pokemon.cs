@@ -162,9 +162,14 @@ class Pokemon{
         CurrentStatus?.OnTurnEnd(this);
         if (CurrentStatus?.IsFinished == true) CureStatus();
     }
-    public void OnSwitchIn()
+    public void OnSwitchIn(Pokemon opponent)
     {
         CurrentStatus?.OnSwitchIn(this);
+        CurrentAbility?.OnSwitchIn(this,opponent);
+    }
+
+    public void OnSwitchOut()
+    {
         BattleStats.ResetStat();
     }
 

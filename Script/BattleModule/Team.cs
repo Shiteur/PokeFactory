@@ -22,12 +22,14 @@ class Team
         return Pokemons.Contains(pokemon) && pokemon.Pv > 0 && pokemon != Active;
     }
 
-    public void Switch(Pokemon pokemon)
+    public void Switch(Pokemon pokemon, Pokemon opponent)
     {
         if(!CanSwitchTo(pokemon)) throw new InvalidOperationException("Invalid switch!");
-        Active.OnSwitchIn(); //Before the Switch reset stat, toxic count ...
+        Active.OnSwitchOut(); //Before the Switch reset stat
 
         Active = pokemon;
+        Active.OnSwitchIn(opponent);
+
     }
 
     public bool HasAlivePokemonExcept(Pokemon pokemon)
