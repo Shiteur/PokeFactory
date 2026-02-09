@@ -27,6 +27,11 @@ static class AbilityDatabase
         Register(new PoisonPoint());
         Register(new RoughSkin());
         Register(new IronBarbs());
+        Register(new Adaptability());
+        Register(new HyperCutter());
+        Register(new Intimidate());
+        Register(new KeenEye());
+        Register(new WeakArmor());
 
     }
 
