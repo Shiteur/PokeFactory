@@ -6,6 +6,7 @@ interface IHeldItem
 {
     string Name {get;}
     double mod2 {get;}
+    IHeldItem Clone();
 
     void OnTurnEnd(Pokemon holder);
     void OnBeforeDamage(Pokemon holder, ref int damage);

@@ -7,6 +7,7 @@ class CheriBerry : IConsumableItem
     public string Name => "Cheri Berry";
     public bool Consumed{get; private set;}
     public double mod2 => 1.0;
+    public IHeldItem Clone() =>new CheriBerry();
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
     public void OnTurnEnd(Pokemon holder)
     {

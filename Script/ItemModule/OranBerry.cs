@@ -7,7 +7,7 @@ class OranBerry : IConsumableItem
     public string Name => "Oran Berry";
     public bool Consumed {get; private set;}
     public double mod2 => 1.0;
-
+    public IHeldItem Clone() =>new OranBerry();
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
     public void OnAddVolatileStatus(Pokemon holder,IVolatileStatus status){}
     public void OnTryApplyStatus(Pokemon holder){}

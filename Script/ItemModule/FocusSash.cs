@@ -7,6 +7,7 @@ class FocusSash : IConsumableItem
     public bool Consumed {get; private set;}
     public string Name => "Focus Sash";
     public double mod2 => 1.0;
+    public IHeldItem Clone() =>new FocusSash();
 
     public void OnBeforeDamage(Pokemon holder, ref int damage)
     {

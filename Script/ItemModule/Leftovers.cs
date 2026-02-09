@@ -6,7 +6,7 @@ class Leftovers : IHeldItem
 {
     public string Name => "Leftovers";
     public double mod2 => 1;
-
+    public IHeldItem Clone() =>new Leftovers();
     public void OnTurnEnd(Pokemon holder)
     {
         int heal = holder.MaxPv / 16;
