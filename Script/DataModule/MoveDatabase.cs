@@ -81,7 +81,7 @@ static class MoveDatabase
             new Move(name:"Synthesis", type:new[]{PokemonType.Grass}, category: MoveCategory.Status, power:0, accuracy: 100,maxPP: 5,target: MoveTarget.user,effects:new IMoveEffect[]{new HealEffect(0.25)},neverMiss:true)
         );
         Register(
-            new Move(name:"Giga Drain", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:75,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new HealEffect(0.5,true)})
+            new Move(name:"Giga Drain", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:75,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new VampiEffect(0.5)})
         );
         Register(
             new Move(name:"Energy Ball", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:90,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser: false))})
@@ -188,7 +188,7 @@ static class MoveDatabase
             new Move(name:"U-Turn",type:new[]{PokemonType.Bug}, category:MoveCategory.Physical,power: 70, accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new SelfSwitchEffect()},makesContact:true)
         );
         Register(
-            new Move(name:"Leech Life", type: new[]{PokemonType.Bug},category: MoveCategory.Physical,power:80,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new HealEffect(0.5,true)},makesContact:true)
+            new Move(name:"Leech Life", type: new[]{PokemonType.Bug},category: MoveCategory.Physical,power:80,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new VampiEffect(0.5)},makesContact:true)
         );
         Register(
             new Move(name:"Bug Buzz", type: new[]{PokemonType.Bug}, category: MoveCategory.Special,power:90,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, 1)},affectUser:false))})
@@ -318,7 +318,7 @@ static class MoveDatabase
             new Move(name:"Disarming Voice", type: new[]{PokemonType.Fairy}, category: MoveCategory.Special,power: 40, accuracy:100,maxPP:15,target:MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{new DamageEffect()},neverMiss:true)
         );
         Register(
-            new Move(name:"Draining Kiss",type:new[]{PokemonType.Fairy}, category: MoveCategory.Special,power:50,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{new DamageEffect(), new HealEffect(0.75,true)},makesContact:true)
+            new Move(name:"Draining Kiss",type:new[]{PokemonType.Fairy}, category: MoveCategory.Special,power:50,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{new DamageEffect(), new VampiEffect(0.75)},makesContact:true)
         );
         Register(
             new Move(name:"Play Rough",type: new[]{PokemonType.Fairy},category: MoveCategory.Physical,power: 90,accuracy: 90,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new ChanceEffect(10,new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, -1)}, affectUser: false))},makesContact:true)
