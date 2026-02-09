@@ -16,6 +16,7 @@ abstract class Ability{
     }
 
     public virtual double ModifyDamage(Move move , Pokemon attacker, Pokemon target) => 1.0;
+    public virtual double ModifyStab(double stab)=>stab;
     public virtual bool PreventStatLowering(BattleStatsType stat) => false;
     public virtual void OnStatusApplied(Pokemon pokemon, StatusPrototype status, Pokemon? source) {}
     public virtual bool PreventStatus(StatusPrototype status) => false;
@@ -24,6 +25,7 @@ abstract class Ability{
 
     public virtual void OnBeforeDamage(Pokemon holder, Pokemon attacker, Move move, ref int damage){}
     public virtual void OnContact(Pokemon holder, Pokemon attacker, Move move){}
+    public virtual void OnTakingDamage(Pokemon holder, Pokemon attacker, Move move){}
     public virtual void OnSwitchIn(Pokemon holder, Pokemon ennemi){}
     public virtual void OnStatLowered(Pokemon holder, BattleStatsType stat){}
 

@@ -18,7 +18,7 @@ class StatChangeEffect : IMoveEffect
         var realTargets = affectUser ? new[] { user } : targets;
         foreach (var target in realTargets)
         {
-            target.BattleStats.ChangeStages(changes);
+            target.BattleStats.ChangeStages(changes,user,target);
         }
     }
 } 

@@ -1,3 +1,5 @@
+using PokemonGame.CoreModule;
+
 namespace PokemonGame.StatsModule;
 class BattleStats
 {
@@ -19,10 +21,11 @@ class BattleStats
         if(stages[stat] != old)
             Console.WriteLine($"The {stat} stage changed to {stages[stat]}!");
     }
-    public void ChangeStages(IEnumerable<StatStageChange> changes)
+    public void ChangeStages(IEnumerable<StatStageChange> changes,Pokemon user, Pokemon target)
     {
         foreach (var change in changes)
         {
+            if(target != user && !target.CurrentAbility.PreventStatLowering(change.StatType))
             ChangeStage(change.StatType, change.Amount);
         }
     }

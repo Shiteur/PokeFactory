@@ -120,6 +120,7 @@ static class DamageCalculator
                 continue;
             }
         }
+        Stab=attacker.CurrentAbility.ModifyStab(Stab);
 
         double burn=1.0;
         if(attacker.CurrentStatus != null && attacker.CurrentStatus.ReducesPhysicalDamage)

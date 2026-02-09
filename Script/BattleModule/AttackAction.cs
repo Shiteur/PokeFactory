@@ -16,15 +16,16 @@ class AttackAction : BattleAction
     {
         if(User.Pv <= 0)return; //A dead pokemon can't attack
 
-        var targets = ResolveTargets(field);
+        IEnumerable<Pokemon> targets = ResolveTargets(field);
 
         Console.WriteLine($"{User.Nickname} used {_move.Name}!");
         _move.UsePP();
 
-        foreach(var effect in _move.Effects)
+        foreach(IMoveEffect effect in _move.Effects)
         {
             effect.Apply(User,targets,_move, field);
         }
+
     }
 
     private IEnumerable<Pokemon> ResolveTargets(BattleField field)
