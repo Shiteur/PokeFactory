@@ -32,6 +32,7 @@ static class AbilityDatabase
         Register(new Intimidate());
         Register(new KeenEye());
         Register(new WeakArmor());
+        Register(new Multiscale());
 
     }
 
