@@ -99,6 +99,7 @@ class Pokemon{
     {
         status.OnApply(this, source);
         VolatileStatuses.Add(status);
+        HeldItem?.OnAddVolatileStatus(this,status);
     }
 
     public bool TryApplyStatus(StatusPrototype newStatus, bool force = false, Pokemon? source = null)
@@ -119,6 +120,7 @@ class Pokemon{
         CurrentAbility?.OnStatusApplied(this, newStatus, source);
 
         Console.WriteLine($"{Nickname} is now affected by {newStatus.Name}.");
+        HeldItem?.OnTryApplyStatus(this);
         return true;
     }
 

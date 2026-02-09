@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.StatusModule;
 
 namespace PokemonGame.ItemModule;
 class Leftovers : IHeldItem
@@ -13,4 +14,6 @@ class Leftovers : IHeldItem
     }
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
     public void OnAfterDamage(Pokemon holder, ref int damage){}
+    public void OnAddVolatileStatus(Pokemon holder,IVolatileStatus status){}
+    public void OnTryApplyStatus(Pokemon holder){}
 }

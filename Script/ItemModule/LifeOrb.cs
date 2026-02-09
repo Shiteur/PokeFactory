@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.StatusModule;
 
 namespace PokemonGame.ItemModule;
 class LIfeOrb : IHeldItem
@@ -7,6 +8,8 @@ class LIfeOrb : IHeldItem
     public double mod2 => 1.3;
     public void OnAfterDamage(Pokemon holder, ref int damage){}
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
+    public void OnAddVolatileStatus(Pokemon holder,IVolatileStatus status){}
+    public void OnTryApplyStatus(Pokemon holder){}
 
     public void OnTurnEnd(Pokemon holder)
     {

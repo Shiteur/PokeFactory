@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.StatusModule;
 
 namespace PokemonGame.ItemModule;
 interface IHeldItem
@@ -9,4 +10,6 @@ interface IHeldItem
     void OnTurnEnd(Pokemon holder);
     void OnBeforeDamage(Pokemon holder, ref int damage);
     void OnAfterDamage(Pokemon holder, ref int damage);
+   void OnTryApplyStatus(Pokemon holder);
+   void OnAddVolatileStatus(Pokemon holder,IVolatileStatus status);
 }
