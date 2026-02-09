@@ -1,5 +1,7 @@
 using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
+using PokemonGame.MoveModule;
+using PokemonGame.StatsModule;
 
 namespace PokemonGame.ItemModule;
 class SitrusBerry : IConsumableItem
@@ -8,7 +10,10 @@ class SitrusBerry : IConsumableItem
     public bool Consumed {get; private set;}
     public double mod2 => 1.0;
     public IHeldItem Clone() =>new SitrusBerry();
+    public void OnSwitchOut(){}
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
+    public void OnBeforeMove(Pokemon holder, Move move, ref bool canMove){}
+    public double ModifyStat(BattleStatsType stat, double value) => value;
     public void OnTurnEnd(Pokemon holder){}
     public void OnAddVolatileStatus(Pokemon holder,IVolatileStatus status){}
     public void OnTryApplyStatus(Pokemon holder){}

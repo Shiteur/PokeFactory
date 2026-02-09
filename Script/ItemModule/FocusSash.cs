@@ -1,5 +1,7 @@
 using PokemonGame.StatusModule;
 using PokemonGame.CoreModule;
+using PokemonGame.MoveModule;
+using PokemonGame.StatsModule;
 
 namespace PokemonGame.ItemModule;
 class FocusSash : IConsumableItem
@@ -22,4 +24,7 @@ class FocusSash : IConsumableItem
     public void OnTryApplyStatus(Pokemon holder){}
     public void OnAfterDamage(Pokemon holder, ref int damage){}
     public void OnTurnEnd(Pokemon holder){}
+    public void OnBeforeMove(Pokemon holder, Move move, ref bool canMove){}
+    public double ModifyStat(BattleStatsType stat, double value) => value;
+    public void OnSwitchOut(){}
 }

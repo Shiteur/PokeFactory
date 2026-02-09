@@ -1,5 +1,7 @@
 using PokemonGame.StatusModule;
 using PokemonGame.CoreModule;
+using PokemonGame.MoveModule;
+using PokemonGame.StatsModule;
 
 namespace PokemonGame.ItemModule;
 class PersimBerry : IConsumableItem
@@ -8,7 +10,10 @@ class PersimBerry : IConsumableItem
     public bool Consumed{get; private set;}
     public double mod2 => 1.0;
     public IHeldItem Clone() =>new PersimBerry();
+    public void OnSwitchOut(){}
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
+    public void OnBeforeMove(Pokemon holder, Move move, ref bool canMove){}
+    public double ModifyStat(BattleStatsType stat, double value) => value;
     public void OnTurnEnd(Pokemon holder)
     {
         if(Consumed)return;

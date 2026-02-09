@@ -1,5 +1,7 @@
 using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
+using PokemonGame.MoveModule;
+using PokemonGame.StatsModule;
 
 namespace PokemonGame.ItemModule;
 interface IHeldItem
@@ -9,8 +11,11 @@ interface IHeldItem
     IHeldItem Clone();
 
     void OnTurnEnd(Pokemon holder);
+    void OnSwitchOut();
     void OnBeforeDamage(Pokemon holder, ref int damage);
     void OnAfterDamage(Pokemon holder, ref int damage);
    void OnTryApplyStatus(Pokemon holder);
    void OnAddVolatileStatus(Pokemon holder,IVolatileStatus status);
+   void OnBeforeMove(Pokemon holder, Move move, ref bool canMove);
+   double ModifyStat(BattleStatsType stat, double value);
 }

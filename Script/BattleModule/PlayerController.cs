@@ -64,6 +64,14 @@ class PlayerController : IBattleController
             Console.WriteLine("This move has no PP left!");
             return null;
         }
+        
+        bool moveOk=true;
+        pokemon.HeldItem?.OnBeforeMove(pokemon,moveChoose,ref moveOk);
+        if (!moveOk)
+        {
+            Console.WriteLine("Invalid move selection!");
+            return null;
+        }
 
         return new AttackAction(pokemon,moveChoose);
     }

@@ -80,8 +80,16 @@ class AIController : IBattleController
     {
         Pokemon user = action.User;
         Pokemon ennemi = field.GetOpponent(action.User).First();
+        bool moveOk=true;
+        
         Move move = action.Move;
         int scoreMove=0;
+
+        user.HeldItem?.OnBeforeMove(user,move,ref moveOk);
+        if (!moveOk)
+        {
+            return -int.MaxValue;//unpossible move
+        }
 
         int dmgToOpponent = DamageCalculator.EstimateDamage(move,user,ennemi);
         int dmgTakeByEnnemie = DamageCalculator.EstimateBestDamage(ennemi, user);
