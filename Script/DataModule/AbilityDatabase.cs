@@ -1,5 +1,4 @@
 using PokemonGame.AbilityModule;
-using PokemonGame.StatusModule;
 
 namespace PokemonGame.DataModule;
 static class AbilityDatabase
@@ -36,7 +35,12 @@ static class AbilityDatabase
 
     }
 
-    private static void Register(Ability ability) => _abilitys[ability.Name] = ability;
+    private static void Register(Ability ability)
+    {
+        if(_abilitys.ContainsKey(ability.Name)) throw new Exception($"Ability {ability.Name} already registered");
+
+       _abilitys[ability.Name] = ability;
+    }
 
     public static Ability Get(string name) {
         if(!_abilitys.ContainsKey(name)) throw new Exception($"Ability {name} not found!");
