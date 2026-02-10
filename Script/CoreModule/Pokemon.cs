@@ -45,7 +45,7 @@ class Pokemon{
         Nickname = species.Name;
         Level = level;
         Nature = NatureDatabase.GetRondomNature();
-        Gender = Random.Shared.Next(1000) <= species.MaleRate;
+        Gender = Random.Shared.Next(1000) < species.MaleRate;
 
         IVs = StatGenerator.RandomIVs();
         EVs = StatGenerator.EmptyEVs(); // All EVs start at 0

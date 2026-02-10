@@ -11,7 +11,7 @@ static class PokemonSpeciesDatabase
     {
         Register(new PokemonSpecies(
             "Bulbasaur",
-            874,
+            875,
             PokemonType.Grass,
             PokemonType.Poison,
             45, 
@@ -32,7 +32,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Charmander",
-            874,
+            875,
             PokemonType.Fire,
             PokemonType.None,
             39,
@@ -53,7 +53,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Squirtle",
-            874,
+            875,
             PokemonType.Water,
             PokemonType.None,
             44,
@@ -68,13 +68,33 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Rapid Spin"),MoveDatabase.Get("Bite"),MoveDatabase.Get("Aqua Jet"),MoveDatabase.Get("Water Pulse"),
                 MoveDatabase.Get("Aqua Tail"),MoveDatabase.Get("Hydro Pump"),MoveDatabase.Get("Surf"),MoveDatabase.Get("Flip Turn"),
                 MoveDatabase.Get("Shell Smash"),MoveDatabase.Get("Ice Beam"),MoveDatabase.Get("Blizzard"),MoveDatabase.Get("Mud Shot"),
-                MoveDatabase.Get("Body Slam"), MoveDatabase.Get("Rest"), MoveDatabase.Get("Ice Punch"),MoveDatabase.Get("Iron Defense")
+                MoveDatabase.Get("Body Slam"), MoveDatabase.Get("Rest"), MoveDatabase.Get("Ice Punch"),MoveDatabase.Get("Iron Defense"),
+                MoveDatabase.Get("Headbutt")
+            }
+        ));
+
+        Register(new PokemonSpecies(
+            "Pidgey",
+            500,
+            PokemonType.Normal,
+            PokemonType.Flying,
+            40,
+            45,
+            40,
+            35,
+            35,
+            56,
+            new List<Ability>{AbilityDatabase.Get("Keen Eye")},
+            new List<Move>{
+                MoveDatabase.Get("Tackle"),MoveDatabase.Get("Growl"),MoveDatabase.Get("Gust"),MoveDatabase.Get("Quick Attack"),
+                MoveDatabase.Get("Twister"),MoveDatabase.Get("Wing Attack"),MoveDatabase.Get("Air Slash"),MoveDatabase.Get("Hurricane"),
+                MoveDatabase.Get("Brave Bird"),MoveDatabase.Get("Aerial Ace"),MoveDatabase.Get("U-Turn"),MoveDatabase.Get("Headbutt")
             }
         ));
 
         Register(new PokemonSpecies(
             "Pikachu",
-            499,
+            500,
             PokemonType.Electric,
             PokemonType.None,
             35,
@@ -95,7 +115,7 @@ static class PokemonSpeciesDatabase
 
         Register(new  PokemonSpecies(
             "Geodude",
-            499,
+            500,
             PokemonType.Rock,
             PokemonType.Ground,
             40,
@@ -115,7 +135,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Gastly",
-            499,
+            500,
             PokemonType.Ghost,
             PokemonType.Poison,
             30,
@@ -136,7 +156,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Dratini",
-            499,
+            500,
             PokemonType.Dragon,
             PokemonType.None,
             41,
@@ -158,7 +178,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Yanma",
-            499,
+            500,
             PokemonType.Bug,
             PokemonType.Flying,
             65,
@@ -178,7 +198,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Ralts",
-            499,
+            500,
             PokemonType.Psychic,
             PokemonType.Fairy,
             28,

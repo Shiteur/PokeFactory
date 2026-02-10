@@ -67,6 +67,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Swift", type: new[]{PokemonType.Normal}, category: MoveCategory.Special,power:60,accuracy:100,maxPP:20,target: MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{ new DamageEffect()}, neverMiss:true,makesContact:true)
         );
+        Register(
+            new Move(name:"Headbutt", type: new[]{PokemonType.Normal}, category: MoveCategory.Physical,power:70,accuracy:100,maxPP:15,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(()=> new Flinch()))},makesContact:true)
+        );
         //Grass Moves
         Register(
             new Move(name:"Vine Whip",type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power: 45,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),},makesContact:true)
@@ -172,6 +175,9 @@ static class MoveDatabase
         );
         //Flying Moves
         Register(
+            new Move(name:"Gust",type: new[]{PokemonType.Flying}, category: MoveCategory.Special, power: 40, accuracy: 100, maxPP: 35, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new DamageEffect()})
+        );
+        Register(
             new Move(name:"Aerial Ace", type: new[]{PokemonType.Flying}, category: MoveCategory.Physical,power:60,accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect()}, neverMiss:true,makesContact:true)
         );
         Register(
@@ -182,6 +188,12 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Air Slash", type: new[]{PokemonType.Flying}, category: MoveCategory.Special,power:75,accuracy:95,maxPP:15,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(()=> new Flinch()))})
+        );
+        Register(
+            new Move(name:"Brave Bird", type: new[]{PokemonType.Flying}, category: MoveCategory.Physical,power:120,accuracy:100,maxPP:15,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new RecoilDamageEffect(1/3)},makesContact:true)
+        );
+        Register(
+            new Move(name:"Hurricane",type: new[]{PokemonType.Flying},category: MoveCategory.Special,power: 110,accuracy: 70,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(() => new Confusion()))})
         );
         //Bug Moves
         Register(

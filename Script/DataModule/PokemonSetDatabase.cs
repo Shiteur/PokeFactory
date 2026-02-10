@@ -19,6 +19,66 @@ static class PokemonSetDatabase
         true,
         "Leftovers",
         "Bulbi"));
+
+        Register(new PokemonSet("Charmander Set Training", 
+        PokemonSpeciesDatabase.Get("Charmander"),
+        25,
+        "Modest",
+        StatGenerator.PerfectIVs(),
+        StatGenerator.CustomBlockEVs(4,0,0,252,0,252),
+        "Blaze",
+        new[]{"Dragon Breath","Flamethrower","Rest","Will-O-Wisp"},
+        true,
+        "Lum Berry",
+        "Fire"));
+
+        Register(new PokemonSet("Squirtle Set Training", 
+        PokemonSpeciesDatabase.Get("Squirtle"),
+        25,
+        "Modest",
+        StatGenerator.PerfectIVs(),
+        StatGenerator.CustomBlockEVs(4,0,0,252,0,252),
+        "Torrent",
+        new[]{"Surf","Ice Beam","Aqua Jet","Shell Smash"},
+        true,
+        "Life Orb",
+        "Ninja Tortle"));
+
+        Register(new PokemonSet("Pidgey Set Training", 
+        PokemonSpeciesDatabase.Get("Pidgey"),
+        25,
+        "Adamant",
+        StatGenerator.PerfectIVs(),
+        StatGenerator.CustomBlockEVs(4,252,0,0,0,252),
+        "Keen Eye",
+        new[]{"Brave Bird","Headbutt","Quick Attack","Aerial Ace"},
+        true,
+        "Choice Band",
+        "Flappy Bird"));
+
+        Register(new PokemonSet("Geodude Set Training", 
+        PokemonSpeciesDatabase.Get("Geodude"),
+        25,
+        "Impish",
+        StatGenerator.PerfectIVs(),
+        StatGenerator.CustomBlockEVs(252,252,4,0,0,0),
+        "Sturdy",
+        new[]{"Earthquake","Stone Edge","Body Slam","Thunder Punch"},
+        true,
+        "Assault Vest",
+        "Hard Rock"));
+
+        Register(new PokemonSet("Yanma Set Training", 
+        PokemonSpeciesDatabase.Get("Yanma"),
+        25,
+        "Modest",
+        StatGenerator.PerfectIVs(),
+        StatGenerator.CustomBlockEVs(54,0,0,252,0,202),
+        "Speed Boost",
+        new[]{"Bug Buzz","Air Slash","Psychic","U-Turn"},
+        true,
+        "Focus Sash",
+        "Sonic the Bug"));
     }
 
     private static void Register(PokemonSet pokemonSet)
@@ -29,4 +89,14 @@ static class PokemonSetDatabase
     }
 
     public static PokemonSet GetRodom() => _sets[Random.Shared.Next(_sets.Count)];
+
+    public static PokemonSet Get(string name)
+    {
+        if(!_sets.Any(p => p.Name == name)) throw new Exception($"PokemonSet {name} not found!");
+        foreach(var s in _sets)
+        {
+            if(s.Name == name) return s;
+        }
+        return GetRodom();
+    }
 }
