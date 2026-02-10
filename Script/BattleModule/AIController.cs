@@ -190,13 +190,16 @@ class AIController : IBattleController
         return score;
     }
 
-    private int SpeedPokemon(Pokemon pokemon)
+    public int SpeedPokemon(Pokemon pokemon)
     {
         double para1=1.0;
         if(pokemon.CurrentStatus != null && pokemon.CurrentStatus.ReducesSpeed)
         {
             para1=0.5;
         }
+        if(pokemon.HeldItem!=null)
+        return (int)Math.Floor(pokemon.HeldItem.ModifyStat(BattleStatsType.Speed, pokemon.Speed * StatBattleMultiplier.Get(pokemon.BattleStats.GetStage(BattleStatsType.Speed))*para1));
+        
         return (int)Math.Floor(pokemon.Speed * StatBattleMultiplier.Get(pokemon.BattleStats.GetStage(BattleStatsType.Speed))*para1);
     }
 }

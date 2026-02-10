@@ -91,14 +91,30 @@ static class DamageCalculator
             else
             {
                 attackBoost = StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.SpeAttack));
-                defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense));
+                defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.SpeDefense));
                 attackStat = attacker.SpeAttack;
                 defenseStat = target.SpeDefense;
             }
         }
+        if(attacker.HeldItem != null)
+        {
+            attackStat = move.Category == MoveCategory.Physical? (int)Math.Floor(attacker.HeldItem.ModifyStat(BattleStatsType.Attack, attackStat * attackBoost)) : (int)Math.Floor(attacker.HeldItem.ModifyStat(BattleStatsType.SpeAttack, attackStat * attackBoost));
+        }
+        else
+        {
+            attackStat = (int)Math.Floor(attackStat * attackBoost);
+        }
+        if(target.HeldItem != null)
+        {
+            defenseStat = move.Category == MoveCategory.Physical? (int)Math.Floor(target.HeldItem.ModifyStat(BattleStatsType.Defense, defenseStat * defenseBoost)) : (int)Math.Floor(target.HeldItem.ModifyStat(BattleStatsType.SpeDefense, defenseStat * defenseBoost));
+        }
+        else
+        {
+            defenseStat = (int)Math.Floor(defenseStat * defenseBoost);
+        }
 
-        attackStat = (int)Math.Floor(attackStat * attackBoost);
-        defenseStat = (int)Math.Floor(defenseStat * defenseBoost);
+        
+        
         int power = (int) Math.Floor(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target)); 
 
         int miss = random.Next(1, 101);

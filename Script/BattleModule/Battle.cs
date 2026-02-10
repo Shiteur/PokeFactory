@@ -103,6 +103,9 @@ class Battle
         {
             para1=0.5;
         }
+        if(pokemon.HeldItem!=null)
+        return (int)Math.Floor(pokemon.HeldItem.ModifyStat(BattleStatsType.Speed, pokemon.Speed * StatBattleMultiplier.Get(pokemon.BattleStats.GetStage(BattleStatsType.Speed))*para1));
+        
         return (int)Math.Floor(pokemon.Speed * StatBattleMultiplier.Get(pokemon.BattleStats.GetStage(BattleStatsType.Speed))*para1);
     }
 }
