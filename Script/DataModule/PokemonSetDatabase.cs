@@ -16,7 +16,8 @@ static class PokemonSetDatabase
         StatGenerator.CustomBlockEVs(252,0,252,0,4,0),
         "Overgrow",
         new[]{"Toxic","Giga Drain","Sludge Bomb","Leech Seed"},
-        new Leftovers(),
+        true,
+        "Leftovers",
         "Bulbi"));
     }
 

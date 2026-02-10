@@ -11,13 +11,14 @@ static class PokemonFactory
         if(!string.IsNullOrEmpty(set.NicknamePoke))
         pokemon.SetNickName(set.NicknamePoke);
 
-        if(set.HeldItem !=null)
-        pokemon.SetItem(set.HeldItem);
+        if(!string.IsNullOrEmpty(set.HeldItemName))
+        pokemon.SetItem(ItemDatabase.Get(set.HeldItemName));
 
         pokemon.SetNature(NatureDatabase.Get(set.NatureName));
         pokemon.SetIVs(set.IVs);
         pokemon.SetEVs(set.EVs);
         pokemon.SetAbility(AbilityDatabase.Get(set.AbilityName));
+        pokemon.SetGender(set.Gender);
 
         foreach(string move in set.MovesName) pokemon.LearnMove(MoveDatabase.Get(move));
 

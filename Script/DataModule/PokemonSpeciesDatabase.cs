@@ -11,6 +11,7 @@ static class PokemonSpeciesDatabase
     {
         Register(new PokemonSpecies(
             "Bulbasaur",
+            874,
             PokemonType.Grass,
             PokemonType.Poison,
             45, 
@@ -31,6 +32,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Charmander",
+            874,
             PokemonType.Fire,
             PokemonType.None,
             39,
@@ -51,6 +53,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Squirtle",
+            874,
             PokemonType.Water,
             PokemonType.None,
             44,
@@ -71,6 +74,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Pikachu",
+            499,
             PokemonType.Electric,
             PokemonType.None,
             35,
@@ -91,6 +95,7 @@ static class PokemonSpeciesDatabase
 
         Register(new  PokemonSpecies(
             "Geodude",
+            499,
             PokemonType.Rock,
             PokemonType.Ground,
             40,
@@ -110,6 +115,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Gastly",
+            499,
             PokemonType.Ghost,
             PokemonType.Poison,
             30,
@@ -130,6 +136,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Dratini",
+            499,
             PokemonType.Dragon,
             PokemonType.None,
             41,
@@ -151,6 +158,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Yanma",
+            499,
             PokemonType.Bug,
             PokemonType.Flying,
             65,
@@ -170,6 +178,7 @@ static class PokemonSpeciesDatabase
 
         Register(new PokemonSpecies(
             "Ralts",
+            499,
             PokemonType.Psychic,
             PokemonType.Fairy,
             28,

@@ -8,6 +8,7 @@ sealed class PokemonSet
 {
     public string Name {get;}
     public PokemonSpecies Species { get; }
+    public bool Gender{get;}
 
     public string? NicknamePoke {get;}
     public int Level{get;}
@@ -18,9 +19,9 @@ sealed class PokemonSet
     public string AbilityName{get;}
     public IReadOnlyList<string> MovesName{get;}
 
-    public IHeldItem? HeldItem{get;}
+    public string? HeldItemName{get;}
 
-    public PokemonSet(string name, PokemonSpecies species, int level, string nature, StatBlock ivs, StatBlock evs, string abilityName, IEnumerable<string> movesName, IHeldItem? heldItem=null, string? nicknamePoke=null)
+    public PokemonSet(string name, PokemonSpecies species, int level, string nature, StatBlock ivs, StatBlock evs, string abilityName, IEnumerable<string> movesName,bool gender=false, string? heldItemName=null, string? nicknamePoke=null)
     {
         Name = name;
         Species = species;
@@ -30,8 +31,9 @@ sealed class PokemonSet
         IVs = ivs;
         EVs = evs;
         AbilityName = abilityName;
+        Gender=gender;
 
-        HeldItem = heldItem;
+        HeldItemName = heldItemName;
 
         CheckMoves(movesName);
         MovesName = movesName.ToList();

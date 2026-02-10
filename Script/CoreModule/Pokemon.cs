@@ -13,6 +13,7 @@ class Pokemon{
     public int Level {get; private set;}
 
     public Nature Nature {get; set;}
+    public bool Gender {get;set;}//false for female and true for male.
 
     // Stats
     public int MaxPv {get; private set;}
@@ -44,6 +45,7 @@ class Pokemon{
         Nickname = species.Name;
         Level = level;
         Nature = NatureDatabase.GetRondomNature();
+        Gender = Random.Shared.Next(1000) <= species.MaleRate;
 
         IVs = StatGenerator.RandomIVs();
         EVs = StatGenerator.EmptyEVs(); // All EVs start at 0
@@ -83,7 +85,7 @@ class Pokemon{
 
         return Species.PossibleAbilities[0]; // For simplicity, just take the first ability
     }
-
+    public void SetGender(bool gender) => Gender=gender;
     public void SetNickName(string name) => Nickname = name;
     public void SetNature(Nature nature) => Nature = nature;
     public void SetIVs(StatBlock ivs) => IVs = ivs;

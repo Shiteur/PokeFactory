@@ -5,6 +5,7 @@ using PokemonGame.MoveModule;
 namespace PokemonGame.DataModule;
 class PokemonSpecies{
     public string Name {get;}
+    public int MaleRate {get;}
     public PokemonType Type1 {get;}
     public PokemonType Type2 {get;}
 
@@ -18,8 +19,9 @@ class PokemonSpecies{
     public IReadOnlyList<Ability> PossibleAbilities {get;}
     public IReadOnlyList<Move> LearnableMoves {get;}
 
-    public PokemonSpecies(string name, PokemonType type1, PokemonType type2, int baseMaxPv, int baseAttack, int baseDefense, int baseSpeAttack, int baseSpeDefense, int baseSpeed, List<Ability> possibleAbilities, List<Move> learnableMoves){
+    public PokemonSpecies(string name,int maleRate, PokemonType type1, PokemonType type2, int baseMaxPv, int baseAttack, int baseDefense, int baseSpeAttack, int baseSpeDefense, int baseSpeed, List<Ability> possibleAbilities, List<Move> learnableMoves){
         Name = name;
+        MaleRate=maleRate;
         Type1 = type1;
         Type2 = type2;
 
