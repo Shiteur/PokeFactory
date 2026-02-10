@@ -8,12 +8,18 @@ class Game
 {
     static void Main()
     {
-        /*
-        
+        //Create Pokemon for test
+        PokemonSet poke1 = PokemonSetDatabase.Get("Bulbasure Set Training");
+        PokemonSet poke2 = PokemonSetDatabase.Get("Charmander Set Training");
+        PokemonSet poke3 = PokemonSetDatabase.Get("Squirtle Set Training");
+
+        PokemonSet poke4 = PokemonSetDatabase.Get("Pidgey Set Training");
+        PokemonSet poke5 = PokemonSetDatabase.Get("Geodude Set Training");
+        PokemonSet poke6 = PokemonSetDatabase.Get("Yanma Set Training");
 
         //Create two team of two pokemon:
-        Team player = new Team(new[]{bulbasaur,charmander},true);
-        Team IA = new Team(new[]{squirtle,yanma},true);
+        Team player = new Team(new[]{PokemonFactory.CreateFromSet(poke1),PokemonFactory.CreateFromSet(poke3),PokemonFactory.CreateFromSet(poke5)},true);
+        Team IA = new Team(new[]{PokemonFactory.CreateFromSet(poke2),PokemonFactory.CreateFromSet(poke4),PokemonFactory.CreateFromSet(poke6)},true);
 
         //Controller
         PlayerController cPlayer = new PlayerController("PlayerTest1",player);
@@ -24,6 +30,6 @@ class Game
 
         //Battle
         Battle battle = new Battle(stadium);
-        battle.StartBattle();*/
+        battle.StartBattle();
     }
 }

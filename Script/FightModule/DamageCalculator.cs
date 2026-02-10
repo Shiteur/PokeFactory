@@ -155,7 +155,8 @@ static class DamageCalculator
 
         if(isCritical) damage  = ApplyModifier(damage,criticalMultiplier);
 
-        damage = ApplyModifier(damage,random.Next(85, 101)/100);
+        damage = ApplyModifier(damage,random.Next(85, 101));
+        damage/=100;
 
         if(Stab > 1.0) damage = ApplyModifier(damage, Stab);
 

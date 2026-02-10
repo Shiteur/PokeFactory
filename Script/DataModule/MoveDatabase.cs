@@ -303,7 +303,7 @@ static class MoveDatabase
             new Move(name:"Dragon Rush",type: new[]{PokemonType.Dragon},category: MoveCategory.Physical,power: 100,accuracy: 75,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch()))},makesContact:true)
         );
         Register(
-            new Move(name: "Twister", type: new[]{PokemonType.Dragon},category:MoveCategory.Special,power:40,accuracy:100,maxPP:20,target:MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{ new DamageEffect(), new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch())) })
+            new Move(name:"Twister", type: new[]{PokemonType.Dragon},category:MoveCategory.Special,power:40,accuracy:100,maxPP:20,target:MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{ new DamageEffect(), new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch())) })
         );
         //Dark Moves
         Register(

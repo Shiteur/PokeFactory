@@ -45,7 +45,7 @@ static class PokemonSpeciesDatabase
             new List<Move> { 
                 MoveDatabase.Get("Tackle"),MoveDatabase.Get("Growl"), MoveDatabase.Get("Ember"), MoveDatabase.Get("Smokescreen"),
                 MoveDatabase.Get("Will-O-Wisp"),MoveDatabase.Get("Flamethrower"),MoveDatabase.Get("Dragon Dance"),MoveDatabase.Get("Swords Dance"),
-                MoveDatabase.Get("Breaking Swip"),MoveDatabase.Get("Fire Fang"),MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),
+                MoveDatabase.Get("Breaking Swipe"),MoveDatabase.Get("Fire Fang"),MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),
                 MoveDatabase.Get("Crunch"),MoveDatabase.Get("Dragon Breath"),MoveDatabase.Get("Dargon Tail"),MoveDatabase.Get("Body Slam"),
                 MoveDatabase.Get("Rest") 
             }

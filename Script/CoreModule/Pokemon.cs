@@ -184,13 +184,13 @@ class Pokemon{
 
     public void LearnMove(Move move){
         if(Moves.Count >= 4) throw new Exception ($"{Nickname} can't learn more than 4 moves!");
-        if(!Species.LearnableMoves.Contains(move)) throw new Exception ($"{Nickname} can't learn the move {move.Name}!");
+        if(!Species.LearnableMoves.Any(m => m.Name==move.Name)) throw new Exception ($"{Nickname} can't learn the move {move.Name}!");
         Moves.Add(move);
     }
 
     public void ReplaceMove(Move oldMove, Move newMove){
         if(!Moves.Contains(oldMove)) throw new Exception ($"{Nickname} doesen't know the move {oldMove.Name}!");
-        if(!Species.LearnableMoves.Contains(newMove)) throw new Exception ($"{Nickname} can't learn the move {newMove.Name}!");
+        if(!Species.LearnableMoves.Any(m => m.Name==newMove.Name)) throw new Exception ($"{Nickname} can't learn the move {newMove.Name}!");
         Moves.Remove(oldMove);
         LearnMove(newMove);
     }
