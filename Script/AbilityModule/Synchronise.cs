@@ -1,5 +1,6 @@
 using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
+using PokemonGame.BattleModule;
 
 namespace PokemonGame.AbilityModule;
 class Synchronise : Ability {
@@ -7,10 +8,10 @@ class Synchronise : Ability {
 
     public override Ability Clone() => new Synchronise();
 
-    public override void OnStatusApplied(Pokemon pokemon, StatusPrototype status, Pokemon? source)
+    public override void OnStatusApplied(Pokemon pokemon, StatusPrototype status, Pokemon? source,BattleField field)
     {
         if(source == null) return;
         if(!status.isSynchronizable) return;
-        source.TryApplyStatus(status.Clone(), force: false, source: pokemon);
+        source.TryApplyStatus(status.Clone(),field:field, force: false, source: pokemon);
     }
 }

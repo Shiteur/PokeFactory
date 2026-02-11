@@ -1,6 +1,7 @@
 using PokemonGame.CoreModule;
 using PokemonGame.MoveModule;
 using PokemonGame.StatusModule;
+using PokemonGame.BattleModule;
 
 namespace PokemonGame.AbilityModule;
 class FlameBody : Ability
@@ -9,9 +10,9 @@ class FlameBody : Ability
 
     public override Ability Clone() => new FlameBody();
 
-    public override void OnContact(Pokemon holder, Pokemon attacker, Move move)
+    public override void OnContact(Pokemon holder, Pokemon attacker, Move move, BattleField field)
     {
         if(!move.MakesContact) return;
-        if(Random.Shared.Next(100) < 30) attacker.TryApplyStatus(new Burn());
+        if(Random.Shared.Next(100) < 30) attacker.TryApplyStatus(new Burn(),field);
     }
 }

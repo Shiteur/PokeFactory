@@ -1,5 +1,6 @@
 using PokemonGame.CoreModule;
 using PokemonGame.MoveModule;
+using PokemonGame.BattleModule;
 
 namespace PokemonGame.AbilityModule;
 
@@ -9,7 +10,7 @@ class RoughSkin : Ability
 
     public override Ability Clone() => new RoughSkin();
 
-    public override void OnContact(Pokemon holder, Pokemon attacker, Move move)
+    public override void OnContact(Pokemon holder, Pokemon attacker, Move move,BattleField field)
     {
         if(!move.MakesContact) return;
 

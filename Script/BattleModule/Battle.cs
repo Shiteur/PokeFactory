@@ -1,5 +1,6 @@
 using PokemonGame.CoreModule;
 using PokemonGame.StatsModule;
+using PokemonGame.TerrainModule;
 
 namespace PokemonGame.BattleModule;
 class Battle
@@ -20,6 +21,8 @@ class Battle
         Console.WriteLine($"{ControllerPlayer1.Name} vs {ControllerPlayer2.Name} !");
         Console.WriteLine($"{ControllerPlayer1.Name} choose to start with {field.team1.Active.Nickname}!");
         Console.WriteLine($"{ControllerPlayer2.Name} choose to start with {field.team2.Active.Nickname}!");
+        field.team1.Active.OnSwitchIn(field.team2.Active);
+        field.team2.Active.OnSwitchIn(field.team1.Active);
 
         BattleExecution();
     }
@@ -71,6 +74,10 @@ class Battle
         {
             if(pokemon.Pv > 0)      //Security
             pokemon.OnTurnEnd();
+            if(field.CurrentTerrain is GrassyTerrain && !pokemon.IsFlying())
+            {
+                pokemon.Heal(pokemon.MaxPv / 16);
+            }
         }
         HandleDeaths(field);
     }

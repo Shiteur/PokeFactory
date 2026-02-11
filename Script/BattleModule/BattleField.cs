@@ -1,4 +1,5 @@
 using PokemonGame.CoreModule;
+using PokemonGame.TerrainModule;
 namespace PokemonGame.BattleModule;
 class BattleField
 {
@@ -10,6 +11,9 @@ class BattleField
 
     public IBattleController Controller1 {get;}
     public IBattleController Controller2 {get;}
+
+    public ITerrainEffect? CurrentTerrain {get; set;}
+    public int TerrainRemainingTurn {get; set;}
 
     private readonly Queue<Action> _postMoveActions = new();
 
@@ -55,5 +59,25 @@ class BattleField
     public void ResolvePostMoveActions()
     {
         while (_postMoveActions.Count > 0) _postMoveActions.Dequeue().Invoke();
+    }
+
+    public void SetTerrain(ITerrainEffect terrain,int turns)
+    {
+        CurrentTerrain?.OnEnd(this);
+
+        CurrentTerrain = terrain;
+        TerrainRemainingTurn = turns;
+
+        terrain.OnStart(this);
+    }
+    public void EndTurnTerrain()
+    {
+        if(CurrentTerrain == null)return;
+        TerrainRemainingTurn--;
+        if (TerrainRemainingTurn <= 0)
+        {
+            CurrentTerrain.OnEnd(this);
+            CurrentTerrain=null;
+        }
     }
 }

@@ -199,6 +199,9 @@ static class MoveDatabase
             new Move(name:"Hurricane",type: new[]{PokemonType.Flying},category: MoveCategory.Special,power: 110,accuracy: 70,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(() => new Confusion()))})
         );
         Register(
+            new Move(name:"Acrobatics", type: new[]{PokemonType.Flying}, category: MoveCategory.Physical,power:55,accuracy:100,maxPP:15,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new AcrobaticsEffect()},makesContact:true)
+        );
+        Register(
             new Move(name:"Defog",type: new[]{PokemonType.Flying},category: MoveCategory.Physical,power: 0, accuracy: 100,maxPP:15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Evasion, -1)}, affectUser: false),new RemoveHazardsEffect(false)},neverMiss:true)
         );
         //Bug Moves

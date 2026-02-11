@@ -1,5 +1,6 @@
 using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
+using PokemonGame.BattleModule;
 
 namespace PokemonGame.AbilityModule;
 class EarlyBird : Ability {
@@ -7,7 +8,7 @@ class EarlyBird : Ability {
 
     public override Ability Clone() => new EarlyBird();
 
-    public override void OnStatusApplied(Pokemon pokemon, StatusPrototype status, Pokemon? source)
+    public override void OnStatusApplied(Pokemon pokemon, StatusPrototype status, Pokemon? source,BattleField field)
     {
         if( status is Sleep sleep)
         {

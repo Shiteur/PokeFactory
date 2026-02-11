@@ -4,6 +4,7 @@ using PokemonGame.AbilityModule;
 using PokemonGame.StatusModule;
 using PokemonGame.MoveModule;
 using PokemonGame.ItemModule;
+using PokemonGame.BattleModule;
 
 namespace PokemonGame.CoreModule;
 class Pokemon{
@@ -121,9 +122,14 @@ class Pokemon{
         return true;
     }
 
-    public bool TryApplyStatus(StatusPrototype newStatus, bool force = false, Pokemon? source = null)
+    public bool TryApplyStatus(StatusPrototype newStatus,BattleField field, bool force = false, Pokemon? source = null)
     {
         if(CurrentAbility?.PreventStatus(newStatus) == true) return false;
+        if(field.CurrentTerrain?.PreventStatus(this, newStatus) == true)
+        {
+            Console.WriteLine("The terrain prevents sleep!");
+            return false;
+        }
 
         if (CurrentStatus != null)
         {
@@ -136,7 +142,7 @@ class Pokemon{
         }
         CurrentStatus = newStatus;
         CurrentStatus.OnApply(this);
-        CurrentAbility?.OnStatusApplied(this, newStatus, source);
+        CurrentAbility?.OnStatusApplied(this, newStatus, source,field);
 
         Console.WriteLine($"{Nickname} is now affected by {newStatus.Name}.");
         HeldItem?.OnTryApplyStatus(this);

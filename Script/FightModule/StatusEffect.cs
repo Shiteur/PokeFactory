@@ -22,7 +22,7 @@ class StatusEffect : IMoveEffect
             if( Random.Shared.Next(100) < Luck)
             {
                 var status = StatusFactory();
-                target.TryApplyStatus(StatusFactory(), source: user);
+                target.TryApplyStatus(StatusFactory(),field, source: user);
             }
         }
     }

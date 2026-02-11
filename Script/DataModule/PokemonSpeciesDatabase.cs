@@ -221,6 +221,26 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Thunderbolt"),MoveDatabase.Get("Protect")
             }
         ));
+
+        Register(new PokemonSpecies(
+            "Starly",
+            500,
+            PokemonType.Normal,
+            PokemonType.Flying,
+            40,
+            55,
+            30,
+            30,
+            30,
+            60,
+            new List<Ability>{AbilityDatabase.Get("Keen Eye")},
+            new List<Move>{
+                MoveDatabase.Get("Tackle"),MoveDatabase.Get("Growl"),MoveDatabase.Get("Quick Attack"),MoveDatabase.Get("Wing Attack"),
+                MoveDatabase.Get("Aerial Ace"),MoveDatabase.Get("Brave Bird"),MoveDatabase.Get("Protect"),MoveDatabase.Get("Acrobatics"),
+                MoveDatabase.Get("Thief"),MoveDatabase.Get("U-Turn"),MoveDatabase.Get("Air Cutter"),MoveDatabase.Get("Air Slash"),
+                MoveDatabase.Get("Hurricane"),MoveDatabase.Get("Swift"),MoveDatabase.Get("Rest")
+            }
+        ));
     }
 
     private static void Register(PokemonSpecies species) => _species[species.Name] = species;
