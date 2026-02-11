@@ -5,7 +5,7 @@ class Move{
     public string Name {get;}
     public IReadOnlyList<PokemonType> Type {get;}
     public MoveCategory Category {get;}
-    public int Power {get;}
+    public int Power {get; set;}
     public int Accuracy {get;}
     public int Priority{get;}
     public int PP {get; private set;}

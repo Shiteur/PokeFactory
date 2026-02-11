@@ -12,6 +12,7 @@ class AspearBerry : IConsumableItem
     public IHeldItem Clone() =>new AspearBerry();
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
     public void OnSwitchOut(){}
+    public bool ImmunityHazrd() => false;
     public void OnBeforeMove(Pokemon holder, Move move, ref bool canMove){}
     public double ModifyStat(BattleStatsType stat, double value) => value;
     public void OnTurnEnd(Pokemon holder)

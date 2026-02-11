@@ -12,6 +12,7 @@ class DamageEffect : IMoveEffect
             int damage = DamageCalculator.CalculateDamage(move, user, target);
             target.TakeDamage(damage);
             target.CurrentAbility.OnContact(target,user,move);
+            user.HeldItem?.OnAfterDamage(user,ref damage);
         }
     }
 }

@@ -12,6 +12,7 @@ interface IHeldItem
 
     void OnTurnEnd(Pokemon holder);
     void OnSwitchOut();
+    bool ImmunityHazrd();
     void OnBeforeDamage(Pokemon holder, ref int damage);
     void OnAfterDamage(Pokemon holder, ref int damage);
    void OnTryApplyStatus(Pokemon holder);

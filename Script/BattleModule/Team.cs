@@ -6,6 +6,7 @@ class Team
     private bool competitiveTeam;
     public IReadOnlyList<Pokemon> Pokemons;
     public Pokemon Active{get; private set;}
+    public SideConditon TeamSideCondition{get;} = new();
 
     public Team(IEnumerable<Pokemon> pokemons, bool competitiveTeam)
     {
@@ -28,8 +29,14 @@ class Team
         Active.OnSwitchOut(); //Before the Switch reset stat
 
         Active = pokemon;
+        
+        HazardsCenter.ApplyEntryHazards(Active, TeamSideCondition);
         Active.OnSwitchIn(opponent);
 
+    }
+    public void TakeHazard()
+    {
+        
     }
 
     public bool HasAlivePokemonExcept(Pokemon pokemon)

@@ -38,7 +38,7 @@ static class MoveDatabase
             new Move(name:"Body Slam",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 85,accuracy: 100,maxPP: 15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatusEffect(() => new Paralysis(), luck: 10)},makesContact:true)
         );
         Register(
-            new Move(name:"Rapid Spin",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 50, accuracy: 100,maxPP:100,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Speed, 1)}, affectUser: true),new RemoveVolatileStatusEffect("Seeding",true)},makesContact:true)
+            new Move(name:"Rapid Spin",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 50, accuracy: 100,maxPP:40,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Speed, 1)}, affectUser: true),new RemoveVolatileStatusEffect("Seeding",true),new RemoveHazardsEffect(false)},makesContact:true)
         );
         Register(
             new Move(name:"Fake Out",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power:40,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon, effects:new IMoveEffect[]{new DamageEffect{},new VolatileStatusEffect(()=> new Flinch())},priority:3,makesContact:true)
@@ -198,6 +198,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Hurricane",type: new[]{PokemonType.Flying},category: MoveCategory.Special,power: 110,accuracy: 70,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(() => new Confusion()))})
         );
+        Register(
+            new Move(name:"Defog",type: new[]{PokemonType.Flying},category: MoveCategory.Physical,power: 0, accuracy: 100,maxPP:15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Evasion, -1)}, affectUser: false),new RemoveHazardsEffect(false)},neverMiss:true)
+        );
         //Bug Moves
         Register(
             new Move(name:"U-Turn",type:new[]{PokemonType.Bug}, category:MoveCategory.Physical,power: 70, accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new SelfSwitchEffect()},makesContact:true)
@@ -207,6 +210,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Bug Buzz", type: new[]{PokemonType.Bug}, category: MoveCategory.Special,power:90,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, 1)},affectUser:false))})
+        );
+        Register(
+            new Move(name:"Sticky Web",type: new[]{PokemonType.Bug}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.all_foe, effects: new IMoveEffect[]{new StickyWebEffect()},neverMiss: true)
         );
         //Rock Moves
         Register(
@@ -220,6 +226,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Ancient Power", type: new[]{PokemonType.Rock}, category: MoveCategory.Special,power:60,accuracy:100,maxPP:5,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.Attack, 1),new StatStageChange(BattleStatsType.Defense, 1),new StatStageChange(BattleStatsType.SpeAttack, 1),new StatStageChange(BattleStatsType.SpeDefense, 1),new StatStageChange(BattleStatsType.Speed, 1)},affectUser:true))})
+        );
+        Register(
+            new Move(name:"Stealth Rock",type: new[]{PokemonType.Rock}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.all_foe, effects: new IMoveEffect[]{new StealthRockEffect()},neverMiss: true)
         );
         //Ground Moves
         Register(
@@ -237,6 +246,9 @@ static class MoveDatabase
         Register(
             new Move(name:"High Horsepower",type: new[]{PokemonType.Ground}, category: MoveCategory.Physical, power: 95, accuracy: 95, maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new DamageEffect()})
         );
+        Register(
+            new Move(name:"Spikes",type: new[]{PokemonType.Ground}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.all_foe, effects: new IMoveEffect[]{new SpikesEffect()},neverMiss: true)
+        );
         //Poison Moves
         Register(
             new Move(name:"Toxic",type: new[]{PokemonType.Poison}, category: MoveCategory.Status, power: 0, accuracy: 90, maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatusEffect(() => new BadlyPoisoned())})
@@ -249,6 +261,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name: "Sludge Wave", type: new[]{PokemonType.Poison},category:MoveCategory.Special,power:95,accuracy:100,maxPP:10,target:MoveTarget.adjacent_all_pokemon,effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Poison(),luck: 10)})
+        );
+        Register(
+            new Move(name:"Toxic Spikes",type: new[]{PokemonType.Poison}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.all_foe, effects: new IMoveEffect[]{new ToxicSpikesEffect()},neverMiss: true)
         );
         //Psychic Moves
         Register(
@@ -324,6 +339,15 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Dark Pulse",type: new[]{PokemonType.Dark},category: MoveCategory.Special,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch()))})
+        );
+        Register(
+            new Move(name:"Sucker Punch",type: new[]{PokemonType.Dark},category: MoveCategory.Physical,power: 70,accuracy: 100,maxPP: 5, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new SuckerPunchEffect()},priority:1,makesContact:true)
+        );
+        Register(
+            new Move(name:"Thief",type: new[]{PokemonType.Dark},category: MoveCategory.Physical,power: 60,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new ThiefEffect()},makesContact:true)
+        );
+        Register(
+            new Move(name:"Knock Off",type: new[]{PokemonType.Dark},category: MoveCategory.Physical,power: 65,accuracy: 100,maxPP: 20, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new KnockOffEffect()},makesContact:true)
         );
         //Steel Moves
         Register(

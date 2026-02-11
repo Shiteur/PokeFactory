@@ -26,7 +26,7 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Leech Seed"),MoveDatabase.Get("Razor Leaf"),MoveDatabase.Get("Synthesis"),MoveDatabase.Get("Giga Drain"),
                 MoveDatabase.Get("Energy Ball"),MoveDatabase.Get("Seed Bomb"),MoveDatabase.Get("Solar Beam"),MoveDatabase.Get("Toxic"), 
                 MoveDatabase.Get("Acid Spray"),MoveDatabase.Get("Sludge Bomb"),MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Swords Dance"),
-                MoveDatabase.Get("Rest"),MoveDatabase.Get("Charm")
+                MoveDatabase.Get("Rest"),MoveDatabase.Get("Charm"),MoveDatabase.Get("Protect")
             }
         ));
 
@@ -47,7 +47,7 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Will-O-Wisp"),MoveDatabase.Get("Flamethrower"),MoveDatabase.Get("Dragon Dance"),MoveDatabase.Get("Swords Dance"),
                 MoveDatabase.Get("Breaking Swipe"),MoveDatabase.Get("Fire Fang"),MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),
                 MoveDatabase.Get("Crunch"),MoveDatabase.Get("Dragon Breath"),MoveDatabase.Get("Dargon Tail"),MoveDatabase.Get("Body Slam"),
-                MoveDatabase.Get("Rest") 
+                MoveDatabase.Get("Rest"),MoveDatabase.Get("Protect")
             }
         ));
 
@@ -69,7 +69,7 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Aqua Tail"),MoveDatabase.Get("Hydro Pump"),MoveDatabase.Get("Surf"),MoveDatabase.Get("Flip Turn"),
                 MoveDatabase.Get("Shell Smash"),MoveDatabase.Get("Ice Beam"),MoveDatabase.Get("Blizzard"),MoveDatabase.Get("Mud Shot"),
                 MoveDatabase.Get("Body Slam"), MoveDatabase.Get("Rest"), MoveDatabase.Get("Ice Punch"),MoveDatabase.Get("Iron Defense"),
-                MoveDatabase.Get("Headbutt")
+                MoveDatabase.Get("Headbutt"),MoveDatabase.Get("Protect")
             }
         ));
 
@@ -88,7 +88,8 @@ static class PokemonSpeciesDatabase
             new List<Move>{
                 MoveDatabase.Get("Tackle"),MoveDatabase.Get("Growl"),MoveDatabase.Get("Gust"),MoveDatabase.Get("Quick Attack"),
                 MoveDatabase.Get("Twister"),MoveDatabase.Get("Wing Attack"),MoveDatabase.Get("Air Slash"),MoveDatabase.Get("Hurricane"),
-                MoveDatabase.Get("Brave Bird"),MoveDatabase.Get("Aerial Ace"),MoveDatabase.Get("U-Turn"),MoveDatabase.Get("Headbutt")
+                MoveDatabase.Get("Brave Bird"),MoveDatabase.Get("Aerial Ace"),MoveDatabase.Get("U-Turn"),MoveDatabase.Get("Headbutt"),
+                MoveDatabase.Get("Protect")
             }
         ));
 
@@ -109,7 +110,8 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Disarming Voice"),MoveDatabase.Get("Draining Kiss"),MoveDatabase.Get("Volt Switch"),MoveDatabase.Get("Body Slam"),
                 MoveDatabase.Get("Rest"),MoveDatabase.Get("Thunder Punch"),MoveDatabase.Get("Surf"),MoveDatabase.Get("Nuzzle"),
                 MoveDatabase.Get("Thunder Shock"),MoveDatabase.Get("Charge Beam"),MoveDatabase.Get("Thunderbolt"),MoveDatabase.Get("Thunder"),
-                MoveDatabase.Get("Play Rough"),MoveDatabase.Get("Charm"),MoveDatabase.Get("Nasty Plot"),MoveDatabase.Get("Swift")
+                MoveDatabase.Get("Play Rough"),MoveDatabase.Get("Charm"),MoveDatabase.Get("Nasty Plot"),MoveDatabase.Get("Swift"),
+                MoveDatabase.Get("Protect")
             }
         ));
 
@@ -129,7 +131,8 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Tackle"),MoveDatabase.Get("Defense Curl"),MoveDatabase.Get("Rock Polish"),MoveDatabase.Get("Bulldoze"),
                 MoveDatabase.Get("Rock Throw"),MoveDatabase.Get("Earthquake"),MoveDatabase.Get("Stone Edge"),MoveDatabase.Get("Mud Shot"),
                 MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),MoveDatabase.Get("Rest"),
-                MoveDatabase.Get("Flamethrower"),MoveDatabase.Get("Earth Power"),MoveDatabase.Get("Iron Defense"),MoveDatabase.Get("High Horsepower")
+                MoveDatabase.Get("Flamethrower"),MoveDatabase.Get("Earth Power"),MoveDatabase.Get("Iron Defense"),MoveDatabase.Get("High Horsepower"),
+                MoveDatabase.Get("Stealth Rock"),MoveDatabase.Get("Protect")
             }
         ));
 
@@ -150,7 +153,7 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Psychic"),MoveDatabase.Get("Acid Spray"),MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),
                 MoveDatabase.Get("Ice Punch"),MoveDatabase.Get("Will-O-Wisp"),MoveDatabase.Get("Giga Drain"),MoveDatabase.Get("Energy Ball"),
                 MoveDatabase.Get("Thunderbolt"),MoveDatabase.Get("Nasty Plot"),MoveDatabase.Get("Sludge Bomb"),MoveDatabase.Get("Thunder"),
-                MoveDatabase.Get("Toxic"),MoveDatabase.Get("Sludge Wave")
+                MoveDatabase.Get("Toxic"),MoveDatabase.Get("Sludge Wave"),MoveDatabase.Get("Protect")
             }
         ));
 
@@ -172,7 +175,7 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Flamethrower"),MoveDatabase.Get("Thunderbolt"),MoveDatabase.Get("Ice Beam"),MoveDatabase.Get("Hydro Pump"),
                 MoveDatabase.Get("Blizzard"),MoveDatabase.Get("Giga Impact"),MoveDatabase.Get("Dragon Pulse"),MoveDatabase.Get("Thunder"),
                 MoveDatabase.Get("Breaking Swipe"),MoveDatabase.Get("Dragon Rush"),MoveDatabase.Get("Twister"),MoveDatabase.Get("Waterfall"),
-                MoveDatabase.Get("Iron Head")
+                MoveDatabase.Get("Iron Head"),MoveDatabase.Get("Protect")
             }
         ));
 
@@ -192,7 +195,8 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Tackle"), MoveDatabase.Get("Quick Attack"), MoveDatabase.Get("U-Turn"),MoveDatabase.Get("Rest"),
                 MoveDatabase.Get("Giga Drain"),MoveDatabase.Get("Swords Dance"),MoveDatabase.Get("Aerial Ace"),MoveDatabase.Get("Leech Life"),
                 MoveDatabase.Get("Shadow Ball"),MoveDatabase.Get("Psychic"),MoveDatabase.Get("Air Cutter"),MoveDatabase.Get("Wing Attack"),
-                MoveDatabase.Get("Air Slash"),MoveDatabase.Get("Bug Buzz"),MoveDatabase.Get("Ancient Power"),MoveDatabase.Get("Hypnosis")
+                MoveDatabase.Get("Air Slash"),MoveDatabase.Get("Bug Buzz"),MoveDatabase.Get("Ancient Power"),MoveDatabase.Get("Hypnosis"),
+                MoveDatabase.Get("Protect"),MoveDatabase.Get("Detect")
             }
         ));
 
@@ -214,7 +218,7 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Psychic"),MoveDatabase.Get("Magical Leaf"),MoveDatabase.Get("Swift"),MoveDatabase.Get("Body Slam"),
                 MoveDatabase.Get("Fire Punch"),MoveDatabase.Get("Thunder Punch"),MoveDatabase.Get("Ice Punch"),MoveDatabase.Get("Dazzling Gleam"),
                 MoveDatabase.Get("Thunder Wave"),MoveDatabase.Get("Rest"),MoveDatabase.Get("Will-O-Wisp"),MoveDatabase.Get("Shadow Ball"),
-                MoveDatabase.Get("Thunderbolt")
+                MoveDatabase.Get("Thunderbolt"),MoveDatabase.Get("Protect")
             }
         ));
     }

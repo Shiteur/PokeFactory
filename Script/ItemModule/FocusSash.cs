@@ -27,4 +27,5 @@ class FocusSash : IConsumableItem
     public void OnBeforeMove(Pokemon holder, Move move, ref bool canMove){}
     public double ModifyStat(BattleStatsType stat, double value) => value;
     public void OnSwitchOut(){}
+    public bool ImmunityHazrd() => false;
 }

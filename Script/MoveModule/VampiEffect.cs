@@ -24,5 +24,6 @@ class VampiEffect : IMoveEffect
         user.Heal(healAmount);
 
         Console.WriteLine($"{user.Nickname} recorvered {healAmount} HP!");
+        user.HeldItem?.OnAfterDamage(user,ref damage);
     }
 }

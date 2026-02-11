@@ -23,6 +23,8 @@ static class ItemDatabase
         Register(new PechaBerry());
         Register(new PersimBerry());
         Register(new RawstBerry());
+        Register(new HeavyDutyBoots());
+        Register(new ShellBell());
     }
 
     private static void Register(IHeldItem item)

@@ -21,6 +21,7 @@ class ChoiceSpecs : IHeldItem
         if(_lockedMove == null) _lockedMove=move;
         else if (_lockedMove != move) canMove=false;
     }
+    public bool ImmunityHazrd() => false;
     public void OnSwitchOut()
     {
         _lockedMove =null;

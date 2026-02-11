@@ -45,6 +45,9 @@ class BattleField
 
     public Team GetTeamOf(Pokemon pokemon) => team1.Active == pokemon ? team1 : team2;
 
+    public SideConditon GetSideOf(Pokemon pokemon) => team1.Active == pokemon ? team1.TeamSideCondition : team2.TeamSideCondition;
+    public SideConditon GetOpposingSide(Pokemon pokemon) => team1.Active == pokemon ? team2.TeamSideCondition : team1.TeamSideCondition;
+
     public IBattleController GetController(Team team) => team == team1 ? Controller1 : Controller2;
 
     public void EnqueuePostMoveActions(Action action) => _postMoveActions.Enqueue(action);

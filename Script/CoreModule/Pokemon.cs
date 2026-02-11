@@ -100,6 +100,10 @@ class Pokemon{
         CurrentAbility=ability;
     }
     public void SetItem(IHeldItem item) => HeldItem = item;
+
+    public bool IsFlying() => Species.Type1 == PokemonType.Flying || Species.Type2 == PokemonType.Flying || CurrentAbility.Name == "Levitate";
+    public bool IsToxicSpikesImmun() => Species.Type1 == PokemonType.Steel || Species.Type2 == PokemonType.Steel || Species.Type1 == PokemonType.Flying || Species.Type2 == PokemonType.Flying || CurrentAbility.Name == "Levitate";
+    
     public void AddVolatileStatus(IVolatileStatus status, Pokemon? source)
     {
         status.OnApply(this, source);

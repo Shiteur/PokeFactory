@@ -11,6 +11,7 @@ class OranBerry : IConsumableItem
     public double mod2 => 1.0;
     public IHeldItem Clone() =>new OranBerry();
     public void OnSwitchOut(){}
+    public bool ImmunityHazrd() => false;
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
     public void OnBeforeMove(Pokemon holder, Move move, ref bool canMove){}
     public double ModifyStat(BattleStatsType stat, double value) => value;

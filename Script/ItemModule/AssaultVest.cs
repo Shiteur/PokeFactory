@@ -10,6 +10,7 @@ class AssaultVest : IHeldItem
     public double mod2=>1.0;
     public IHeldItem Clone() => new AssaultVest();
     public void OnSwitchOut(){}
+    public bool ImmunityHazrd() => false;
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
     public void OnTurnEnd(Pokemon holder){}
     public void OnAddVolatileStatus(Pokemon holder,IVolatileStatus status){}

@@ -15,8 +15,8 @@ class StatChangeEffect : IMoveEffect
     }
     public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
-        var realTargets = affectUser ? new[] { user } : targets;
-        foreach (var target in realTargets)
+        IEnumerable<Pokemon> realTargets = affectUser ? new[] { user } : targets;
+        foreach (Pokemon target in realTargets)
         {
             target.BattleStats.ChangeStages(changes,user,target);
         }
