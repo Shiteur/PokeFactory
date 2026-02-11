@@ -37,7 +37,8 @@ class Pokemon{
 
     public List<Move> Moves {get; private set;}
 
-
+    // Battle info
+    public Move? SelectMove {get; set;}
 
     // Constructeur
     public Pokemon(PokemonSpecies species, int level){
@@ -59,6 +60,8 @@ class Pokemon{
 
         Moves = new List<Move>();
         HeldItem = null;
+
+        SelectMove=null;
     }
 
     public void RenamePokemon()
@@ -175,6 +178,8 @@ class Pokemon{
         CurrentAbility.OnTurnEnd(this);
         CurrentStatus?.OnTurnEnd(this);
         if (CurrentStatus?.IsFinished == true) CureStatus();
+
+        SelectMove=null;//reset the move Selected
     }
     public void OnSwitchIn(Pokemon opponent)
     {

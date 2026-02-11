@@ -72,7 +72,7 @@ class PlayerController : IBattleController
             Console.WriteLine("Invalid move selection!");
             return null;
         }
-
+        pokemon.SelectMove=moveChoose;
         return new AttackAction(pokemon,moveChoose);
     }
     private BattleAction? ChooseSwitchAction(Team team)

@@ -6,9 +6,9 @@ namespace PokemonGame.BattleModule;
 class AttackAction : BattleAction
 {
     private Move _move;
-    public Move Move => _move;
+    public Move AttackMove =>_move;
 
-    public AttackAction(Pokemon user, Move move) : base(user, move.Priority)
+    public AttackAction(Pokemon user, Move move) : base(user, move.Priority,move)
     {
         _move=move;
     }
@@ -50,7 +50,7 @@ class AttackAction : BattleAction
 
     public bool Equals(AttackAction obj)
     {
-        if (obj.Move.Name == this.Move.Name && this.User == obj.User) return true;
+        if (obj.Move?.Name == this.Move?.Name && this.User == obj.User) return true;
         return false;
     }
     

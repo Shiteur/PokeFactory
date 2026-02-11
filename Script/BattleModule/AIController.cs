@@ -31,6 +31,8 @@ class AIController : IBattleController
             Console.WriteLine($"{Team.Active.Nickname} is forced to use Struggle!");
         }
 
+        
+        Team.Active.SelectMove = action.Move;
         return action;
     }
 
@@ -82,7 +84,7 @@ class AIController : IBattleController
         Pokemon ennemi = field.GetOpponent(action.User).First();
         bool moveOk=true;
         
-        Move move = action.Move;
+        Move move = action.AttackMove;
         int scoreMove=0;
 
         user.HeldItem?.OnBeforeMove(user,move,ref moveOk);

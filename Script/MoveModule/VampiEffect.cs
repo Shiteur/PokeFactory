@@ -14,17 +14,15 @@ class VampiEffect : IMoveEffect
 
     public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
-        foreach (var target in targets)
-        {
-            int damage = DamageCalculator.CalculateDamage(move, user, target);
-            target.TakeDamage(damage);
+        Pokemon target = targets.First();
+        //Damage effect script
+        int damage = DamageCalculator.CalculateDamage(move, user, target);
+        target.TakeDamage(damage);
+        target.CurrentAbility.OnContact(target,user,move);
 
-            int healAmount=  (int)(damage*ratio);
-            user.Heal(healAmount);
+        int healAmount=  (int)(damage*ratio);
+        user.Heal(healAmount);
 
-            Console.WriteLine($"{user.Nickname} recorvered {healAmount} HP!");
-
-            target.CurrentAbility.OnContact(target,user,move);
-        }
+        Console.WriteLine($"{user.Nickname} recorvered {healAmount} HP!");
     }
 }

@@ -10,18 +10,17 @@ class RecoilDamageEffect : IMoveEffect
     {
         this.ratio = ratio;
     }
-    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField filed)
+    public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
-        foreach (var target in targets)
-        {
-            int damage = DamageCalculator.CalculateDamage(move, user, target);
-            target.TakeDamage(damage);
+        Pokemon target = targets.First();
+        //Damage effect script
+        int damage = DamageCalculator.CalculateDamage(move, user, target);
+        target.TakeDamage(damage);
+        target.CurrentAbility.OnContact(target,user,move);
 
-            int recoilDamage = (int)(damage * ratio);
-            user.TakeDamage(recoilDamage);
-            Console.WriteLine($"{user.Nickname} took {recoilDamage} recoil damage!");
+        int recoilDamage = (int)(damage * ratio);
+        user.TakeDamage(recoilDamage);
+        Console.WriteLine($"{user.Nickname} took {recoilDamage} recoil damage!");
 
-            target.CurrentAbility.OnContact(target,user,move);
-        }
     }
 }
