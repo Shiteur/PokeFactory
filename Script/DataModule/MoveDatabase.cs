@@ -273,6 +273,10 @@ static class MoveDatabase
         Register(
             new Move(name:"Shadow Ball",type: new[]{PokemonType.Ghost},category: MoveCategory.Special,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser:false))})
         );
+        //Fighting Moves
+        Register(
+            new Move(name:"Detect",type: new []{PokemonType.Fighting},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 10, target: MoveTarget.user, effects: new IMoveEffect[]{new VolatileStatusEffect(() => new Protected())},priority:4,neverMiss:true)
+        );
         //Ice Moves
         Register(
             new Move(name:"Ice Fang",type: new[]{PokemonType.Ice},category: MoveCategory.Physical,power: 65,accuracy: 95,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Freeze(), luck: 10),new ChanceEffect(10,new VolatileStatusEffect(()=> new Flinch()))},makesContact:true)
