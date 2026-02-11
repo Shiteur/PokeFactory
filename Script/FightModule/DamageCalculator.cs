@@ -2,7 +2,6 @@ using PokemonGame.DataModule;
 using PokemonGame.CoreModule;
 using PokemonGame.StatsModule;
 using PokemonGame.MoveModule;
-using System.Diagnostics.CodeAnalysis;
 
 namespace PokemonGame.FightModule;
 static class DamageCalculator
@@ -50,6 +49,16 @@ static class DamageCalculator
         if(attacker.HeldItem != null) damage = ApplyModifier(damage, MOD2);// actually only LifeOrb modify here
         
         return Math.Max(1, damage);
+    }
+    public static bool Miss(Move move, Pokemon attacker, Pokemon target)
+    {
+        int miss = random.Next(1, 101);
+        int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Accuracy))  / StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Evasion))  );
+        if(miss > accuracy && !move.NeverMiss){
+            Console.WriteLine($"{attacker.Nickname}'s {move.Name} missed {target.Nickname}!");
+            return true;
+        }
+        return false;
     }
 
     public static int CalculateDamage(Move move,Pokemon attacker, Pokemon target){
@@ -116,13 +125,6 @@ static class DamageCalculator
         
         
         int power = (int) Math.Floor(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target)); 
-
-        int miss = random.Next(1, 101);
-        int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Accuracy))  / StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Evasion))  );
-        if(miss > accuracy && !move.NeverMiss){
-            Console.WriteLine($"{attacker.Nickname}'s {move.Name} missed!");
-            return 0;
-        }
 
         //Simplifed damage formula
         double Stab = 1.0;

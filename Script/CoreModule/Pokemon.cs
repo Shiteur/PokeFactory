@@ -100,8 +100,18 @@ class Pokemon{
     public void AddVolatileStatus(IVolatileStatus status, Pokemon? source)
     {
         status.OnApply(this, source);
-        VolatileStatuses.Add(status);
+        if(canAddVolatileStatus(status)) VolatileStatuses.Add(status);
+        else Console.WriteLine($"{Nickname} is already be affected by {status}");
         HeldItem?.OnAddVolatileStatus(this,status);
+    }
+
+    private bool canAddVolatileStatus(IVolatileStatus status)
+    {
+        foreach (var v in VolatileStatuses)
+        {
+            if (v.Name == status.Name) return false;//don't stack the same voltile status
+        }
+        return true;
     }
 
     public bool TryApplyStatus(StatusPrototype newStatus, bool force = false, Pokemon? source = null)
@@ -152,7 +162,7 @@ class Pokemon{
     public void OnTurnEnd()
     {
         HeldItem?.OnTurnEnd(this);
-        foreach (var v in VolatileStatuses.ToList())
+        foreach (var v in VolatileStatuses)
         {
             v.OnTurnEnd(this);
             if (v.IsFinished)

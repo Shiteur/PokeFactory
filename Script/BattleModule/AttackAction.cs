@@ -1,5 +1,6 @@
 using PokemonGame.CoreModule;
 using PokemonGame.MoveModule;
+using PokemonGame.FightModule;
 
 namespace PokemonGame.BattleModule;
 class AttackAction : BattleAction
@@ -21,11 +22,21 @@ class AttackAction : BattleAction
         Console.WriteLine($"{User.Nickname} used {_move.Name}!");
         _move.UsePP();
 
-        foreach(IMoveEffect effect in _move.Effects)
+        IEnumerable<Pokemon> AffectedTarget = new List<Pokemon>{};
+        foreach (var target in targets.ToList())
         {
-            effect.Apply(User,targets,_move, field);
+            if(User != target && target.VolatileStatuses.Any(v => v.Name == "Protected"))
+            {
+                Console.WriteLine($"{User.Nickname} try to use {_move.Name} but {target.Nickname} is protected!");
+                continue;
+            }
+            if(!DamageCalculator.Miss(_move,User,target))AffectedTarget.Append(target);
         }
+        
 
+        if( AffectedTarget.Any())//Prevent null list
+        foreach(IMoveEffect effect in _move.Effects)effect.Apply(User,AffectedTarget,_move, field);
+    
     }
 
     private IEnumerable<Pokemon> ResolveTargets(BattleField field)

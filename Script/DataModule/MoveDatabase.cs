@@ -38,7 +38,7 @@ static class MoveDatabase
             new Move(name:"Body Slam",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 85,accuracy: 100,maxPP: 15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatusEffect(() => new Paralysis(), luck: 10)},makesContact:true)
         );
         Register(
-            new Move(name:"Rapid Spin",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 50, accuracy: 100,maxPP:100,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Speed, 1)}, affectUser: true)},makesContact:true)
+            new Move(name:"Rapid Spin",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power: 50, accuracy: 100,maxPP:100,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Speed, 1)}, affectUser: true),new RemoveVolatileStatusEffect("Seeding",true)},makesContact:true)
         );
         Register(
             new Move(name:"Fake Out",type: new[]{PokemonType.Normal},category: MoveCategory.Physical,power:40,accuracy:100,maxPP:10,target: MoveTarget.adjacent_pokemon, effects:new IMoveEffect[]{new DamageEffect{},new VolatileStatusEffect(()=> new Flinch())},priority:3,makesContact:true)
@@ -69,6 +69,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Headbutt", type: new[]{PokemonType.Normal}, category: MoveCategory.Physical,power:70,accuracy:100,maxPP:15,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(()=> new Flinch()))},makesContact:true)
+        );
+        Register(
+            new Move(name:"Protect",type: new []{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 10, target: MoveTarget.user, effects: new IMoveEffect[]{new VolatileStatusEffect(() => new Protected())},priority:4,neverMiss:true)
         );
         //Grass Moves
         Register(
