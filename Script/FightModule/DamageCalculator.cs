@@ -2,17 +2,22 @@ using PokemonGame.DataModule;
 using PokemonGame.CoreModule;
 using PokemonGame.StatsModule;
 using PokemonGame.MoveModule;
+using PokemonGame.BattleModule;
 
 namespace PokemonGame.FightModule;
 static class DamageCalculator
 {
     private static readonly Random random = new Random();
-    public static int EstimateDamage(Move move,Pokemon attacker, Pokemon target)
+    public static int EstimateDamage(Move move,Pokemon attacker, Pokemon target, BattleField field)
     {
 
         int attackStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(attacker.Attack * StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Attack))) : (int)Math.Floor(attacker.SpeAttack * StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.SpeAttack)));
         int defenseStat = move.Category == MoveCategory.Physical ? (int)Math.Floor(target.Defense * StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense))) : (int)Math.Floor(target.SpeDefense * StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.SpeDefense)));
-        int power = (int)(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target)); 
+        int power;
+        if(field.CurrentTerrain != null)
+        power = (int) Math.Floor(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target) * field.CurrentTerrain.ModifyDamage(move, attacker, target));
+        else
+        power = (int) Math.Floor(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target));
 
         //Simplifed damage formula
         double Stab = 1.0;
@@ -61,7 +66,7 @@ static class DamageCalculator
         return false;
     }
 
-    public static int CalculateDamage(Move move,Pokemon attacker, Pokemon target){
+    public static int CalculateDamage(Move move,Pokemon attacker, Pokemon target, BattleField field){
         //Loock if the attack is a critique
         bool isCritical = CriticalHit.IsCritical();
         double criticalMultiplier = isCritical ? 1.5 : 1.0;
@@ -122,9 +127,11 @@ static class DamageCalculator
             defenseStat = (int)Math.Floor(defenseStat * defenseBoost);
         }
 
-        
-        
-        int power = (int) Math.Floor(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target)); 
+        int power;
+        if(field.CurrentTerrain != null)
+        power = (int) Math.Floor(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target) * field.CurrentTerrain.ModifyDamage(move, attacker, target));
+        else
+        power = (int) Math.Floor(move.Power * attacker.CurrentAbility.ModifyDamage(move, attacker, target));
 
         //Simplifed damage formula
         double Stab = 1.0;
@@ -175,14 +182,14 @@ static class DamageCalculator
 
     static int ApplyModifier(int damage, double mod) =>(int)Math.Floor(damage * mod);
 
-    public static int EstimateBestDamage(Pokemon attacker, Pokemon target)
+    public static int EstimateBestDamage(Pokemon attacker, Pokemon target, BattleField field)
     {
         int bestDamage=0;
 
         foreach(var move in attacker.Moves){
             if(!move.HasPP || move.Category == MoveCategory.Status) continue;
 
-            int damage = EstimateDamage(move, attacker, target);
+            int damage = EstimateDamage(move, attacker, target, field);
             if(damage > bestDamage){
                 bestDamage = damage;
             }

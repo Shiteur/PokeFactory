@@ -8,6 +8,8 @@ class Leftovers : IHeldItem
 {
     public string Name => "Leftovers";
     public double mod2 => 1;
+    public int ModifiTerrainTrun => 0;
+    public int ModifiWeatherTrun => 0;
     public IHeldItem Clone() =>new Leftovers();
     public void OnTurnEnd(Pokemon holder)
     {

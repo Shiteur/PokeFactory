@@ -30,6 +30,11 @@ class AttackAction : BattleAction
                 Console.WriteLine($"{User.Nickname} try to use {_move.Name} but {target.Nickname} is protected!");
                 continue;
             }
+            if(field.CurrentTerrain != null && field.CurrentTerrain.IsPriorityBlocked(_move, User))
+            {
+                Console.WriteLine($"{User.Nickname} try to use {_move.Name} but the field block the move!");
+                continue;
+            }
             if(!DamageCalculator.Miss(_move,User,target))AffectedTarget.Append(target);
         }
         

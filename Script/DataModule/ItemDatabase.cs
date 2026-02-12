@@ -25,6 +25,7 @@ static class ItemDatabase
         Register(new RawstBerry());
         Register(new HeavyDutyBoots());
         Register(new ShellBell());
+        Register(new TerrainExtender());
     }
 
     private static void Register(IHeldItem item)

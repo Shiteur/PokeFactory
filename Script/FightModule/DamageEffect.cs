@@ -9,9 +9,9 @@ class DamageEffect : IMoveEffect
     {
         foreach (var target in targets)
         {
-            int damage = DamageCalculator.CalculateDamage(move, user, target);
+            int damage = DamageCalculator.CalculateDamage(move, user, target, field);
             target.TakeDamage(damage);
-            target.CurrentAbility.OnContact(target,user,move);
+            target.CurrentAbility.OnContact(target,user,move, field);
             user.HeldItem?.OnAfterDamage(user,ref damage);
         }
     }

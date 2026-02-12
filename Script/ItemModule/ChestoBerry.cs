@@ -9,6 +9,8 @@ class ChestoBerry : IConsumableItem
     public string Name => "Chesto Berry";
     public bool Consumed{get; private set;}
     public double mod2 => 1.0;
+    public int ModifiTerrainTrun => 0;
+    public int ModifiWeatherTrun => 0;
     public IHeldItem Clone() =>new ChestoBerry();
     public void OnSwitchOut(){}
     public bool ImmunityHazrd() => false;

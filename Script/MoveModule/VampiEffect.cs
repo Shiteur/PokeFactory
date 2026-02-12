@@ -16,9 +16,9 @@ class VampiEffect : IMoveEffect
     {
         Pokemon target = targets.First();
         //Damage effect script
-        int damage = DamageCalculator.CalculateDamage(move, user, target);
+        int damage = DamageCalculator.CalculateDamage(move, user, target, field);
         target.TakeDamage(damage);
-        target.CurrentAbility.OnContact(target,user,move);
+        target.CurrentAbility.OnContact(target,user,move, field);
 
         int healAmount=  (int)(damage*ratio);
         user.Heal(healAmount);

@@ -21,8 +21,8 @@ class Battle
         Console.WriteLine($"{ControllerPlayer1.Name} vs {ControllerPlayer2.Name} !");
         Console.WriteLine($"{ControllerPlayer1.Name} choose to start with {field.team1.Active.Nickname}!");
         Console.WriteLine($"{ControllerPlayer2.Name} choose to start with {field.team2.Active.Nickname}!");
-        field.team1.Active.OnSwitchIn(field.team2.Active);
-        field.team2.Active.OnSwitchIn(field.team1.Active);
+        field.team1.Active.OnSwitchIn(field.team2.Active,field);
+        field.team2.Active.OnSwitchIn(field.team1.Active,field);
 
         BattleExecution();
     }
@@ -79,6 +79,7 @@ class Battle
                 pokemon.Heal(pokemon.MaxPv / 16);
             }
         }
+        field.EndTurnTerrain();
         HandleDeaths(field);
     }
 
@@ -94,7 +95,7 @@ class Battle
                 if(!team.HasAlivePokemon()) continue;
 
                 Pokemon newActive = controller.ChooseSwitch(team, team.Active);
-                team.Switch(newActive,field.GetOpponent(team.Active).First());
+                team.Switch(newActive,field.GetOpponent(team.Active).First(), field);
 
                 Console.WriteLine($"{newActive.Nickname} entered the battle !");
             }

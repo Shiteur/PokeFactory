@@ -3,6 +3,7 @@ using PokemonGame.MoveModule;
 using PokemonGame.FightModule;
 using PokemonGame.StatusModule;
 using PokemonGame.StatsModule;
+using PokemonGame.TerrainModule;
 
 namespace PokemonGame.DataModule;
 
@@ -101,6 +102,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Magical Leaf", type: new[]{PokemonType.Grass}, category: MoveCategory.Special,power:60,accuracy:100,maxPP:20,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new DamageEffect()}, neverMiss:true,makesContact:true)
         );
+        Register(
+            new Move(name:"Grassy Terrain",type: new []{PokemonType.Grass},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 10, target: MoveTarget.all_pokemon, effects: new IMoveEffect[]{new TerrainEffect(new GrassyTerrain())},neverMiss:true)
+        );
         //Fire Moves
         Register(
             new Move(name:"Ember",type: new[]{PokemonType.Fire},category: MoveCategory.Special,power: 40,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10)})
@@ -176,6 +180,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Thunder",type: new[]{PokemonType.Electric},category: MoveCategory.Special,power: 110,accuracy: 70,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Paralysis(), luck: 30)})
         );
+        Register(
+            new Move(name:"Electric Terrain",type: new []{PokemonType.Electric},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 10, target: MoveTarget.all_pokemon, effects: new IMoveEffect[]{new TerrainEffect(new ElectricTerrain())},neverMiss:true)
+        );
         //Flying Moves
         Register(
             new Move(name:"Gust",type: new[]{PokemonType.Flying}, category: MoveCategory.Special, power: 40, accuracy: 100, maxPP: 35, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new DamageEffect()})
@@ -202,7 +209,7 @@ static class MoveDatabase
             new Move(name:"Acrobatics", type: new[]{PokemonType.Flying}, category: MoveCategory.Physical,power:55,accuracy:100,maxPP:15,target: MoveTarget.adjacent_pokemon,effects: new IMoveEffect[]{ new AcrobaticsEffect()},makesContact:true)
         );
         Register(
-            new Move(name:"Defog",type: new[]{PokemonType.Flying},category: MoveCategory.Physical,power: 0, accuracy: 100,maxPP:15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Evasion, -1)}, affectUser: false),new RemoveHazardsEffect(false)},neverMiss:true)
+            new Move(name:"Defog",type: new[]{PokemonType.Flying},category: MoveCategory.Physical,power: 0, accuracy: 100,maxPP:15,target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new StatChangeEffect( new List<StatStageChange>{new StatStageChange(BattleStatsType.Evasion, -1)}, affectUser: false),new RemoveHazardsEffect(false),new DeletTerrainEffect()},neverMiss:true)
         );
         //Bug Moves
         Register(
@@ -286,6 +293,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Calm Mind",type: new[]{PokemonType.Psychic}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.user, effects: new IMoveEffect[]{new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeAttack, 1),new StatStageChange(BattleStatsType.SpeDefense, 1),}, affectUser: true)},neverMiss:true)
+        );
+        Register(
+            new Move(name:"Psychic Terrain",type: new []{PokemonType.Psychic},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 10, target: MoveTarget.all_pokemon, effects: new IMoveEffect[]{new TerrainEffect(new PsychicTerrain())},neverMiss:true)
         );
         //Ghost Moves
         Register(
@@ -374,6 +384,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Dazzling Gleam", type: new[]{PokemonType.Fairy}, category: MoveCategory.Special,power: 80, accuracy:100,maxPP:10,target:MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{new DamageEffect()})
+        );
+        Register(
+            new Move(name:"Misty Terrain",type: new []{PokemonType.Fairy},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 10, target: MoveTarget.all_pokemon, effects: new IMoveEffect[]{new TerrainEffect(new MistyTerrain())},neverMiss:true)
         );
     }
 

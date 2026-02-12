@@ -93,8 +93,8 @@ class AIController : IBattleController
             return -int.MaxValue;//unpossible move
         }
 
-        int dmgToOpponent = DamageCalculator.EstimateDamage(move,user,ennemi);
-        int dmgTakeByEnnemie = DamageCalculator.EstimateBestDamage(ennemi, user);
+        int dmgToOpponent = DamageCalculator.EstimateDamage(move,user,ennemi, field);
+        int dmgTakeByEnnemie = DamageCalculator.EstimateBestDamage(ennemi, user, field);
 
         bool iKO = dmgToOpponent >= ennemi.Pv;
         bool heKOsMe = dmgTakeByEnnemie >= user.Pv;
@@ -133,10 +133,10 @@ class AIController : IBattleController
         Pokemon ennemi = field.GetOpponent(action.User).First();
         int score=-500;
 
-        if(OpponentCanKo(action.User, ennemi))score += 1000;
+        if(OpponentCanKo(action.User, ennemi, field))score += 1000;
         else score-= 1000;
 
-        if(!OpponentCanKo(newPoke, ennemi)) score += 2000;
+        if(!OpponentCanKo(newPoke, ennemi, field)) score += 2000;
 
         score += (int) TypeChart.Advantage(newPoke, ennemi) * 1000;
 
@@ -145,7 +145,7 @@ class AIController : IBattleController
         return score;
     }
 
-    private bool OpponentCanKo(Pokemon target, Pokemon ennemi) => DamageCalculator.EstimateBestDamage(ennemi, target) >= target.Pv;
+    private bool OpponentCanKo(Pokemon target, Pokemon ennemi, BattleField field) => DamageCalculator.EstimateBestDamage(ennemi, target, field) >= target.Pv;
 
     bool ForcesUserSwitch(Move move) => move.Effects.OfType<SelfSwitchEffect>().Any();
 

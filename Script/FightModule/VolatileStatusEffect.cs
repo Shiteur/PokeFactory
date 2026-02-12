@@ -17,7 +17,7 @@ class VolatileStatusEffect : IMoveEffect
     {
         foreach (var target in targets)
         {
-            target.AddVolatileStatus(factory(), user);
+            target.AddVolatileStatus(factory(), user, field);
         }
     }
 }

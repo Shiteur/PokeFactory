@@ -11,7 +11,6 @@ interface ITerrainEffect
     void OnEnd(BattleField field);
     double ModifyDamage(Move move, Pokemon attacker, Pokemon defender);
     bool PreventStatus(Pokemon target, StatusPrototype status);
+    bool PreventVolatileStatus(Pokemon target, IVolatileStatus status);
     bool IsPriorityBlocked(Move move, Pokemon attacker);
-    void OnPokemonSwitchIn(Pokemon pokemon, BattleField field);
-
 }

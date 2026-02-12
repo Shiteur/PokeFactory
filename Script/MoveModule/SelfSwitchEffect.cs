@@ -17,7 +17,7 @@ class SelfSwitchEffect : IMoveEffect
             Console.WriteLine($"{user.Nickname} went back to its Trainer!");
             Pokemon next = controller.ChooseSwitch(team,user);
             Console.WriteLine($"{next.Nickname} entered the battle !");
-            team.Switch(next,field.GetOpponent(user).First());
+            team.Switch(next,field.GetOpponent(user).First(), field);
         });
     }
 }

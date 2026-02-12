@@ -105,16 +105,21 @@ class Pokemon{
     public bool IsFlying() => Species.Type1 == PokemonType.Flying || Species.Type2 == PokemonType.Flying || CurrentAbility.Name == "Levitate";
     public bool IsToxicSpikesImmun() => Species.Type1 == PokemonType.Steel || Species.Type2 == PokemonType.Steel || Species.Type1 == PokemonType.Flying || Species.Type2 == PokemonType.Flying || CurrentAbility.Name == "Levitate";
     
-    public void AddVolatileStatus(IVolatileStatus status, Pokemon? source)
+    public void AddVolatileStatus(IVolatileStatus status, Pokemon? source,BattleField field)
     {
         status.OnApply(this, source);
-        if(canAddVolatileStatus(status)) VolatileStatuses.Add(status);
+        if(canAddVolatileStatus(status, field)) VolatileStatuses.Add(status);
         else Console.WriteLine($"{Nickname} is already be affected by {status}");
         HeldItem?.OnAddVolatileStatus(this,status);
     }
 
-    private bool canAddVolatileStatus(IVolatileStatus status)
+    private bool canAddVolatileStatus(IVolatileStatus status, BattleField field)
     {
+        if(field.CurrentTerrain?.PreventVolatileStatus(this, status) == true)
+        {
+            Console.WriteLine("The terrain prevents confusion!");
+            return false;
+        }
         foreach (var v in VolatileStatuses)
         {
             if (v.Name == status.Name) return false;//don't stack the same voltile status
@@ -127,7 +132,7 @@ class Pokemon{
         if(CurrentAbility?.PreventStatus(newStatus) == true) return false;
         if(field.CurrentTerrain?.PreventStatus(this, newStatus) == true)
         {
-            Console.WriteLine("The terrain prevents sleep!");
+            Console.WriteLine($"The terrain prevents {newStatus.Name}!");
             return false;
         }
 
@@ -191,10 +196,10 @@ class Pokemon{
 
         SelectMove=null;//reset the move Selected
     }
-    public void OnSwitchIn(Pokemon opponent)
+    public void OnSwitchIn(Pokemon opponent,BattleField field)
     {
         CurrentStatus?.OnSwitchIn(this);
-        CurrentAbility?.OnSwitchIn(this,opponent);
+        CurrentAbility?.OnSwitchIn(this,opponent,field);
     }
 
     public void OnSwitchOut()

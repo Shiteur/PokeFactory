@@ -10,6 +10,6 @@ class Protected : IVolatileStatus
     public void OnApply(Pokemon target, Pokemon? source) { }
     public void OnRemove(Pokemon target)
     {
-        target.AddVolatileStatus(new HasProtected(),target);
+        target.VolatileStatuses.Add(new HasProtected());
     }
 }

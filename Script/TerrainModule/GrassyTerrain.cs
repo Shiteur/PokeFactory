@@ -20,6 +20,6 @@ class GrassyTerrain : ITerrainEffect
         return 1.0;
     }
     public bool PreventStatus(Pokemon target, StatusPrototype status) => false;
+    public bool PreventVolatileStatus(Pokemon target, IVolatileStatus status)=>false;
     public bool IsPriorityBlocked(Move move, Pokemon attacker) => false;
-    public void OnPokemonSwitchIn(Pokemon pokemon, BattleField field){}
 }

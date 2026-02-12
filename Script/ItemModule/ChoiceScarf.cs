@@ -8,6 +8,8 @@ class ChoiceScarf : IHeldItem
 {
     public string Name => "Choice Scarf";
     public double mod2=>1.0;
+    public int ModifiTerrainTrun => 0;
+    public int ModifiWeatherTrun => 0;
     private Move? _lockedMove;
     public IHeldItem Clone() => new ChoiceScarf();
     public void OnBeforeDamage(Pokemon holder, ref int damage){}

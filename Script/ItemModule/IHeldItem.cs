@@ -8,6 +8,8 @@ interface IHeldItem
 {
     string Name {get;}
     double mod2 {get;}
+    int ModifiTerrainTrun {get;}
+    int ModifiWeatherTrun {get;}
     IHeldItem Clone();
 
     void OnTurnEnd(Pokemon holder);

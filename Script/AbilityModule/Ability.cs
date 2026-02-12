@@ -27,7 +27,7 @@ abstract class Ability{
     public virtual void OnBeforeDamage(Pokemon holder, Pokemon attacker, Move move, ref int damage){}
     public virtual void OnContact(Pokemon holder, Pokemon attacker, Move move,BattleField field){}
     public virtual void OnTakingDamage(Pokemon holder, Pokemon attacker, Move move){}
-    public virtual void OnSwitchIn(Pokemon holder, Pokemon ennemi){}
+    public virtual void OnSwitchIn(Pokemon holder, Pokemon ennemi, BattleField field){}
     public virtual void OnStatLowered(Pokemon holder, BattleStatsType stat){}
 
 }

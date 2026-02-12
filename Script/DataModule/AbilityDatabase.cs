@@ -32,6 +32,10 @@ static class AbilityDatabase
         Register(new KeenEye());
         Register(new WeakArmor());
         Register(new Multiscale());
+        Register(new PsychicSurge());
+        Register(new MistySurge());
+        Register(new GrassySurge());
+        Register(new ElectricSurge());
 
     }
 

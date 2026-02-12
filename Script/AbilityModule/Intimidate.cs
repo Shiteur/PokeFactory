@@ -1,3 +1,4 @@
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 using PokemonGame.StatsModule;
 
@@ -8,7 +9,7 @@ class Intimidate : Ability
 
     public override Ability Clone() => new Intimidate();
 
-    public override void OnSwitchIn(Pokemon holder, Pokemon ennemi)
+    public override void OnSwitchIn(Pokemon holder, Pokemon ennemi, BattleField field)
     {
         ennemi.BattleStats.ChangeStage(BattleStatsType.Attack, -1);
         Console.WriteLine($"{ennemi.Nickname}'s Attack fell!");

@@ -8,6 +8,8 @@ class ChoiceSpecs : IHeldItem
 {
     public string Name => "Choice Specs";
     public double mod2=>1.0;
+    public int ModifiTerrainTrun => 0;
+    public int ModifiWeatherTrun => 0;
     private Move? _lockedMove;
     public IHeldItem Clone() => new ChoiceSpecs();
     public void OnBeforeDamage(Pokemon holder, ref int damage){}

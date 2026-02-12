@@ -23,7 +23,7 @@ class Team
         return Pokemons.Contains(pokemon) && pokemon.Pv > 0 && pokemon != Active;
     }
 
-    public void Switch(Pokemon pokemon, Pokemon opponent)
+    public void Switch(Pokemon pokemon, Pokemon opponent, BattleField field)
     {
         if(!CanSwitchTo(pokemon)) throw new InvalidOperationException("Invalid switch!");
         Active.OnSwitchOut(); //Before the Switch reset stat
@@ -31,7 +31,7 @@ class Team
         Active = pokemon;
         
         HazardsCenter.ApplyEntryHazards(Active, TeamSideCondition);
-        Active.OnSwitchIn(opponent);
+        Active.OnSwitchIn(opponent, field);
 
     }
     public void TakeHazard()

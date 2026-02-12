@@ -70,14 +70,19 @@ class BattleField
 
         terrain.OnStart(this);
     }
+    public void EndTerrain()
+    {
+        if(CurrentTerrain == null)return;
+        CurrentTerrain.OnEnd(this);
+        CurrentTerrain=null;
+    }
     public void EndTurnTerrain()
     {
         if(CurrentTerrain == null)return;
         TerrainRemainingTurn--;
         if (TerrainRemainingTurn <= 0)
         {
-            CurrentTerrain.OnEnd(this);
-            CurrentTerrain=null;
+           EndTerrain();
         }
     }
 }

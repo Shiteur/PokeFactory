@@ -8,6 +8,8 @@ class ChoiceBand : IHeldItem
 {
     public string Name => "Choice Band";
     public double mod2=>1.0;
+    public int ModifiTerrainTrun => 0;
+    public int ModifiWeatherTrun => 0;
     private Move? _lockedMove;
     public IHeldItem Clone() => new ChoiceBand();
     public void OnBeforeDamage(Pokemon holder, ref int damage){}
