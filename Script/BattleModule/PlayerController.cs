@@ -21,8 +21,8 @@ class PlayerController : IBattleController
             Console.WriteLine("Select your Action!");
             Console.WriteLine("1) for Attack");
             Console.WriteLine("2) for Switch with another pokémon!");
-            Console.WriteLine($"Opponant {ennemi.Nickname} has {ennemi.Pv}/{ennemi.MaxPv}");
-            Console.WriteLine($"{Team.Active.Nickname} has {Team.Active.Pv}/{Team.Active.MaxPv}");
+            Console.WriteLine($"Opponant {ennemi.Nickname} level {ennemi.Level} has {ennemi.Pv}/{ennemi.MaxPv}");
+            Console.WriteLine($"{Team.Active.Nickname} level {Team.Active.Level} has {Team.Active.Pv}/{Team.Active.MaxPv}");
             Console.WriteLine($"");
 
             if (!int.TryParse(Console.ReadLine(), out int choose)) continue;
@@ -52,7 +52,7 @@ class PlayerController : IBattleController
         {
             var attack= pokemon.Moves[i];
             if(attack.HasPP)
-            Console.WriteLine($"{i}) Name:{attack.Name} Type:{attack.Type} Category:{attack.Category} PP:{attack.PP}/{attack.MaxPP}");
+            Console.WriteLine($"{i}) Name:{attack.Name} Type:{attack.Type.First()} Category:{attack.Category} PP:{attack.PP}/{attack.MaxPP}");
         }
 
         if (!int.TryParse(Console.ReadLine(), out int move)) return null;
