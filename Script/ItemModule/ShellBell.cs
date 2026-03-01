@@ -2,6 +2,7 @@ using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
 using PokemonGame.MoveModule;
 using PokemonGame.StatsModule;
+using PokemonGame.WeatherModule;
 
 namespace PokemonGame.ItemModule;
 class ShellBell : IHeldItem
@@ -9,7 +10,7 @@ class ShellBell : IHeldItem
     public string Name => "Shell Bell";
     public double mod2 => 1.0;
     public int ModifiTerrainTrun => 0;
-    public int ModifiWeatherTrun => 0;
+    public int ModifiWeatherTrun(IWeatherEffect weather) => 0;
     public IHeldItem Clone() =>new ShellBell();
     public void OnAfterDamage(Pokemon holder, ref int damage)
     {

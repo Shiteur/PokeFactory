@@ -21,7 +21,7 @@ class RemoveVolatileStatusEffect : IMoveEffect
             {
                 if(v.Name == Name)
                 {
-                    v.OnRemove(target);
+                    v.OnRemove(target,filed);
                     target.VolatileStatuses.Remove(v);
                 }
             }

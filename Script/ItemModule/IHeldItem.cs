@@ -2,6 +2,7 @@ using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
 using PokemonGame.MoveModule;
 using PokemonGame.StatsModule;
+using PokemonGame.WeatherModule;
 
 namespace PokemonGame.ItemModule;
 interface IHeldItem
@@ -9,7 +10,7 @@ interface IHeldItem
     string Name {get;}
     double mod2 {get;}
     int ModifiTerrainTrun {get;}
-    int ModifiWeatherTrun {get;}
+    int ModifiWeatherTrun(IWeatherEffect weather);
     IHeldItem Clone();
 
     void OnTurnEnd(Pokemon holder);

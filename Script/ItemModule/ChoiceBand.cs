@@ -2,6 +2,7 @@ using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
 using PokemonGame.MoveModule;
 using PokemonGame.StatsModule;
+using PokemonGame.WeatherModule;
 
 namespace PokemonGame.ItemModule;
 class ChoiceBand : IHeldItem
@@ -9,7 +10,7 @@ class ChoiceBand : IHeldItem
     public string Name => "Choice Band";
     public double mod2=>1.0;
     public int ModifiTerrainTrun => 0;
-    public int ModifiWeatherTrun => 0;
+    public int ModifiWeatherTrun(IWeatherEffect weather) => 0;
     private Move? _lockedMove;
     public IHeldItem Clone() => new ChoiceBand();
     public void OnBeforeDamage(Pokemon holder, ref int damage){}

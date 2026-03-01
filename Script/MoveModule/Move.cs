@@ -6,12 +6,12 @@ class Move{
     public IReadOnlyList<PokemonType> Type {get;}
     public MoveCategory Category {get;}
     public int Power {get; set;}
-    public int Accuracy {get;}
+    public int Accuracy {get; set;}
     public int Priority{get;}
     public int PP {get; private set;}
     public int MaxPP {get;}
     public int CritStage{get;}
-    public bool NeverMiss{get;}
+    public bool NeverMiss{get; set;}
 
     public MoveTarget Target {get;}
     public List<IMoveEffect> Effects {get;}

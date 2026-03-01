@@ -1,6 +1,7 @@
 using PokemonGame.CoreModule;
 using PokemonGame.MoveModule;
 using PokemonGame.FightModule;
+using PokemonGame.StatusModule;
 
 namespace PokemonGame.BattleModule;
 class AttackAction : BattleAction
@@ -19,7 +20,10 @@ class AttackAction : BattleAction
 
         IEnumerable<Pokemon> targets = ResolveTargets(field);
 
+        var lockStatus = User.VolatileStatuses.OfType<MoveLock>().FirstOrDefault();
+
         Console.WriteLine($"{User.Nickname} used {_move.Name}!");
+        if(lockStatus == null || lockStatus.IsFirstTrun)
         _move.UsePP();
 
         IEnumerable<Pokemon> AffectedTarget = new List<Pokemon>{};
@@ -35,7 +39,7 @@ class AttackAction : BattleAction
                 Console.WriteLine($"{User.Nickname} try to use {_move.Name} but the field block the move!");
                 continue;
             }
-            if(!DamageCalculator.Miss(_move,User,target))AffectedTarget.Append(target);
+            if(!DamageCalculator.Miss(_move,User,target, field))AffectedTarget.Append(target);
         }
         
 

@@ -1,8 +1,8 @@
 using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
-using PokemonGame.MoveModule;
+using PokemonGame.FightModule;
 
-namespace PokemonGame.FightModule;
+namespace PokemonGame.MoveModule;
 class DamageEffect : IMoveEffect
 {
     public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
