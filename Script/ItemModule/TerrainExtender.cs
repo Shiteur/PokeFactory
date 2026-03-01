@@ -2,6 +2,7 @@ using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
 using PokemonGame.MoveModule;
 using PokemonGame.StatsModule;
+using PokemonGame.WeatherModule;
 
 namespace PokemonGame.ItemModule;
 class TerrainExtender : IHeldItem
@@ -9,7 +10,7 @@ class TerrainExtender : IHeldItem
     public string Name => "Terrain Extender";
     public double mod2 => 1.0;
     public int ModifiTerrainTrun => 3;
-    public int ModifiWeatherTrun => 0;
+    public int ModifiWeatherTrun(IWeatherEffect weather) => 0;
     public IHeldItem Clone() =>new TerrainExtender();
     public void OnAfterDamage(Pokemon holder, ref int damage){}
     public void OnBeforeDamage(Pokemon holder, ref int damage){}

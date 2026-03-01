@@ -2,6 +2,7 @@ using PokemonGame.CoreModule;
 using PokemonGame.StatusModule;
 using PokemonGame.MoveModule;
 using PokemonGame.StatsModule;
+using PokemonGame.WeatherModule;
 
 namespace PokemonGame.ItemModule;
 class AssaultVest : IHeldItem
@@ -9,7 +10,7 @@ class AssaultVest : IHeldItem
     public string Name => "Assault Vest";
     public double mod2=>1.0;
     public int ModifiTerrainTrun => 0;
-    public int ModifiWeatherTrun => 0;
+    public int ModifiWeatherTrun(IWeatherEffect weather) => 0;
     public IHeldItem Clone() => new AssaultVest();
     public void OnSwitchOut(){}
     public bool ImmunityHazrd() => false;

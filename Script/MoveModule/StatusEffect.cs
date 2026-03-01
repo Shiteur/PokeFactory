@@ -1,9 +1,8 @@
 using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
-using PokemonGame.MoveModule;
 using PokemonGame.StatusModule;
 
-namespace PokemonGame.FightModule;
+namespace PokemonGame.MoveModule;
 class StatusEffect : IMoveEffect
 {
     public Func<StatusPrototype> StatusFactory {get;}

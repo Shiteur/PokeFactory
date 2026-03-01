@@ -14,6 +14,7 @@ class HealEffect : IMoveEffect
     public void Apply(Pokemon user, IEnumerable<Pokemon> targets, Move move, BattleField field)
     {
         int healAmount= (int) (user.MaxPv*ratio);
+        if(field.CurrentWeather != null) field.CurrentWeather.ModifyHealingMove(move, user,ref healAmount);
         user.Heal(healAmount);
 
         Console.WriteLine($"{user.Nickname} recorvered {healAmount} HP!");

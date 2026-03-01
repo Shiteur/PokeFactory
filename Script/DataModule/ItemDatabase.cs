@@ -26,7 +26,11 @@ static class ItemDatabase
         Register(new HeavyDutyBoots());
         Register(new ShellBell());
         Register(new TerrainExtender());
-    }
+        Register(new HeatRock());
+        Register(new DampRock());
+        Register(new SmoothRock());
+        Register(new IcyRock());
+}
 
     private static void Register(IHeldItem item)
     {

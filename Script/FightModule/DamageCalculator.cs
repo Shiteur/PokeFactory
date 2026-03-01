@@ -44,7 +44,7 @@ static class DamageCalculator
         damage /= 50;
         damage += 2;
 
-        damage = ApplyModifier(damage,random.Next(85, 101)/100);
+        if(field.CurrentWeather != null) field.CurrentWeather.ModifyMoveDamage(move,attacker,target,ref damage);
 
         if(Stab > 1.0) damage = ApplyModifier(damage, Stab);
 
@@ -55,11 +55,14 @@ static class DamageCalculator
         
         return Math.Max(1, damage);
     }
-    public static bool Miss(Move move, Pokemon attacker, Pokemon target)
+    public static bool Miss(Move move, Pokemon attacker, Pokemon target, BattleField field)
     {
         int miss = random.Next(1, 101);
-        int accuracy = move.Accuracy* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Accuracy))  / StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Evasion))  );
-        if(miss > accuracy && !move.NeverMiss){
+        int accuracyMove=move.Accuracy;
+        bool neverMiss = move.NeverMiss;
+        if(field.CurrentWeather != null)field.CurrentWeather.ModifyAccuracy(move,attacker,target,ref accuracyMove,ref neverMiss);
+        int accuracy = accuracyMove* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Accuracy))  / StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Evasion))  );
+        if(miss > accuracy && !neverMiss){
             Console.WriteLine($"{attacker.Nickname}'s {move.Name} missed {target.Nickname}!");
             return true;
         }
@@ -76,6 +79,7 @@ static class DamageCalculator
         double defenseBoost;
         int attackStat;
         int defenseStat;
+        int useless=0;
         if(isCritical){
             Console.WriteLine("A critical hit!");
             if (move.Category == MoveCategory.Physical)
@@ -84,6 +88,7 @@ static class DamageCalculator
                 defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense)) > 1 ? 1 : StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense));
                 attackStat = attacker.Attack;
                 defenseStat = target.Defense;
+                if(field.CurrentWeather != null)field.CurrentWeather.ModifyStats(target,ref defenseStat,ref useless);
             }
             else
             {
@@ -91,6 +96,7 @@ static class DamageCalculator
                 defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.SpeDefense)) > 1 ? 1 : StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense));
                 attackStat = attacker.SpeAttack;
                 defenseStat = target.SpeDefense;
+                if(field.CurrentWeather != null)field.CurrentWeather.ModifyStats(target,ref useless,ref defenseStat);
             }
         }
         else
@@ -101,6 +107,7 @@ static class DamageCalculator
                 defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Defense));
                 attackStat = attacker.Attack;
                 defenseStat = target.Defense;
+                if(field.CurrentWeather != null)field.CurrentWeather.ModifyStats(target,ref defenseStat,ref useless);
             }
             else
             {
@@ -108,6 +115,7 @@ static class DamageCalculator
                 defenseBoost = StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.SpeDefense));
                 attackStat = attacker.SpeAttack;
                 defenseStat = target.SpeDefense;
+                if(field.CurrentWeather != null)field.CurrentWeather.ModifyStats(target,ref useless,ref defenseStat);
             }
         }
         if(attacker.HeldItem != null)
@@ -162,6 +170,7 @@ static class DamageCalculator
         damage /= 50;
         damage += 2;
 
+        if(field.CurrentWeather != null) field.CurrentWeather.ModifyMoveDamage(move,attacker,target,ref damage);
         if(isCritical) damage  = ApplyModifier(damage,criticalMultiplier);
 
         damage = ApplyModifier(damage,random.Next(85, 101));

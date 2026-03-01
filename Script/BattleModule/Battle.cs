@@ -73,13 +73,15 @@ class Battle
         foreach (Pokemon pokemon in field.ActivesPokemons.OrderByDescending(p => SpeedPokemon(p)))
         {
             if(pokemon.Pv > 0)      //Security
-            pokemon.OnTurnEnd();
+            pokemon.OnTurnEnd(field);
             if(field.CurrentTerrain is GrassyTerrain && !pokemon.IsFlying())
             {
                 pokemon.Heal(pokemon.MaxPv / 16);
             }
+            if(field.CurrentWeather != null) field.CurrentWeather.OnEndTurn(pokemon,field);
         }
         field.EndTurnTerrain();
+        field.EndTurnWeather();
         HandleDeaths(field);
     }
 

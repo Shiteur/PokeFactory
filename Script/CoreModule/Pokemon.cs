@@ -132,7 +132,12 @@ class Pokemon{
         if(CurrentAbility?.PreventStatus(newStatus) == true) return false;
         if(field.CurrentTerrain?.PreventStatus(this, newStatus) == true)
         {
-            Console.WriteLine($"The terrain prevents {newStatus.Name}!");
+            Console.WriteLine($"The {field.CurrentTerrain.Name} prevents {newStatus.Name}!");
+            return false;
+        }
+        if(field.CurrentWeather?.PreventStatus(newStatus) == true)
+        {
+            Console.WriteLine($"The {field.CurrentWeather.Name} prevents {newStatus.Name}!");
             return false;
         }
 
@@ -177,7 +182,7 @@ class Pokemon{
         CurrentStatus?.OnTurnStart(this);
         if(CurrentStatus?.IsFinished == true) CureStatus();
     }
-    public void OnTurnEnd()
+    public void OnTurnEnd(BattleField field)
     {
         HeldItem?.OnTurnEnd(this);
         foreach (var v in VolatileStatuses)
@@ -185,7 +190,7 @@ class Pokemon{
             v.OnTurnEnd(this);
             if (v.IsFinished)
             {
-                v.OnRemove(this);
+                v.OnRemove(this, field);
                 VolatileStatuses.Remove(v);
             }
         }
@@ -224,6 +229,8 @@ class Pokemon{
         Moves.Remove(oldMove);
         LearnMove(newMove);
     }
+
+    public bool IsType(PokemonType type) => Species.Type1 == type || Species .Type2 == type;
 
     public void TakeDamage(int damage){
         if (damage < 0) damage = 0;

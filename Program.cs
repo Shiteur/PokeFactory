@@ -1,8 +1,6 @@
 ﻿using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 using PokemonGame.DataModule;
-using PokemonGame.AbilityModule;
-using PokemonGame.MoveModule;
 
 class Game
 {

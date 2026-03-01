@@ -1,5 +1,6 @@
 using PokemonGame.CoreModule;
 using PokemonGame.TerrainModule;
+using PokemonGame.WeatherModule;
 namespace PokemonGame.BattleModule;
 class BattleField
 {
@@ -14,6 +15,9 @@ class BattleField
 
     public ITerrainEffect? CurrentTerrain {get; set;}
     public int TerrainRemainingTurn {get; set;}
+
+    public IWeatherEffect? CurrentWeather {get; set;}
+    public int WeatherRemainingTurn {get; set;}
 
     private readonly Queue<Action> _postMoveActions = new();
 
@@ -70,12 +74,6 @@ class BattleField
 
         terrain.OnStart(this);
     }
-    public void EndTerrain()
-    {
-        if(CurrentTerrain == null)return;
-        CurrentTerrain.OnEnd(this);
-        CurrentTerrain=null;
-    }
     public void EndTurnTerrain()
     {
         if(CurrentTerrain == null)return;
@@ -84,5 +82,36 @@ class BattleField
         {
            EndTerrain();
         }
+    }
+    public void EndTerrain()
+    {
+        if(CurrentTerrain == null)return;
+        CurrentTerrain.OnEnd(this);
+        CurrentTerrain=null;
+    }
+
+    public void SetWeather(IWeatherEffect weather, int turns)
+    {
+        CurrentWeather?.OnEnd(this);
+
+        CurrentWeather = weather;
+        WeatherRemainingTurn = turns;
+
+        weather.OnStart(this);
+    }
+    public void EndTurnWeather()
+    {
+        if(CurrentWeather == null)return;
+        WeatherRemainingTurn--;
+        if (WeatherRemainingTurn <= 0)
+        {
+           EndWeather();
+        }
+    }
+    public void EndWeather()
+    {
+        if(CurrentWeather == null)return;
+        CurrentWeather.OnEnd(this);
+        CurrentWeather=null;
     }
 }

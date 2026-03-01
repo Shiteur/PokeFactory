@@ -1,4 +1,6 @@
 using PokemonGame.CoreModule;
+using PokemonGame.BattleModule;
+using PokemonGame.MoveModule;
 
 namespace PokemonGame.StatusModule;
 class Confusion : IVolatileStatus
@@ -23,11 +25,11 @@ class Confusion : IVolatileStatus
         }
         return true;
     }
-
+    public void OnMoveLocked(Pokemon pokemon, ref Move move, BattleField field){}
     public void OnTurnEnd(Pokemon pokemon){}
     public void OnApply(Pokemon target, Pokemon? source) 
     {
         Console.WriteLine($"{target.Nickname} became confused!");
     }
-    public void OnRemove(Pokemon target){}
+    public void OnRemove(Pokemon target, BattleField field){}
 }

@@ -340,6 +340,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Twister", type: new[]{PokemonType.Dragon},category:MoveCategory.Special,power:40,accuracy:100,maxPP:20,target:MoveTarget.adjacent_all_foe,effects: new IMoveEffect[]{ new DamageEffect(), new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch())) })
         );
+        Register(
+            new Move(name:"Outrage",type: new[]{PokemonType.Dragon},category: MoveCategory.Physical,power: 120,accuracy: 100,maxPP: 10, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{new MultiTurnLockEffect(2,3,true) },makesContact:true)
+        );
         //Dark Moves
         Register(
             new Move(name:"Bite",type: new[]{PokemonType.Dark},category: MoveCategory.Physical,power: 60,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(30,new VolatileStatusEffect(() => new Flinch()))},makesContact:true)

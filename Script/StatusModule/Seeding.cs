@@ -1,4 +1,7 @@
 using PokemonGame.CoreModule;
+using PokemonGame.BattleModule;
+using PokemonGame.MoveModule;
+
 namespace PokemonGame.StatusModule;
 class Seeding : IVolatileStatus
 {
@@ -11,10 +14,11 @@ class Seeding : IVolatileStatus
         Console.WriteLine($"{target.Nickname} was seeded !");
         IsFinished = false;
     }
-    public void OnRemove(Pokemon pokemon)
+    public void OnRemove(Pokemon pokemon,  BattleField field)
     {
         Console.WriteLine($"{pokemon.Nickname} is freed from Leech Seed!");
     }
+    public void OnMoveLocked(Pokemon pokemon, ref Move move, BattleField field){}
 
     public bool OnBeforeMove(Pokemon pokemon) => true;
     public void OnTurnEnd(Pokemon pokemon)

@@ -36,6 +36,11 @@ static class AbilityDatabase
         Register(new MistySurge());
         Register(new GrassySurge());
         Register(new ElectricSurge());
+        Register(new Drizzle());
+        Register(new Drought());
+        Register(new SandStream());
+        Register(new HailWarning());
+        Register(new SnowWarning());
 
     }
 
