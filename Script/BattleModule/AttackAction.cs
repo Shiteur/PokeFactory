@@ -26,8 +26,8 @@ class AttackAction : BattleAction
         if(lockStatus == null || lockStatus.IsFirstTrun)
         _move.UsePP();
 
-        IEnumerable<Pokemon> AffectedTarget = new List<Pokemon>{};
-        foreach (var target in targets.ToList())
+        List<Pokemon> AffectedTarget = new List<Pokemon>{};
+        foreach (Pokemon target in targets.ToList())
         {
             if(User != target && target.VolatileStatuses.Any(v => v.Name == "Protected"))
             {
@@ -39,12 +39,20 @@ class AttackAction : BattleAction
                 Console.WriteLine($"{User.Nickname} try to use {_move.Name} but the field block the move!");
                 continue;
             }
-            if(!DamageCalculator.Miss(_move,User,target, field))AffectedTarget.Append(target);
+            if(!DamageCalculator.Miss(_move,User,target, field))
+            {
+                AffectedTarget.Add(target);
+            }
+                
         }
         
-
+        Console.WriteLine($"{AffectedTarget.Count()}");
         if( AffectedTarget.Any())//Prevent null list
-        foreach(IMoveEffect effect in _move.Effects)effect.Apply(User,AffectedTarget,_move, field);
+        {
+            foreach(IMoveEffect effect in _move.Effects){
+                effect.Apply(User,AffectedTarget,_move, field);
+            }
+        }
     
     }
 
