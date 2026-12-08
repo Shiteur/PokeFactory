@@ -2,6 +2,7 @@
 
     <ItemGroup>
 	    <InternalsVisibleTo Include="PokeFactory.Console" />
+		<InternalsVisibleTo Include="PokeFactory.UI"/>
     </ItemGroup>
 
   <PropertyGroup>

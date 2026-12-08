@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PokeFactory.UI.MainWindow"
+        Title="PokeFactory" Width="700" Height="600">
+	<Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16">
+		<StackPanel Grid.Row="0" Spacing="4">
+			<TextBlock x:Name="EnemyName" FontSize="18" Text="Adversaire"/>
+			<ProgressBar x:Name="EnemyHp" Height="16"/>
+		</StackPanel>
+
+		<StackPanel Grid.Row="1" Spacing="4" Margin="0,24,0,0">
+			<TextBlock x:Name="MyName" FontSize="18" Text="Mon Pokémon"/>
+			<ProgressBar x:Name="MyHp" Height="16"/>
+		</StackPanel>
+
+		<TextBlock Grid.Row="2" x:Name="PromptText" Margin="0,24,0,4" FontWeight="Bold"/>
+		<WrapPanel Grid.Row="3" x:Name="ChoicePanel"/>
+
+		<ListBox Grid.Row="4" x:Name="LogList" Margin="0,16,0,0"/>
+	</Grid>
+</Window>

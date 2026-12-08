@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PokeFactory.Console", "Poke
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PokeFactory.Core", "PokeFactory.Core\PokeFactory.Core.csproj", "{F09608FD-0EF0-494B-93FB-66C1C20AA4E9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PokeFactory.UI", "PokeFactory.UI\PokeFactory.UI.csproj", "{1198B98B-328C-49A4-B10D-CECEDD9594FD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{F09608FD-0EF0-494B-93FB-66C1C20AA4E9}.Release|x64.Build.0 = Release|Any CPU
 		{F09608FD-0EF0-494B-93FB-66C1C20AA4E9}.Release|x86.ActiveCfg = Release|Any CPU
 		{F09608FD-0EF0-494B-93FB-66C1C20AA4E9}.Release|x86.Build.0 = Release|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Debug|x64.Build.0 = Debug|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Debug|x86.Build.0 = Debug|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Release|x64.ActiveCfg = Release|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Release|x64.Build.0 = Release|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Release|x86.ActiveCfg = Release|Any CPU
+		{1198B98B-328C-49A4-B10D-CECEDD9594FD}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
