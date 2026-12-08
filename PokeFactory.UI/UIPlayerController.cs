@@ -26,7 +26,8 @@ class UIPlayerController : IBattleController
         while (true)
         {
             Pokemon enemy = field.GetOpponent(Team.Active).First();
-            _window.ShowState(Team.Active, enemy);
+            await _window.WaitLogAsync();
+            _window.ShowState(Team, field.GetTeamOf(enemy));
 
             bool canSwitch = Team.Pokemons.Any(p => p != Team.Active && p.Pv > 0);
             int choice = await _window.AskChoice("Que faire?", new[] { ("Attaquer", true), ("Changer de Pokémon", canSwitch)});

@@ -17,6 +17,10 @@
     </PackageReference>
   </ItemGroup>
 
+	<ItemGroup>
+		<AvaloniaResource Include="Assets\**" />
+	</ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\PokeFactory.Core\PokeFactory.Core.csproj" />
   </ItemGroup>

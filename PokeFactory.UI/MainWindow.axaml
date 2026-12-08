@@ -3,15 +3,23 @@
         x:Class="PokeFactory.UI.MainWindow"
         Title="PokeFactory" Width="700" Height="600">
 	<Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16">
-		<StackPanel Grid.Row="0" Spacing="4">
-			<TextBlock x:Name="EnemyName" FontSize="18" Text="Adversaire"/>
-			<ProgressBar x:Name="EnemyHp" Height="16"/>
-		</StackPanel>
+		<Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+			<Image x:Name="EnemySprite" Width="96" Height="96" Margin="0,0,12,0"/>
+			<StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+				<TextBlock x:Name="EnemyName" FontSize="18"/>
+				<ProgressBar x:Name="EnemyHp" Height="16"/>
+				<StackPanel x:Name="EnemyTeamPanel" Orientation="Horizontal"/>
+			</StackPanel>
+		</Grid>
 
-		<StackPanel Grid.Row="1" Spacing="4" Margin="0,24,0,0">
-			<TextBlock x:Name="MyName" FontSize="18" Text="Mon Pokémon"/>
-			<ProgressBar x:Name="MyHp" Height="16"/>
-		</StackPanel>
+		<Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,24,0,0">
+			<Image x:Name="MySprite" Width="96" Height="96" Margin="0,0,12,0"/>
+			<StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+				<TextBlock x:Name="MyName" FontSize="18"/>
+				<ProgressBar x:Name="MyHp" Height="16"/>
+				<StackPanel x:Name="MyTeamPanel" Orientation="Horizontal"/>
+			</StackPanel>
+		</Grid>
 
 		<TextBlock Grid.Row="2" x:Name="PromptText" Margin="0,24,0,4" FontWeight="Bold"/>
 		<WrapPanel Grid.Row="3" x:Name="ChoicePanel"/>
