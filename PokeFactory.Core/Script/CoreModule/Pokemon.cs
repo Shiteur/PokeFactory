@@ -228,17 +228,26 @@ class Pokemon{
 
     public void TakeDamage(int damage){
         if (damage < 0) damage = 0;
+        int before = Pv;
         Pv -= damage;
         if(Pv < 0) Pv = 0;
+        if (Pv != before) BattleEvents.RaiseStateChanged();
     }
 
     public void Heal(int heal){
         if (heal < 0) heal = 0;
+        int before = Pv;
         Pv += heal;
-        if(Pv > MaxPv) HealFull();
+        if(Pv > MaxPv) Pv = MaxPv;
+        if (Pv != before) BattleEvents.RaiseStateChanged();
     }
 
-    public void HealFull() => Pv = MaxPv;
+    public void HealFull()
+    {
+        int before = Pv;
+        Pv = MaxPv;
+        if (Pv != before) BattleEvents.RaiseStateChanged();
+    }
 
     public bool HasAnyMoveWithPP()
     {

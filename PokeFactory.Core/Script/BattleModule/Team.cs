@@ -29,7 +29,8 @@ class Team
         Active.OnSwitchOut(); //Before the Switch reset stat
 
         Active = pokemon;
-        
+        BattleEvents.RaiseStateChanged();
+
         HazardsCenter.ApplyEntryHazards(Active, TeamSideCondition);
         Active.OnSwitchIn(opponent, field);
 

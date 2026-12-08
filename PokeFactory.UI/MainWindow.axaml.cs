@@ -13,6 +13,7 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using System.Linq;
 
 
 namespace PokeFactory.UI;
@@ -20,10 +21,16 @@ namespace PokeFactory.UI;
 public partial class MainWindow : Window
 {
     private readonly ObservableCollection<string> _log = new();
-    private readonly Queue<string> _pending = new();
+    private readonly Queue<(Action Apply, int DelayMs)> _pending = new();
     private bool _pumping;
 
     private readonly Dictionary<string, Bitmap?> _sprites = new();
+
+    private record PokeView(string Species, string Nickname, int Level, int Pv, int MaxPv);
+    private record TeamView(PokeView Active, List<(bool Alive, bool IsActive)> Members);
+
+    private Team? _playerTeam;
+    private Team? _enemyTeam;
 
     public MainWindow()
     {
@@ -51,32 +58,39 @@ public partial class MainWindow : Window
     {
         base.OnOpened(e);
         Journal.Message += AddLog;
+        BattleEvents.StateChanged += OnStateChanged;
         await RunTestBattle();
     }
     protected override void OnClosed(EventArgs e)
     {
         Journal.Message -= AddLog;
+        BattleEvents.StateChanged -= OnStateChanged;
         base.OnClosed(e);
     }
 
-    private void AddLog(string text)
+    private void Enqueue(Action apply, int delayMs)
     {
         if (!Dispatcher.UIThread.CheckAccess())
         {
-            Dispatcher.UIThread.Post(() => AddLog(text));
+            Dispatcher.UIThread.Post(() => Enqueue(apply, delayMs));
             return;
         }
-        _pending.Enqueue(text);
+        _pending.Enqueue((apply, delayMs));
         if (!_pumping) _ = PumpLog();
     }
+    private void AddLog(string text) => Enqueue(() =>
+    {
+        _log.Add(text);
+        LogList.SelectedIndex = _log.Count - 1;
+    }, 500);
     private async Task PumpLog()
     {
         _pumping = true;
         while (_pending.Count > 0)
         {
-            _log.Add(_pending.Dequeue());
-            LogList.SelectedIndex = _log.Count - 1;
-            await Task.Delay(500);
+            var (apply, delay) = _pending.Dequeue();
+            apply();
+            await Task.Delay(delay);
         }
         _pumping = false;
     }
@@ -86,37 +100,51 @@ public partial class MainWindow : Window
         while (_pumping) await Task.Delay(50);
     }
 
-    internal void ShowState(Team player, Team enemy)
+    private static TeamView Capture(Team team)
     {
-        Pokemon playerPoke = player.Active;
-        Pokemon enemyPoke = enemy.Active;
-
-        MyName.Text = $"{playerPoke.Nickname} Niv.{playerPoke.Level} : {playerPoke.Pv}/{playerPoke.MaxPv} PV";
-        MyHp.Maximum = playerPoke.MaxPv;
-        MyHp.Value = playerPoke.Pv;
-
-        EnemyName.Text = $"{enemyPoke.Nickname} Niv.{enemyPoke.Level} : {enemyPoke.Pv}/{enemyPoke.MaxPv} PV";
-        EnemyHp.Maximum = enemyPoke.MaxPv;
-        EnemyHp.Value = enemyPoke.Pv;
-
-        FillTeam(MyTeamPanel, player);
-        FillTeam(EnemyTeamPanel, enemy);
-
-        MySprite.Source = LoadSprite(playerPoke.Species.Name);
-        EnemySprite.Source = LoadSprite(enemyPoke.Species.Name);
+        Pokemon a = team.Active;
+        return new TeamView(
+            new PokeView(a.Species.Name, a.Nickname, a.Level, a.Pv, a.MaxPv),
+            team.Pokemons.Select(p => (Alive: p.Pv > 0, IsActive: p == team.Active)).ToList());
     }
-    private static void FillTeam(Panel panel, Team team)
+    private void OnStateChanged()
+    {
+        if (_playerTeam == null || _enemyTeam == null) return;
+
+        TeamView mine = Capture(_playerTeam);      // photo prise MAINTENANT, avant que le moteur continue
+        TeamView enemy = Capture(_enemyTeam);
+        Enqueue(() =>
+        {
+            ShowPokemon(mine, MyName, MyHp, MySprite, MyTeamPanel);
+            ShowPokemon(enemy, EnemyName, EnemyHp, EnemySprite, EnemyTeamPanel);
+        }, 400);
+    }
+    private void ShowPokemon(TeamView view, TextBlock name, ProgressBar hp, Image sprite, Panel teamPanel)
+    {
+        PokeView p = view.Active;
+        name.Text = $"{p.Nickname} Niv.{p.Level} : {p.Pv}/{p.MaxPv} PV";
+        hp.Maximum = p.MaxPv;
+        hp.Value = p.Pv;
+
+        double ratio = (double)p.Pv / p.MaxPv;
+        hp.Foreground = ratio > 0.5 ? Brushes.LimeGreen : ratio > 0.2 ? Brushes.Orange : Brushes.Red;
+
+        sprite.Source = LoadSprite(p.Species);
+        FillTeam(teamPanel, view.Members);
+    }
+
+    private static void FillTeam(Panel panel, List<(bool Alive, bool IsActive)> members)
     {
         panel.Children.Clear();
-        foreach (Pokemon p in team.Pokemons)
+        foreach (var m in members)
         {
             panel.Children.Add(new Ellipse
             {
                 Width = 14,
                 Height = 14,
                 Margin = new Thickness(2),
-                Fill = p.Pv > 0 ? Brushes.LimeGreen : Brushes.DimGray,
-                Stroke = p == team.Active ? Brushes.White : null,
+                Fill = m.Alive ? Brushes.LimeGreen : Brushes.DimGray,
+                Stroke = m.IsActive ? Brushes.White : null,
                 StrokeThickness = 2
             });
         }
@@ -158,6 +186,11 @@ public partial class MainWindow : Window
 
             UIPlayerController cPlayer = new UIPlayerController("PlayerTest1", player, this);
             AIController cAI = new AIController("AITest1", IA);
+
+
+            _playerTeam = player;
+            _enemyTeam = IA;
+            OnStateChanged();
 
             Battle battle = new Battle(new BattleField(cPlayer, cAI));
 
