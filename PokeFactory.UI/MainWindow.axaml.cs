@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using System.Diagnostics;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using System.Linq;
@@ -21,20 +22,25 @@ namespace PokeFactory.UI;
 public partial class MainWindow : Window
 {
     private readonly ObservableCollection<string> _log = new();
-    private readonly Queue<(Action Apply, int DelayMs)> _pending = new();
+    private readonly Queue<(Func<Task> Apply, int DelayMs)> _pending = new();
     private bool _pumping;
 
     private readonly Dictionary<string, Bitmap?> _sprites = new();
 
-    private record PokeView(string Species, string Nickname, int Level, int Pv, int MaxPv);
-    private record TeamView(PokeView Active, List<(bool Alive, bool IsActive)> Members);
+    private record PokeView(Pokemon Who, string Species, string Nickname, int Level, int Pv, int MaxPv, string? Status);
+    private record TeamView(PokeView Active, List<(bool Alive, bool IsActive, string? Status)> Members);
 
     private Team? _playerTeam;
     private Team? _enemyTeam;
+    private readonly Side _mine;
+    private readonly Side _enemy;
+
 
     public MainWindow()
     {
         InitializeComponent();
+        _mine = new Side(MyName, MyHp, MySprite, MyTeamPanel, MyStatus);
+        _enemy = new Side(EnemyName, EnemyHp, EnemySprite, EnemyTeamPanel, EnemyStatus);
         LogList.ItemsSource = _log;
     }
 
@@ -68,7 +74,7 @@ public partial class MainWindow : Window
         base.OnClosed(e);
     }
 
-    private void Enqueue(Action apply, int delayMs)
+    private void Enqueue(Func<Task> apply, int delayMs)
     {
         if (!Dispatcher.UIThread.CheckAccess())
         {
@@ -82,6 +88,7 @@ public partial class MainWindow : Window
     {
         _log.Add(text);
         LogList.SelectedIndex = _log.Count - 1;
+        return Task.CompletedTask;
     }, 500);
     private async Task PumpLog()
     {
@@ -89,11 +96,27 @@ public partial class MainWindow : Window
         while (_pending.Count > 0)
         {
             var (apply, delay) = _pending.Dequeue();
-            apply();
+            try { await apply(); }
+            catch (Exception ex) { _log.Add("Erreur d'affichage : " + ex.Message); }
             await Task.Delay(delay);
         }
         _pumping = false;
     }
+
+    private sealed record Side(TextBlock Name, ProgressBar Hp, Image Sprite, Panel TeamPanel, Border Status)
+    {
+        public PokeView? Shown { get; set; }
+    }
+    private static readonly Dictionary<string, (string Label, IBrush Color)> StatusStyles = new()
+    {
+        ["Burn"] = ("BRU", Brushes.OrangeRed),
+        ["Paralysis"] = ("PAR", Brushes.Goldenrod),
+        ["Sleep"] = ("SOM", Brushes.SlateGray),
+        ["Freeze"] = ("GEL", Brushes.DodgerBlue),
+        ["Poison"] = ("PSN", Brushes.DarkOrchid),
+        ["Badly Poisoned"] = ("TOX", Brushes.Purple),
+        ["KO"] = ("KO", Brushes.DimGray),
+    };
 
     internal async Task WaitLogAsync()
     {
@@ -104,20 +127,17 @@ public partial class MainWindow : Window
     {
         Pokemon a = team.Active;
         return new TeamView(
-            new PokeView(a.Species.Name, a.Nickname, a.Level, a.Pv, a.MaxPv),
-            team.Pokemons.Select(p => (Alive: p.Pv > 0, IsActive: p == team.Active)).ToList());
+            new PokeView(a, a.Species.Name, a.Nickname, a.Level, a.Pv, a.MaxPv,
+                         a.Pv <= 0 ? "KO" : a.CurrentStatus?.Name),
+            team.Pokemons.Select(p => (Alive: p.Pv > 0, IsActive: p == team.Active, Status: p.CurrentStatus?.Name)).ToList());
     }
     private void OnStateChanged()
     {
         if (_playerTeam == null || _enemyTeam == null) return;
 
-        TeamView mine = Capture(_playerTeam);      // photo prise MAINTENANT, avant que le moteur continue
+        TeamView mine = Capture(_playerTeam);      // photo prise MAINTENANT
         TeamView enemy = Capture(_enemyTeam);
-        Enqueue(() =>
-        {
-            ShowPokemon(mine, MyName, MyHp, MySprite, MyTeamPanel);
-            ShowPokemon(enemy, EnemyName, EnemyHp, EnemySprite, EnemyTeamPanel);
-        }, 400);
+        Enqueue(() => Task.WhenAll(ApplyAsync(_mine, mine), ApplyAsync(_enemy, enemy)), 250);
     }
     private void ShowPokemon(TeamView view, TextBlock name, ProgressBar hp, Image sprite, Panel teamPanel)
     {
@@ -132,18 +152,77 @@ public partial class MainWindow : Window
         sprite.Source = LoadSprite(p.Species);
         FillTeam(teamPanel, view.Members);
     }
+    private async Task ApplyAsync(Side side, TeamView view)
+    {
+        PokeView? before = side.Shown;
+        PokeView now = view.Active;
 
-    private static void FillTeam(Panel panel, List<(bool Alive, bool IsActive)> members)
+        // Même Pokémon qu'avant mais PV différents : on anime la barre (dégâts ou soin)
+        if (before != null && before.Who == now.Who && before.Pv != now.Pv)
+            await AnimateHp(side, before, now);
+
+        Refresh(side, view);          // état final : sprite, statut, pastilles
+        side.Shown = now;
+    }
+    private async Task AnimateHp(Side side, PokeView from, PokeView to)
+    {
+        // Plus la variation est grosse (en % des PV max), plus l'animation dure
+        int duration = (int)Math.Clamp(Math.Abs(to.Pv - from.Pv) / (double)to.MaxPv * 1500, 300, 1500);
+
+        var clock = Stopwatch.StartNew();
+        while (clock.ElapsedMilliseconds < duration)
+        {
+            double t = (double)clock.ElapsedMilliseconds / duration;
+            SetHp(side, from.Pv + (to.Pv - from.Pv) * t, to);
+            await Task.Delay(16);                      // environ 60 images par seconde
+        }
+        SetHp(side, to.Pv, to);
+    }
+    private void SetHp(Side side, double hp, PokeView p)
+    {
+        side.Hp.Maximum = p.MaxPv;
+        side.Hp.Value = hp;
+        side.Name.Text = $"{p.Nickname} Niv.{p.Level} : {(int)Math.Ceiling(hp)}/{p.MaxPv} PV";
+
+        double ratio = hp / p.MaxPv;
+        side.Hp.Foreground = ratio > 0.5 ? Brushes.LimeGreen : ratio > 0.2 ? Brushes.Orange : Brushes.Red;
+    }
+    private void Refresh(Side side, TeamView view)
+    {
+        PokeView p = view.Active;
+        SetHp(side, p.Pv, p);
+        side.Sprite.Source = LoadSprite(p.Species);
+        ShowStatus(side.Status, p.Status);
+        FillTeam(side.TeamPanel, view.Members);
+    }
+    private static void ShowStatus(Border badge, string? status)
+    {
+        if (status != null && StatusStyles.TryGetValue(status, out var style))
+        {
+            badge.Background = style.Color;
+            badge.Child = new TextBlock { Text = style.Label, Foreground = Brushes.White, FontSize = 12, FontWeight = FontWeight.Bold };
+            badge.IsVisible = true;
+        }
+        else
+        {
+            badge.IsVisible = false;
+        }
+    }
+    private static void FillTeam(Panel panel, List<(bool Alive, bool IsActive, string? Status)> members)
     {
         panel.Children.Clear();
         foreach (var m in members)
         {
+            IBrush fill = !m.Alive ? Brushes.DimGray
+                : m.Status != null && StatusStyles.TryGetValue(m.Status, out var s) ? s.Color
+                : Brushes.IndianRed;
+
             panel.Children.Add(new Ellipse
             {
                 Width = 14,
                 Height = 14,
                 Margin = new Thickness(2),
-                Fill = m.Alive ? Brushes.LimeGreen : Brushes.DimGray,
+                Fill = fill,
                 Stroke = m.IsActive ? Brushes.White : null,
                 StrokeThickness = 2
             });

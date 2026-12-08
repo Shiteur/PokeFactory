@@ -149,6 +149,7 @@ class Pokemon{
         CurrentAbility?.OnStatusApplied(this, newStatus, source,field);
 
         Journal.Log($"{Nickname} is now affected by {newStatus.Name}.");
+        BattleEvents.RaiseStateChanged();
         HeldItem?.OnTryApplyStatus(this);
         return true;
     }
@@ -169,6 +170,7 @@ class Pokemon{
         CurrentStatus.OnRemove(this);
         Journal.Log($"{Nickname} is cured of {CurrentStatus.Name}.");
         CurrentStatus = null;
+        BattleEvents.RaiseStateChanged();
     }
     public void OnTurnStart()
     {
