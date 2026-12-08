@@ -65,13 +65,7 @@ class Pokemon{
         SelectMove=null;
     }
 
-    public void RenamePokemon()
-    {
-        Console.WriteLine($"What is the new name of  {Nickname}");
-        string? newName = Console.ReadLine();
-        if(newName != null)
-        this.Nickname = newName;
-    }
+    public void RenamePokemon(string newName) => Nickname = newName;
 
     public void CalculateStats()
     {
@@ -109,7 +103,7 @@ class Pokemon{
     {
         status.OnApply(this, source);
         if(canAddVolatileStatus(status, field)) VolatileStatuses.Add(status);
-        else Console.WriteLine($"{Nickname} is already be affected by {status}");
+        else Journal.Log($"{Nickname} is already be affected by {status}");
         HeldItem?.OnAddVolatileStatus(this,status);
     }
 
@@ -117,7 +111,7 @@ class Pokemon{
     {
         if(field.CurrentTerrain?.PreventVolatileStatus(this, status) == true)
         {
-            Console.WriteLine("The terrain prevents confusion!");
+            Journal.Log("The terrain prevents confusion!");
             return false;
         }
         foreach (var v in VolatileStatuses)
@@ -132,12 +126,12 @@ class Pokemon{
         if(CurrentAbility?.PreventStatus(newStatus) == true) return false;
         if(field.CurrentTerrain?.PreventStatus(this, newStatus) == true)
         {
-            Console.WriteLine($"The {field.CurrentTerrain.Name} prevents {newStatus.Name}!");
+            Journal.Log($"The {field.CurrentTerrain.Name} prevents {newStatus.Name}!");
             return false;
         }
         if(field.CurrentWeather?.PreventStatus(newStatus) == true)
         {
-            Console.WriteLine($"The {field.CurrentWeather.Name} prevents {newStatus.Name}!");
+            Journal.Log($"The {field.CurrentWeather.Name} prevents {newStatus.Name}!");
             return false;
         }
 
@@ -145,7 +139,7 @@ class Pokemon{
         {
             if (!force && !newStatus.CanReplace(CurrentStatus))
             {
-                Console.WriteLine($"{Nickname} is already affected by {CurrentStatus.Name} and cannot be affected by {newStatus.Name}.");
+                Journal.Log($"{Nickname} is already affected by {CurrentStatus.Name} and cannot be affected by {newStatus.Name}.");
                 return false;
             }
             CurrentStatus.OnRemove(this);
@@ -154,7 +148,7 @@ class Pokemon{
         CurrentStatus.OnApply(this);
         CurrentAbility?.OnStatusApplied(this, newStatus, source,field);
 
-        Console.WriteLine($"{Nickname} is now affected by {newStatus.Name}.");
+        Journal.Log($"{Nickname} is now affected by {newStatus.Name}.");
         HeldItem?.OnTryApplyStatus(this);
         return true;
     }
@@ -173,7 +167,7 @@ class Pokemon{
     {
         if(CurrentStatus == null) return;
         CurrentStatus.OnRemove(this);
-        Console.WriteLine($"{Nickname} is cured of {CurrentStatus.Name}.");
+        Journal.Log($"{Nickname} is cured of {CurrentStatus.Name}.");
         CurrentStatus = null;
     }
     public void OnTurnStart()
@@ -185,7 +179,7 @@ class Pokemon{
     public void OnTurnEnd(BattleField field)
     {
         HeldItem?.OnTurnEnd(this);
-        foreach (var v in VolatileStatuses)
+        foreach (var v in VolatileStatuses.ToList())
         {
             v.OnTurnEnd(this);
             if (v.IsFinished)

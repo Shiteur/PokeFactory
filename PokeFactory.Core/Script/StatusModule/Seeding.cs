@@ -11,12 +11,12 @@ class Seeding : IVolatileStatus
     public void OnApply(Pokemon target, Pokemon? source)
     {
         this.source = source;
-        Console.WriteLine($"{target.Nickname} was seeded !");
+        Journal.Log($"{target.Nickname} was seeded !");
         IsFinished = false;
     }
     public void OnRemove(Pokemon pokemon,  BattleField field)
     {
-        Console.WriteLine($"{pokemon.Nickname} is freed from Leech Seed!");
+        Journal.Log($"{pokemon.Nickname} is freed from Leech Seed!");
     }
     public void OnMoveLocked(Pokemon pokemon, ref Move move, BattleField field){}
 
@@ -32,7 +32,7 @@ class Seeding : IVolatileStatus
         int damage = pokemon.MaxPv/8;
         pokemon.TakeDamage(damage);
         source.Heal(damage);
-        Console.WriteLine($"{pokemon.Nickname} is drained by Leech Seed!");
+        Journal.Log($"{pokemon.Nickname} is drained by Leech Seed!");
     }
 
     public bool IsFinished {get; private set;}

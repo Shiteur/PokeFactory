@@ -20,7 +20,7 @@ class Confusion : IVolatileStatus
         {
             int damage = (int)Math.Floor(pokemon.MaxPv / 8.0);
             pokemon.TakeDamage(damage);
-            Console.WriteLine($"{pokemon.Nickname} is confused and hurt itself in its confusion, losing {damage} HP!");
+            Journal.Log($"{pokemon.Nickname} is confused and hurt itself in its confusion, losing {damage} HP!");
             return false; 
         }
         return true;
@@ -29,7 +29,7 @@ class Confusion : IVolatileStatus
     public void OnTurnEnd(Pokemon pokemon){}
     public void OnApply(Pokemon target, Pokemon? source) 
     {
-        Console.WriteLine($"{target.Nickname} became confused!");
+        Journal.Log($"{target.Nickname} became confused!");
     }
     public void OnRemove(Pokemon target, BattleField field){}
 }

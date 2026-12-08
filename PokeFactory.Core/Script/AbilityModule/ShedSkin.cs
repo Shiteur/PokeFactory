@@ -14,7 +14,7 @@ class ShedSkin : Ability {
             if(random.Next(3) == 0)
             {
                 pokemon.CureStatus();
-                Console.WriteLine($"{pokemon.Nickname} shed its skin and cured its status condition!");
+                Journal.Log($"{pokemon.Nickname} shed its skin and cured its status condition!");
             }
         }
     }

@@ -14,14 +14,14 @@ class ForceSwitchEffect : IMoveEffect
         var team = field.GetTeamOf(target);
         if(!team.HasAlivePokemonExcept(target)) return;
 
-        field.EnqueuePostMoveActions(() =>
+        field.EnqueuePostMoveActions(async () =>
         {
             var pokemons = team.GetAliveExcept(target).ToList();
             var newActive = pokemons[random.Next(pokemons.Count)];
 
-            Console.WriteLine($"{target.Nickname} was forced out!");
+            Journal.Log($"{target.Nickname} was forced out!");
             team.Switch(newActive,field.GetOpponent(user).First(), field);
-            Console.WriteLine($"{newActive.Nickname} entered the battle!");
+            Journal.Log($"{newActive.Nickname} entered the battle!");
         });
 
     }

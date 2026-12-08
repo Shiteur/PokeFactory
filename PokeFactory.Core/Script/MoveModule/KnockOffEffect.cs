@@ -16,7 +16,7 @@ class KnockOffEffect : IMoveEffect
 
         if (hasItem)
         {
-            Console.WriteLine($"{target.Nickname} lost its {target.HeldItem}");
+            Journal.Log($"{target.Nickname} lost its {target.HeldItem}");
             target.HeldItem = null;
         }
     }

@@ -20,7 +20,7 @@ class ElectricTerrain : ITerrainEffect
         return status is Sleep;
     }
     public bool PreventVolatileStatus(Pokemon target, IVolatileStatus status)=>false;
-    public void OnStart(BattleField field) => Console.WriteLine("Electricity surged through the battlefild!");
-    public void OnEnd(BattleField filed) => Console.WriteLine("The electric terrain disappeared.");
+    public void OnStart(BattleField field) => Journal.Log("Electricity surged through the battlefild!");
+    public void OnEnd(BattleField filed) => Journal.Log("The electric terrain disappeared.");
     public bool IsPriorityBlocked(Move move, Pokemon attacker) => false;
 }

@@ -14,6 +14,6 @@ class Burn : StatusPrototype
     {
         int damage  = Math.Max(1, pokemon.MaxPv / 16);
         pokemon.TakeDamage(damage);
-        Console.WriteLine($"{pokemon.Nickname} is hurt by its burn and loses {damage} HP!");
+        Journal.Log($"{pokemon.Nickname} is hurt by its burn and loses {damage} HP!");
     }
 }

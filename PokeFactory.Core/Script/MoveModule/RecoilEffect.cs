@@ -13,6 +13,6 @@ class RecoilEffect : IMoveEffect
     {
         int recoilDamage = (int)(user.MaxPv * ratio);
         user.TakeDamage(recoilDamage);
-        Console.WriteLine($"{user.Nickname} took {recoilDamage} recoil damage!");
+        Journal.Log($"{user.Nickname} took {recoilDamage} recoil damage!");
     }
 }

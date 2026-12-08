@@ -23,7 +23,7 @@ class VampiEffect : IMoveEffect
         int healAmount=  (int)(damage*ratio);
         user.Heal(healAmount);
 
-        Console.WriteLine($"{user.Nickname} recorvered {healAmount} HP!");
+        Journal.Log($"{user.Nickname} recorvered {healAmount} HP!");
         user.HeldItem?.OnAfterDamage(user,ref damage);
     }
 }

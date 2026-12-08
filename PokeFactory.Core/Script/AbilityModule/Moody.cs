@@ -25,8 +25,8 @@ class Moody : Ability
         pokemon.BattleStats.ChangeStage(upStat, 2);
         pokemon.BattleStats.ChangeStage(downStat, -1);
 
-        Console.WriteLine($"{pokemon.Nickname}'s {upStat} rose sharply!");
-        Console.WriteLine($"{pokemon.Nickname}'s {downStat} fell");
+        Journal.Log($"{pokemon.Nickname}'s {upStat} rose sharply!");
+        Journal.Log($"{pokemon.Nickname}'s {downStat} fell");
     }
 
 }

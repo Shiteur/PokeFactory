@@ -7,8 +7,8 @@ namespace PokemonGame.WeatherModule;
 class SunWeather : IWeatherEffect
 {
     public string Name => "Harsh Sunlight";
-    public void OnStart(BattleField field)=>Console.WriteLine("The sunlight turned harsh!");
-    public void OnEnd(BattleField field)=> Console.WriteLine("The harsh sunlight faded.");
+    public void OnStart(BattleField field)=>Journal.Log("The sunlight turned harsh!");
+    public void OnEnd(BattleField field)=> Journal.Log("The harsh sunlight faded.");
 
     public void ModifyMoveDamage(Move move, Pokemon attacker, Pokemon defender, ref int damage)
     {

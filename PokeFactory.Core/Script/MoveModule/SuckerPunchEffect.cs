@@ -11,7 +11,7 @@ class SuckerPunchEffect : IMoveEffect
 
         if (target.SelectMove == null || target.SelectMove.Category == MoveCategory.Status)
         {
-            Console.WriteLine("But it failed!");
+            Journal.Log("But it failed!");
             return;
         }
 

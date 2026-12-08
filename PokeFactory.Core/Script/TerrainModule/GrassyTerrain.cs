@@ -8,9 +8,9 @@ class GrassyTerrain : ITerrainEffect
 {
     public string Name => "Grassy Terrain";
 
-    public void OnStart(BattleField field) => Console.WriteLine("Grass grew to cover the battlefield!");
+    public void OnStart(BattleField field) => Journal.Log("Grass grew to cover the battlefield!");
 
-    public void OnEnd(BattleField field) =>  Console.WriteLine("The grassy terrain disappeared.");
+    public void OnEnd(BattleField field) =>  Journal.Log("The grassy terrain disappeared.");
 
     public double ModifyDamage(Move move,Pokemon attacker, Pokemon defender)
     {

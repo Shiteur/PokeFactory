@@ -19,7 +19,7 @@ class BattleField
     public IWeatherEffect? CurrentWeather {get; set;}
     public int WeatherRemainingTurn {get; set;}
 
-    private readonly Queue<Action> _postMoveActions = new();
+    private readonly Queue<Func<Task>> _postMoveActions = new();
 
     public BattleField(IBattleController controller1, IBattleController controller2)
     {
@@ -58,11 +58,11 @@ class BattleField
 
     public IBattleController GetController(Team team) => team == team1 ? Controller1 : Controller2;
 
-    public void EnqueuePostMoveActions(Action action) => _postMoveActions.Enqueue(action);
+    public void EnqueuePostMoveActions(Func<Task> action) => _postMoveActions.Enqueue(action);
 
-    public void ResolvePostMoveActions()
+    public async Task ResolvePostMoveActions()
     {
-        while (_postMoveActions.Count > 0) _postMoveActions.Dequeue().Invoke();
+        while (_postMoveActions.Count > 0) await _postMoveActions.Dequeue().Invoke();
     }
 
     public void SetTerrain(ITerrainEffect terrain,int turns)

@@ -16,32 +16,32 @@ class Battle
         ControllerPlayer2 = field.Controller2;
     }
 
-    public void StartBattle()
+    public async Task StartBattle()
     {
-        Console.WriteLine($"{ControllerPlayer1.Name} vs {ControllerPlayer2.Name} !");
-        Console.WriteLine($"{ControllerPlayer1.Name} choose to start with {field.team1.Active.Nickname}!");
-        Console.WriteLine($"{ControllerPlayer2.Name} choose to start with {field.team2.Active.Nickname}!");
+        Journal.Log($"{ControllerPlayer1.Name} vs {ControllerPlayer2.Name} !");
+        Journal.Log($"{ControllerPlayer1.Name} choose to start with {field.team1.Active.Nickname}!");
+        Journal.Log($"{ControllerPlayer2.Name} choose to start with {field.team2.Active.Nickname}!");
         field.team1.Active.OnSwitchIn(field.team2.Active,field);
         field.team2.Active.OnSwitchIn(field.team1.Active,field);
 
-        BattleExecution();
+        await BattleExecution();
     }
 
-    public void BattleExecution()
+    public async Task BattleExecution()
     {
         while (!IsBattleOver(field))
         {
-            TurnAction();
+            await TurnAction();
         }
-        if (!field.team1.HasAlivePokemon()) Console.WriteLine($"{ControllerPlayer2.Name} wins!");
-        else Console.WriteLine($"{ControllerPlayer1.Name} wins!");
+        if (!field.team1.HasAlivePokemon()) Journal.Log($"{ControllerPlayer2.Name} wins!");
+        else Journal.Log($"{ControllerPlayer1.Name} wins!");
     }
 
-    public void TurnAction()
+    public async Task TurnAction()
     {
         //SelectActions
-        BattleAction player1Action = ControllerPlayer1.ChooseAction(field);
-        BattleAction player2Action = ControllerPlayer2.ChooseAction(field);
+        BattleAction player1Action = await ControllerPlayer1.ChooseAction(field);
+        BattleAction player2Action = await ControllerPlayer2.ChooseAction(field);
 
         //OrderActions
         List<BattleAction> OrderedActions = new[] {player1Action, player2Action}
@@ -66,7 +66,7 @@ class Battle
             }
 
 
-            field.ResolvePostMoveActions(); //Resolve Post Action
+            await field.ResolvePostMoveActions(); //Resolve Post Action
         }
 
         //TrunEnd Action
@@ -82,24 +82,24 @@ class Battle
         }
         field.EndTurnTerrain();
         field.EndTurnWeather();
-        HandleDeaths(field);
+        await HandleDeaths(field);
     }
 
-    public void HandleDeaths(BattleField field)
+    public async Task HandleDeaths(BattleField field)
     {
         foreach(IBattleController controller in field.Controllers)
         {
             Team team = controller.Team;
             if(team.Active.Pv <= 0)
             {
-                Console.WriteLine($"{team.Active.Nickname} fainted!");
+                Journal.Log($"{team.Active.Nickname} fainted!");
 
                 if(!team.HasAlivePokemon()) continue;
 
-                Pokemon newActive = controller.ChooseSwitch(team, team.Active);
+                Pokemon newActive = await controller.ChooseSwitch(team, team.Active);
                 team.Switch(newActive,field.GetOpponent(team.Active).First(), field);
 
-                Console.WriteLine($"{newActive.Nickname} entered the battle !");
+                Journal.Log($"{newActive.Nickname} entered the battle !");
             }
         }
     }

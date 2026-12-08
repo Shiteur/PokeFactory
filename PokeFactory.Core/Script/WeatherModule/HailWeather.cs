@@ -7,8 +7,8 @@ namespace PokemonGame.WeatherModule;
 class HailWeather : IWeatherEffect
 {
     public string Name => "Hail";
-    public void OnStart(BattleField field)=>Console.WriteLine("It started to hail!");
-    public void OnEnd(BattleField field)=> Console.WriteLine("The hail stopped.");
+    public void OnStart(BattleField field)=>Journal.Log("It started to hail!");
+    public void OnEnd(BattleField field)=> Journal.Log("The hail stopped.");
 
     public void ModifyMoveDamage(Move move, Pokemon attacker, Pokemon defender, ref int damage)
     {

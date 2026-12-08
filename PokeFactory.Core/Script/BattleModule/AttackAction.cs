@@ -22,7 +22,7 @@ class AttackAction : BattleAction
 
         var lockStatus = User.VolatileStatuses.OfType<MoveLock>().FirstOrDefault();
 
-        Console.WriteLine($"{User.Nickname} used {_move.Name}!");
+        Journal.Log($"{User.Nickname} used {_move.Name}!");
         if(lockStatus == null || lockStatus.IsFirstTrun)
         _move.UsePP();
 
@@ -31,12 +31,12 @@ class AttackAction : BattleAction
         {
             if(User != target && target.VolatileStatuses.Any(v => v.Name == "Protected"))
             {
-                Console.WriteLine($"{User.Nickname} try to use {_move.Name} but {target.Nickname} is protected!");
+                Journal.Log($"{User.Nickname} try to use {_move.Name} but {target.Nickname} is protected!");
                 continue;
             }
             if(field.CurrentTerrain != null && field.CurrentTerrain.IsPriorityBlocked(_move, User))
             {
-                Console.WriteLine($"{User.Nickname} try to use {_move.Name} but the field block the move!");
+                Journal.Log($"{User.Nickname} try to use {_move.Name} but the field block the move!");
                 continue;
             }
             if(!DamageCalculator.Miss(_move,User,target, field))
@@ -46,7 +46,7 @@ class AttackAction : BattleAction
                 
         }
         
-        Console.WriteLine($"{AffectedTarget.Count()}");
+        Journal.Log($"{AffectedTarget.Count()}");
         if( AffectedTarget.Any())//Prevent null list
         {
             foreach(IMoveEffect effect in _move.Effects){

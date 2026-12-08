@@ -33,7 +33,7 @@ static class HazardsCenter
                 if (pokemon.Species.Type1 == PokemonType.Poison || pokemon.Species.Type2 == PokemonType.Poison)
                 {
                     side.ToxicSpikes = 0;
-                    Console.WriteLine("The poison spikes disappeared!");
+                    Journal.Log("The poison spikes disappeared!");
                 }
             }
             if (side.StickyWeb && !pokemon.IsFlying())

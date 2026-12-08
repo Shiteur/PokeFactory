@@ -13,7 +13,7 @@ class SolarMoveEffect : IMoveEffect
 
         if(!isCharging && !skipCharge)
         {
-            Console.WriteLine($"{user.Nickname} begon chargin power!");
+            Journal.Log($"{user.Nickname} begon chargin power!");
             user.AddVolatileStatus(new Charging(),user,field);
             user.AddVolatileStatus(new MoveLock(move,2,false),user,field);
             return;

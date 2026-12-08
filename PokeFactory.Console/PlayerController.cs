@@ -12,7 +12,7 @@ class PlayerController : IBattleController
         Name=name;
         Team=team;
     }
-    public BattleAction ChooseAction(BattleField field)
+    public Task<BattleAction> ChooseAction(BattleField field)
     {
         BattleAction? battleAction=null;
         while(battleAction== null)
@@ -35,7 +35,7 @@ class PlayerController : IBattleController
                 battleAction=ChooseSwitchAction(Team);
             }
         }
-        return battleAction;
+        return Task.FromResult(battleAction);
     }
 
     private BattleAction? ChooseAttackAction(Pokemon pokemon)
@@ -91,7 +91,7 @@ class PlayerController : IBattleController
         return new SwitchAction(team.Active, team, team.Pokemons[poke]);
     }
 
-    public Pokemon ChooseSwitch(Team team, Pokemon current)
+    public Task<Pokemon> ChooseSwitch(Team team, Pokemon current)
     {
         while (true)
         {
@@ -108,7 +108,7 @@ class PlayerController : IBattleController
 
             var selected = team.Pokemons[choice];
             if (selected != current && selected.Pv > 0)
-                return selected;
+                return Task.FromResult(selected);
         }
     }
 }

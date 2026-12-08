@@ -13,7 +13,7 @@ class ThiefEffect : IMoveEffect
 
         if(user.HeldItem==null && target.HeldItem != null)
         {
-            Console.WriteLine($"{user.Nickname} stole {target.Nickname}!");
+            Journal.Log($"{user.Nickname} stole {target.Nickname}!");
             user.HeldItem= target.HeldItem;
             target.HeldItem=null;
         }

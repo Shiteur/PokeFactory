@@ -20,6 +20,6 @@ class PsychicTerrain : ITerrainEffect
     }
     public bool PreventStatus(Pokemon target, StatusPrototype status) => false;
     public bool PreventVolatileStatus(Pokemon target, IVolatileStatus status)=>false;
-    public void OnStart(BattleField field) => Console.WriteLine("Psychic power surged through the battlefild!");
-    public void OnEnd(BattleField field) =>  Console.WriteLine("The psychic terrain disappeared.");
+    public void OnStart(BattleField field) => Journal.Log("Psychic power surged through the battlefild!");
+    public void OnEnd(BattleField field) =>  Journal.Log("The psychic terrain disappeared.");
 }

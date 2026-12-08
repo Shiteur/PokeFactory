@@ -9,7 +9,7 @@ class Recharge : IVolatileStatus
     public bool IsFinished => true;
     public bool OnBeforeMove(Pokemon pokemon)
     {
-        Console.WriteLine($"{pokemon.Nickname} is recharging and can't move!");
+        Journal.Log($"{pokemon.Nickname} is recharging and can't move!");
         return false;
     }
     public void OnMoveLocked(Pokemon pokemon, ref Move move, BattleField field){}

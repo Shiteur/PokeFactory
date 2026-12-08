@@ -12,6 +12,6 @@ class Intimidate : Ability
     public override void OnSwitchIn(Pokemon holder, Pokemon ennemi, BattleField field)
     {
         ennemi.BattleStats.ChangeStage(BattleStatsType.Attack, -1);
-        Console.WriteLine($"{ennemi.Nickname}'s Attack fell!");
+        Journal.Log($"{ennemi.Nickname}'s Attack fell!");
     }
 }

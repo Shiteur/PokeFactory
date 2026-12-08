@@ -9,7 +9,7 @@ class Charging : IVolatileStatus
     public bool IsFinished => true;
     public bool OnBeforeMove(Pokemon pokemon)
     {
-        Console.WriteLine($"{pokemon.Nickname} is charging energy!");
+        Journal.Log($"{pokemon.Nickname} is charging energy!");
         return false;
     }
     public void OnMoveLocked(Pokemon pokemon, ref Move move, BattleField field){}

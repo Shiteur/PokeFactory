@@ -63,7 +63,7 @@ static class DamageCalculator
         if(field.CurrentWeather != null)field.CurrentWeather.ModifyAccuracy(move,attacker,target,ref accuracyMove,ref neverMiss);
         int accuracy = accuracyMove* (int)Math.Floor( StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Accuracy))  / StatBattleMultiplier.Get(target.BattleStats.GetStage(BattleStatsType.Evasion))  );
         if(miss > accuracy && !neverMiss){
-            Console.WriteLine($"{attacker.Nickname}'s {move.Name} missed {target.Nickname}!");
+            Journal.Log($"{attacker.Nickname}'s {move.Name} missed {target.Nickname}!");
             return true;
         }
         return false;
@@ -81,7 +81,7 @@ static class DamageCalculator
         int defenseStat;
         int useless=0;
         if(isCritical){
-            Console.WriteLine("A critical hit!");
+            Journal.Log("A critical hit!");
             if (move.Category == MoveCategory.Physical)
             {
                 attackBoost = StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Attack)) < 1 ? 1 : StatBattleMultiplier.Get(attacker.BattleStats.GetStage(BattleStatsType.Attack));

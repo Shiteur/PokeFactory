@@ -9,6 +9,6 @@ class ProtectEffect : IMoveEffect
     {
         if(!user.VolatileStatuses.Any(v => v.Name == "HasProtected"))
         user.AddVolatileStatus(new Protected(),user,field);
-        else Console.WriteLine($"{user.Nickname} try to protect but it's failed!");
+        else Journal.Log($"{user.Nickname} try to protect but it's failed!");
     }
 }

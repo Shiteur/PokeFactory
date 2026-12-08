@@ -17,6 +17,6 @@ class HealEffect : IMoveEffect
         if(field.CurrentWeather != null) field.CurrentWeather.ModifyHealingMove(move, user,ref healAmount);
         user.Heal(healAmount);
 
-        Console.WriteLine($"{user.Nickname} recorvered {healAmount} HP!");
+        Journal.Log($"{user.Nickname} recorvered {healAmount} HP!");
     }
 }

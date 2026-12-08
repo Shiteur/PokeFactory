@@ -9,10 +9,10 @@ class StealthRockEffect : IMoveEffect
 
         if (enemySide.StealthRock)
         {
-            Console.WriteLine($"But it failed!");
+            Journal.Log($"But it failed!");
             return;
         }
         enemySide.StealthRock=true;
-        Console.WriteLine($"Pointed stones float around the {field.GetController(field.GetTeamOf(targets.First())).Name} team!");
+        Journal.Log($"Pointed stones float around the {field.GetController(field.GetTeamOf(targets.First())).Name} team!");
     }
 }

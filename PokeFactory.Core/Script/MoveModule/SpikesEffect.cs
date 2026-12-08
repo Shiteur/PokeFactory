@@ -9,10 +9,10 @@ class SpikesEffect : IMoveEffect
         SideConditon enemySide = field.GetOpposingSide(user);
         if (enemySide.Spikes >= 3)
         {
-            Console.WriteLine($"But it failed!");
+            Journal.Log($"But it failed!");
             return;
         }
         enemySide.Spikes++;
-        Console.WriteLine($"Spikes were scattered around the {field.GetController(field.GetTeamOf(targets.First())).Name} team!");
+        Journal.Log($"Spikes were scattered around the {field.GetController(field.GetTeamOf(targets.First())).Name} team!");
     }
 }

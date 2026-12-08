@@ -19,7 +19,7 @@ class BattleStats
         stages[stat] = Math.Clamp(old + amount, -6, 6);
 
         if(stages[stat] != old)
-            Console.WriteLine($"The {stat} stage changed to {stages[stat]}!");
+            Journal.Log($"The {stat} stage changed to {stages[stat]}!");
     }
     public void ChangeStages(IEnumerable<StatStageChange> changes,Pokemon user, Pokemon target)
     {

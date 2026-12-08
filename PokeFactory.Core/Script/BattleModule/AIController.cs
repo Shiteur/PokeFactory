@@ -20,27 +20,28 @@ class AIController : IBattleController
         Team= team;
     }
 
-    public BattleAction ChooseAction(BattleField field)
+    public Task<BattleAction> ChooseAction(BattleField field)
     {
         var actions = GenerateActionsPossible(field).ToList();
         BattleAction action = actions.OrderByDescending(action => EvaluateAction(action, field)).First();
 
         if(canStruggle && action.Equals(new AttackAction(Team.Active, MoveDatabase.Get("Struggle"))))
         {
-            Console.WriteLine($"{Team.Active.Nickname} has no PP left!");
-            Console.WriteLine($"{Team.Active.Nickname} is forced to use Struggle!");
+            Journal.Log($"{Team.Active.Nickname} has no PP left!");
+            Journal.Log($"{Team.Active.Nickname} is forced to use Struggle!");
         }
 
         
         Team.Active.SelectMove = action.Move;
-        return action;
+        return Task.FromResult(action);
     }
 
-    public Pokemon ChooseSwitch(Team team, Pokemon current)
+    public Task<Pokemon> ChooseSwitch(Team team, Pokemon current)
     {
         var pokemons = team.Pokemons.Where(p => p.Pv > 0 && p != current).ToList();
-        return pokemons[random.Next(pokemons.Count)];
+        return Task.FromResult(pokemons[random.Next(pokemons.Count)]);
     }
+
     private IEnumerable<BattleAction> GenerateActionsPossible(BattleField field)
     {
         Pokemon active = Team.Active;

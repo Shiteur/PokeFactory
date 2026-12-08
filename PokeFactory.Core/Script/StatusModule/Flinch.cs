@@ -9,7 +9,7 @@ class Flinch : IVolatileStatus
     public bool IsFinished => true;
     public bool OnBeforeMove(Pokemon pokemon)
     {
-        Console.WriteLine($"{pokemon.Nickname} flinched and couldn't move!");
+        Journal.Log($"{pokemon.Nickname} flinched and couldn't move!");
         return false;
     }
     public void OnMoveLocked(Pokemon pokemon, ref Move move, BattleField field){}

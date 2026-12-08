@@ -9,10 +9,10 @@ class ToxicSpikesEffect : IMoveEffect
         SideConditon enemySide = field.GetOpposingSide(user);
         if (enemySide.ToxicSpikes >= 2)
         {
-            Console.WriteLine($"But it failed!");
+            Journal.Log($"But it failed!");
             return;
         }
         enemySide.ToxicSpikes++;
-        Console.WriteLine($"Poison spikes were scattered around the {field.GetController(field.GetTeamOf(targets.First())).Name} team!");
+        Journal.Log($"Poison spikes were scattered around the {field.GetController(field.GetTeamOf(targets.First())).Name} team!");
     }
 }

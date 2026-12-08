@@ -20,7 +20,7 @@ class RecoilDamageEffect : IMoveEffect
 
         int recoilDamage = (int)(damage * ratio);
         user.TakeDamage(recoilDamage);
-        Console.WriteLine($"{user.Nickname} took {recoilDamage} recoil damage!");
+        Journal.Log($"{user.Nickname} took {recoilDamage} recoil damage!");
         user.HeldItem?.OnAfterDamage(user,ref damage);
 
     }

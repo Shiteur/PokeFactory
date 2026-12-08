@@ -10,10 +10,10 @@ class StickyWebEffect : IMoveEffect
 
         if (enemySide.StickyWeb)
         {
-            Console.WriteLine($"But it failed!");
+            Journal.Log($"But it failed!");
             return;
         }
         enemySide.StickyWeb=true;
-        Console.WriteLine($"Sticky web was laid out around the {field.GetController(field.GetTeamOf(targets.First())).Name} team!");
+        Journal.Log($"Sticky web was laid out around the {field.GetController(field.GetTeamOf(targets.First())).Name} team!");
     }
 }

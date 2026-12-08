@@ -23,6 +23,6 @@ class MistyTerrain : ITerrainEffect
         if(target.IsFlying()) return false;
         return status is Confusion;
     }
-    public void OnStart(BattleField field) => Console.WriteLine("Misty power surged through the battlefild!");
-    public void OnEnd(BattleField field) =>  Console.WriteLine("The misty terrain disappeared.");
+    public void OnStart(BattleField field) => Journal.Log("Misty power surged through the battlefild!");
+    public void OnEnd(BattleField field) =>  Journal.Log("The misty terrain disappeared.");
 }

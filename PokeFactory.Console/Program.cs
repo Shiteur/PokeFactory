@@ -1,11 +1,13 @@
-﻿using PokemonGame.BattleModule;
+﻿using PokemonGame;
+using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 using PokemonGame.DataModule;
 
 class Game
 {
-    static void Main()
+    static async Task Main()
     {
+        Journal.Message += Console.WriteLine;
         //Create Pokemon for test
         PokemonSet poke1 = PokemonSetDatabase.Get("Bulbasure Set Training");
         PokemonSet poke2 = PokemonSetDatabase.Get("Charmander Set Training");
@@ -28,6 +30,6 @@ class Game
 
         //Battle
         Battle battle = new Battle(stadium);
-        battle.StartBattle();
+        await battle.StartBattle();
     }
 }

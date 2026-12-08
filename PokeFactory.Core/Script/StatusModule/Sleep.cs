@@ -14,10 +14,10 @@ class Sleep : StatusPrototype
     {
         if (sleepTurns > 0)
         {
-            Console.WriteLine($"{pokemon.Nickname} is asleep and can't move!");
+            Journal.Log($"{pokemon.Nickname} is asleep and can't move!");
             
         }
-        Console.WriteLine($"{pokemon.Nickname} woke up!");
+        Journal.Log($"{pokemon.Nickname} woke up!");
     }
     public override bool CanAct(Pokemon pokemon) => sleepTurns <= 0;
     public override bool isSynchronizable => false;

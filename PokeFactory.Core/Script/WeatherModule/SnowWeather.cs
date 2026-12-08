@@ -7,8 +7,8 @@ namespace PokemonGame.WeatherModule;
 class SnowWeather : IWeatherEffect
 {
     public string Name => "Snow";
-    public void OnStart(BattleField field)=>Console.WriteLine("It started to snow!");
-    public void OnEnd(BattleField field)=> Console.WriteLine("The snow stopped.");
+    public void OnStart(BattleField field)=>Journal.Log("It started to snow!");
+    public void OnEnd(BattleField field)=> Journal.Log("The snow stopped.");
 
     public void ModifyMoveDamage(Move move, Pokemon attacker, Pokemon defender, ref int damage)
     {

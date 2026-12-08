@@ -18,7 +18,7 @@ class SwitchAction : BattleAction
         if(_team.Active != User) return;
 
         _team.Switch(_target,field.GetOpponent(User).First(), field);
-        Console.WriteLine($"{User.Nickname} was withdrown!");
-        Console.WriteLine($"{_target.Nickname} entered the battle!");
+        Journal.Log($"{User.Nickname} was withdrown!");
+        Journal.Log($"{_target.Nickname} entered the battle!");
     }
 }

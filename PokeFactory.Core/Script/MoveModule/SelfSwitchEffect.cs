@@ -11,12 +11,12 @@ class SelfSwitchEffect : IMoveEffect
 
         if(!team.HasAlivePokemonExcept(user)) return;  
 
-        field.EnqueuePostMoveActions(() =>
+        field.EnqueuePostMoveActions(async () =>
         {
             IBattleController controller = field.GetController(team);
-            Console.WriteLine($"{user.Nickname} went back to its Trainer!");
-            Pokemon next = controller.ChooseSwitch(team,user);
-            Console.WriteLine($"{next.Nickname} entered the battle !");
+            Journal.Log($"{user.Nickname} went back to its Trainer!");
+            Pokemon next = await controller.ChooseSwitch(team,user);
+            Journal.Log($"{next.Nickname} entered the battle !");
             team.Switch(next,field.GetOpponent(user).First(), field);
         });
     }

@@ -7,8 +7,8 @@ namespace PokemonGame.WeatherModule;
 class SandstormWeather : IWeatherEffect
 {
     public string Name => "Sandstorm";
-    public void OnStart(BattleField field)=>Console.WriteLine("A sandstorm kicked up!");
-    public void OnEnd(BattleField field)=> Console.WriteLine("The sandstorm subsided.");
+    public void OnStart(BattleField field)=>Journal.Log("A sandstorm kicked up!");
+    public void OnEnd(BattleField field)=> Journal.Log("The sandstorm subsided.");
 
     public void ModifyMoveDamage(Move move, Pokemon attacker, Pokemon defender, ref int damage)
     {
