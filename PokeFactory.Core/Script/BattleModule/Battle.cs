@@ -50,7 +50,7 @@ class Battle
         .ThenBy(_ => Random.Shared.Next())
         .ToList();
 
-        //TrunStart Action
+        //TurnStart Action
         foreach (Pokemon pokemon in field.ActivesPokemons.OrderByDescending(p => SpeedPokemon(p)))
         {
             if(pokemon.Pv > 0)      //Security
@@ -69,16 +69,18 @@ class Battle
             await field.ResolvePostMoveActions(); //Resolve Post Action
         }
 
-        //TrunEnd Action
+        //TurnEnd Action
         foreach (Pokemon pokemon in field.ActivesPokemons.OrderByDescending(p => SpeedPokemon(p)))
         {
-            if(pokemon.Pv > 0)      //Security
-            pokemon.OnTurnEnd(field);
-            if(field.CurrentTerrain is GrassyTerrain && !pokemon.IsFlying())
-            {
-                pokemon.Heal(pokemon.MaxPv / 16);
+            if (pokemon.Pv > 0)  //Security
+            {     
+                pokemon.OnTurnEnd(field);
+                if (field.CurrentTerrain is GrassyTerrain && !pokemon.IsFlying())
+                {
+                    pokemon.Heal(pokemon.MaxPv / 16);
+                }
+                if (field.CurrentWeather != null) field.CurrentWeather.OnEndTurn(pokemon, field);
             }
-            if(field.CurrentWeather != null) field.CurrentWeather.OnEndTurn(pokemon,field);
         }
         field.EndTurnTerrain();
         field.EndTurnWeather();

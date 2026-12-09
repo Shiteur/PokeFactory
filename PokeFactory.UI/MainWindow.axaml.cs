@@ -2,19 +2,20 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using Avalonia.Threading;
 using PokemonGame;
 using PokemonGame.BattleModule;
 using PokemonGame.CoreModule;
 using PokemonGame.DataModule;
+using PokemonGame.StatsModule;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Threading.Tasks;
 using System.Diagnostics;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
 using System.Linq;
+using System.Threading.Tasks;
 
 
 namespace PokeFactory.UI;
@@ -27,20 +28,21 @@ public partial class MainWindow : Window
 
     private readonly Dictionary<string, Bitmap?> _sprites = new();
 
-    private record PokeView(Pokemon Who, string Species, string Nickname, int Level, int Pv, int MaxPv, string? Status);
+    private record PokeView(Pokemon Who, string Species, string Nickname, int Level, int Pv, int MaxPv, string? Status, List<(string Label, int Stage)> Stages);
     private record TeamView(PokeView Active, List<(bool Alive, bool IsActive, string? Status)> Members);
+    private record FieldView(string? Weather, string? Terrain);
 
     private Team? _playerTeam;
     private Team? _enemyTeam;
     private readonly Side _mine;
     private readonly Side _enemy;
-
+    private BattleField? _field;
 
     public MainWindow()
     {
         InitializeComponent();
-        _mine = new Side(MyName, MyHp, MySprite, MyTeamPanel, MyStatus);
-        _enemy = new Side(EnemyName, EnemyHp, EnemySprite, EnemyTeamPanel, EnemyStatus);
+        _mine = new Side(MyName, MyHp, MySprite, MyTeamPanel, MyStatus, MyStats);
+        _enemy = new Side(EnemyName, EnemyHp, EnemySprite, EnemyTeamPanel, EnemyStatus, EnemyStats);
         LogList.ItemsSource = _log;
     }
 
@@ -103,7 +105,7 @@ public partial class MainWindow : Window
         _pumping = false;
     }
 
-    private sealed record Side(TextBlock Name, ProgressBar Hp, Image Sprite, Panel TeamPanel, Border Status)
+    private sealed record Side(TextBlock Name, ProgressBar Hp, Image Sprite, Panel TeamPanel, Border Status, Panel Stats)
     {
         public PokeView? Shown { get; set; }
     }
@@ -117,6 +119,29 @@ public partial class MainWindow : Window
         ["Badly Poisoned"] = ("TOX", Brushes.Purple),
         ["KO"] = ("KO", Brushes.DimGray),
     };
+    private static readonly Dictionary<string, (string Label, IBrush Color)> FieldStyles = new()
+    {
+        ["Rain"] = ("Pluie", Brushes.RoyalBlue),
+        ["Harsh Sunlight"] = ("Soleil", Brushes.DarkOrange),
+        ["Sandstorm"] = ("Tempête de sable", Brushes.Peru),
+        ["Hail"] = ("Grêle", Brushes.CadetBlue),
+        ["Snow"] = ("Neige", Brushes.DeepSkyBlue),
+        ["Electric Terrain"] = ("Champ Électrifié", Brushes.Goldenrod),
+        ["Grassy Terrain"] = ("Champ Herbu", Brushes.SeaGreen),
+        ["Misty Terrain"] = ("Champ Brumeux", Brushes.PaleVioletRed),
+        ["Psychic Terrain"] = ("Champ Psychique", Brushes.MediumPurple),
+    };
+    private static string StatLabel(BattleStatsType stat) => stat switch
+    {
+        BattleStatsType.Attack => "ATQ",
+        BattleStatsType.Defense => "DÉF",
+        BattleStatsType.SpeAttack => "ATQ SPÉ",
+        BattleStatsType.SpeDefense => "DÉF SPÉ",
+        BattleStatsType.Speed => "VIT",
+        BattleStatsType.Accuracy => "PRÉ",
+        BattleStatsType.Evasion => "ESQ",
+        _ => stat.ToString()
+    };
 
     internal async Task WaitLogAsync()
     {
@@ -128,16 +153,22 @@ public partial class MainWindow : Window
         Pokemon a = team.Active;
         return new TeamView(
             new PokeView(a, a.Species.Name, a.Nickname, a.Level, a.Pv, a.MaxPv,
-                         a.Pv <= 0 ? "KO" : a.CurrentStatus?.Name),
+             a.Pv <= 0 ? "KO" : a.CurrentStatus?.Name,
+             Enum.GetValues<BattleStatsType>().Select(s => (Label: StatLabel(s), Stage: a.BattleStats.GetStage(s))).Where(x => x.Stage != 0).ToList()),
             team.Pokemons.Select(p => (Alive: p.Pv > 0, IsActive: p == team.Active, Status: p.CurrentStatus?.Name)).ToList());
     }
     private void OnStateChanged()
     {
         if (_playerTeam == null || _enemyTeam == null) return;
 
-        TeamView mine = Capture(_playerTeam);      // photo prise MAINTENANT
+        TeamView mine = Capture(_playerTeam);      
         TeamView enemy = Capture(_enemyTeam);
-        Enqueue(() => Task.WhenAll(ApplyAsync(_mine, mine), ApplyAsync(_enemy, enemy)), 250);
+        FieldView field = new(_field?.CurrentWeather?.Name, _field?.CurrentTerrain?.Name);
+
+        Enqueue(() => { 
+            ShowField(field); 
+            return Task.WhenAll(ApplyAsync(_mine, mine), ApplyAsync(_enemy, enemy));
+        }, 250);
     }
     private void ShowPokemon(TeamView view, TextBlock name, ProgressBar hp, Image sprite, Panel teamPanel)
     {
@@ -194,6 +225,7 @@ public partial class MainWindow : Window
         side.Sprite.Source = LoadSprite(p.Species);
         ShowStatus(side.Status, p.Status);
         FillTeam(side.TeamPanel, view.Members);
+        ShowStages(side.Stats, p.Stages);
     }
     private static void ShowStatus(Border badge, string? status)
     {
@@ -206,6 +238,21 @@ public partial class MainWindow : Window
         else
         {
             badge.IsVisible = false;
+        }
+    }
+    private static void ShowStages(Panel panel, List<(string Label, int Stage)> stages)
+    {
+        panel.Children.Clear();
+        foreach (var (label, stage) in stages)
+        {
+            panel.Children.Add(new Border
+            {
+                Background = stage > 0 ? Brushes.ForestGreen : Brushes.Firebrick,
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(6, 1),
+                Margin = new Thickness(0, 2, 4, 0),
+                Child = new TextBlock { Text = $"{label} {(stage > 0 ? "+" : "")}{stage}", Foreground = Brushes.White, FontSize = 12 }
+            });
         }
     }
     private static void FillTeam(Panel panel, List<(bool Alive, bool IsActive, string? Status)> members)
@@ -225,6 +272,27 @@ public partial class MainWindow : Window
                 Fill = fill,
                 Stroke = m.IsActive ? Brushes.White : null,
                 StrokeThickness = 2
+            });
+        }
+    }
+    private void ShowField(FieldView field)
+    {
+        FieldPanel.Children.Clear();
+        foreach (string? name in new[] { field.Weather, field.Terrain })
+        {
+            if (name == null) continue;
+
+            string label = name;
+            IBrush color = Brushes.Gray;
+            if (FieldStyles.TryGetValue(name, out var style)) { label = style.Label; color = style.Color; }
+
+            FieldPanel.Children.Add(new Border
+            {
+                Background = color,
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(8, 2),
+                Margin = new Thickness(0, 0, 6, 0),
+                Child = new TextBlock { Text = label, Foreground = Brushes.White, FontWeight = FontWeight.Bold }
             });
         }
     }
@@ -260,8 +328,11 @@ public partial class MainWindow : Window
             PokemonSet poke5 = PokemonSetDatabase.Get("Geodude Set Training");
             PokemonSet poke6 = PokemonSetDatabase.Get("Yanma Set Training");
 
-            Team player = new Team(new[] { PokemonFactory.CreateFromSet(poke1), PokemonFactory.CreateFromSet(poke3), PokemonFactory.CreateFromSet(poke5) }, true);
-            Team IA = new Team(new[] { PokemonFactory.CreateFromSet(poke2), PokemonFactory.CreateFromSet(poke4), PokemonFactory.CreateFromSet(poke6) }, true);
+            PokemonSet poke7 = PokemonSetDatabase.Get("Hippopotas Set Training");
+            PokemonSet poke8 = PokemonSetDatabase.Get("Grookey Set Training");
+
+            Team player = new Team(new[] { PokemonFactory.CreateFromSet(poke8), PokemonFactory.CreateFromSet(poke3), PokemonFactory.CreateFromSet(poke5), PokemonFactory.CreateFromSet(poke7) }, true);
+            Team IA = new Team(new[] { PokemonFactory.CreateFromSet(poke1), PokemonFactory.CreateFromSet(poke2), PokemonFactory.CreateFromSet(poke4), PokemonFactory.CreateFromSet(poke6) }, true);
 
             UIPlayerController cPlayer = new UIPlayerController("PlayerTest1", player, this);
             AIController cAI = new AIController("AITest1", IA);
@@ -269,9 +340,9 @@ public partial class MainWindow : Window
 
             _playerTeam = player;
             _enemyTeam = IA;
+            _field = new BattleField(cPlayer, cAI);
+            Battle battle = new Battle(_field);
             OnStateChanged();
-
-            Battle battle = new Battle(new BattleField(cPlayer, cAI));
 
             await battle.StartBattle();
 

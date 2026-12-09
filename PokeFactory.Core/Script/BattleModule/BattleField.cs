@@ -73,6 +73,7 @@ class BattleField
         TerrainRemainingTurn = turns;
 
         terrain.OnStart(this);
+        BattleEvents.RaiseStateChanged();
     }
     public void EndTurnTerrain()
     {
@@ -82,12 +83,14 @@ class BattleField
         {
            EndTerrain();
         }
+
     }
     public void EndTerrain()
     {
         if(CurrentTerrain == null)return;
         CurrentTerrain.OnEnd(this);
         CurrentTerrain=null;
+        BattleEvents.RaiseStateChanged();
     }
 
     public void SetWeather(IWeatherEffect weather, int turns)
@@ -98,6 +101,7 @@ class BattleField
         WeatherRemainingTurn = turns;
 
         weather.OnStart(this);
+        BattleEvents.RaiseStateChanged();
     }
     public void EndTurnWeather()
     {
@@ -113,5 +117,6 @@ class BattleField
         if(CurrentWeather == null)return;
         CurrentWeather.OnEnd(this);
         CurrentWeather=null;
+        BattleEvents.RaiseStateChanged();
     }
 }

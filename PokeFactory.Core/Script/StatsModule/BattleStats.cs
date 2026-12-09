@@ -19,14 +19,18 @@ class BattleStats
         stages[stat] = Math.Clamp(old + amount, -6, 6);
 
         if(stages[stat] != old)
+        {
             Journal.Log($"The {stat} stage changed to {stages[stat]}!");
+            BattleEvents.RaiseStateChanged();
+        }
+            
     }
     public void ChangeStages(IEnumerable<StatStageChange> changes,Pokemon user, Pokemon target)
     {
         foreach (var change in changes)
         {
-            if(target != user && !target.CurrentAbility.PreventStatLowering(change.StatType))
-            ChangeStage(change.StatType, change.Amount);
+            if (target == user || !target.CurrentAbility.PreventStatLowering(change.StatType))
+                ChangeStage(change.StatType, change.Amount);
         }
     }
     public void ResetStat()

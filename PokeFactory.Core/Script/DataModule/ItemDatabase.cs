@@ -41,7 +41,7 @@ static class ItemDatabase
     
 
     public static IHeldItem Get(string name) {
-        if(!_items.ContainsKey(name)) throw new Exception($"Ability {name} not found!");
+        if(!_items.ContainsKey(name)) throw new Exception($"Item {name} not found!");
 
         return _items[name].Clone();
     }

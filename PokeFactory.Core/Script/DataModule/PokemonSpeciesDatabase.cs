@@ -241,6 +241,49 @@ static class PokemonSpeciesDatabase
                 MoveDatabase.Get("Hurricane"),MoveDatabase.Get("Swift"),MoveDatabase.Get("Rest")
             }
         ));
+
+        Register(new PokemonSpecies(
+            "Hippopotas",
+            500,
+            PokemonType.Ground,
+            PokemonType.None,
+            68,
+            72,
+            78,
+            38,
+            42,
+            32,
+            new List<Ability> { AbilityDatabase.Get("Sand Stream") },
+            new List<Move> {
+                MoveDatabase.Get("Tackle"),MoveDatabase.Get("Body Slam"),MoveDatabase.Get("Roar"),MoveDatabase.Get("Fire Fang"),
+                MoveDatabase.Get("Sunny Day"),MoveDatabase.Get("Thunder Fang"),MoveDatabase.Get("Sandstorm"),MoveDatabase.Get("Stealth Rock"),
+                MoveDatabase.Get("Stone Edge"),MoveDatabase.Get("Earthquake"),MoveDatabase.Get("Bulldoze"),MoveDatabase.Get("Mud Shot"),
+                MoveDatabase.Get("Earth Power"),MoveDatabase.Get("High Horsepower"),MoveDatabase.Get("Rest"),MoveDatabase.Get("Ice Fang"),
+                MoveDatabase.Get("Bite"),MoveDatabase.Get("Crunch")
+            }
+        ));
+
+        Register(new PokemonSpecies(
+            "Grookey",
+            875,
+            PokemonType.Grass,
+            PokemonType.None,
+            50,
+            65,
+            50,
+            40,
+            40,
+            65,
+            new List<Ability> { AbilityDatabase.Get("Overgrow"), AbilityDatabase.Get("Grassy Surge") },
+            new List<Move>{
+                MoveDatabase.Get("Scratch"),MoveDatabase.Get("Growl"),MoveDatabase.Get("Swift"),MoveDatabase.Get("Body Slam"),
+                MoveDatabase.Get("Swords Dance"),MoveDatabase.Get("Razor Leaf"),MoveDatabase.Get("Branch Poke"),MoveDatabase.Get("Wood Hammer"),
+                MoveDatabase.Get("Giga Drain"),MoveDatabase.Get("Energy Ball"),MoveDatabase.Get("Seed Bomb"),MoveDatabase.Get("Magical Leaf"),
+                MoveDatabase.Get("Grassy Terrain"),MoveDatabase.Get("Leech Seed"),MoveDatabase.Get("Fake Out"),MoveDatabase.Get("Acrobatics"),
+                MoveDatabase.Get("U-Turn"),MoveDatabase.Get("Rest"),MoveDatabase.Get("Sunny Day"),MoveDatabase.Get("Thief"),MoveDatabase.Get("Knock Off")
+
+            }
+        ));
     }
 
     private static void Register(PokemonSpecies species) => _species[species.Name] = species;

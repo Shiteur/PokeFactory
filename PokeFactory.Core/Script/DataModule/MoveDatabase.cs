@@ -4,6 +4,7 @@ using PokemonGame.FightModule;
 using PokemonGame.StatusModule;
 using PokemonGame.StatsModule;
 using PokemonGame.TerrainModule;
+using PokemonGame.WeatherModule;
 
 namespace PokemonGame.DataModule;
 
@@ -74,6 +75,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Protect",type: new []{PokemonType.Normal},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 10, target: MoveTarget.user, effects: new IMoveEffect[]{new VolatileStatusEffect(() => new Protected())},priority:4,neverMiss:true)
         );
+        Register(
+            new Move(name: "Roar", type: new[] { PokemonType.Normal }, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[] {new ForceSwitchEffect() }, priority: -6, neverMiss: true)
+        );
         //Grass Moves
         Register(
             new Move(name:"Vine Whip",type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power: 45,accuracy: 100,maxPP: 25, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),},makesContact:true)
@@ -94,7 +98,7 @@ static class MoveDatabase
             new Move(name:"Energy Ball", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:90,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new ChanceEffect(10,new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser: false))})
         );
         Register(
-            new Move(name:"Seed Bomb", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:80,accuracy:100,maxPP:15,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect()})
+            new Move(name:"Seed Bomb", type: new[]{PokemonType.Grass},category: MoveCategory.Physical,power:80,accuracy:100,maxPP:15,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect()})
         );
         Register(
             new Move(name:"Solar Beam", type: new[]{PokemonType.Grass},category: MoveCategory.Special,power:120,accuracy:100,maxPP:10,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new VolatileStatusEffect(()=> new Charging()),new DamageEffect()})
@@ -104,6 +108,12 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Grassy Terrain",type: new []{PokemonType.Grass},category: MoveCategory.Status,power: 0,accuracy: 100,maxPP: 10, target: MoveTarget.all_pokemon, effects: new IMoveEffect[]{new TerrainEffect(new GrassyTerrain())},neverMiss:true)
+        );
+        Register(
+            new Move(name: "Branch Poke", type: new[] { PokemonType.Grass }, category: MoveCategory.Physical, power: 40, accuracy: 100, maxPP: 40, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[] { new DamageEffect(), }, makesContact: true)
+        );
+        Register(
+            new Move(name: "Wood Hammer", type: new[] { PokemonType.Grass }, category: MoveCategory.Physical, power: 120, accuracy: 100, maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[] { new RecoilDamageEffect(1 / 3) }, makesContact: true)
         );
         //Fire Moves
         Register(
@@ -120,6 +130,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Fire Punch",type: new[]{PokemonType.Fire},category: MoveCategory.Physical,power: 75,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Burn(), luck: 10)},makesContact:true)
+        );
+        Register(
+            new Move(name: "Sunny Day", type: new[] { PokemonType.Fire }, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 5, target: MoveTarget.all_pokemon, effects: new IMoveEffect[] { new WeatherEffect(new SunWeather()) }, neverMiss: true)
         );
         //Water Moves
         Register(
@@ -151,6 +164,9 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Waterfall",type: new[]{PokemonType.Water},category: MoveCategory.Physical,power: 80,accuracy: 100,maxPP: 15, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(),new ChanceEffect(20,new VolatileStatusEffect(() => new Flinch()))},makesContact:true)
+        );
+        Register(
+            new Move(name: "Rain Dance", type: new[] { PokemonType.Water }, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 5, target: MoveTarget.all_pokemon, effects: new IMoveEffect[] { new WeatherEffect(new RainWeather()) }, neverMiss: true)
         );
         //Electric Moves
         Register(
@@ -240,6 +256,9 @@ static class MoveDatabase
         Register(
             new Move(name:"Stealth Rock",type: new[]{PokemonType.Rock}, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 20, target: MoveTarget.all_foe, effects: new IMoveEffect[]{new StealthRockEffect()},neverMiss: true)
         );
+        Register(
+            new Move(name: "Sandstorm", type: new[] { PokemonType.Rock }, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 10, target: MoveTarget.all_pokemon, effects: new IMoveEffect[] { new WeatherEffect(new SandstormWeather()) }, neverMiss: true)
+        );
         //Ground Moves
         Register(
             new Move(name:"Mud Shot", type: new[]{PokemonType.Ground},category: MoveCategory.Special,power:55,accuracy:95,maxPP:15,target:MoveTarget.adjacent_pokemon,effects:new IMoveEffect[]{new DamageEffect(),new StatChangeEffect(new List<StatStageChange>{new StatStageChange(BattleStatsType.SpeDefense, -1)},affectUser: false)})
@@ -317,6 +336,12 @@ static class MoveDatabase
         );
         Register(
             new Move(name:"Blizzard",type: new[]{PokemonType.Ice},category: MoveCategory.Special,power: 110,accuracy: 70,maxPP: 5, target: MoveTarget.adjacent_pokemon, effects: new IMoveEffect[]{ new DamageEffect(), new StatusEffect(() => new Freeze(), luck: 10)})
+        );
+        Register(
+            new Move(name: "Hail", type: new[] { PokemonType.Ice }, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 10, target: MoveTarget.all_pokemon, effects: new IMoveEffect[] { new WeatherEffect(new HailWeather()) }, neverMiss: true)
+        );
+        Register(
+            new Move(name: "Snowstorm", type: new[] { PokemonType.Ice }, category: MoveCategory.Status, power: 0, accuracy: 100, maxPP: 10, target: MoveTarget.all_pokemon, effects: new IMoveEffect[] { new WeatherEffect(new SnowWeather()) }, neverMiss: true)
         );
         //Dragon Moves
         Register(

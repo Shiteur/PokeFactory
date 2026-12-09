@@ -79,6 +79,30 @@ static class PokemonSetDatabase
         true,
         "Focus Sash",
         "Sonic the Bug"));
+
+        Register(new PokemonSet("Hippopotas Set Training",
+        PokemonSpeciesDatabase.Get("Hippopotas"),
+        25,
+        "Careful",
+        StatGenerator.PerfectIVs(),
+        StatGenerator.CustomBlockEVs(252, 0, 104, 152, 0, 0),
+        "Sand Stream",
+        new[] { "Earthquake", "Roar", "Stealth Rock", "Thunder Fang" },
+        true,
+        "Smooth Rock",
+        "Toxic Hazards"));
+
+        Register(new PokemonSet("Grookey Set Training",
+        PokemonSpeciesDatabase.Get("Grookey"),
+        25,
+        "Adamant",
+        StatGenerator.PerfectIVs(),
+        StatGenerator.CustomBlockEVs(252, 252, 0, 0, 0, 4),
+        "Grassy Surge",
+        new[] { "Fake Out", "U-Turn", "Wood Hammer", "Leech Seed" },
+        true,
+        "Terrain Extender",
+        "Weedtempo"));
     }
 
     private static void Register(PokemonSet pokemonSet)
