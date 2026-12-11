@@ -1,40 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PokeFactory.UI.MainWindow"
-        Title="PokeFactory" Width="700" Height="600">
-	<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" Margin="16">
-
-		<WrapPanel Grid.Row="0" x:Name="FieldPanel" Margin="0,0,0,12" MinHeight="26"/>
-		
-		<Grid Grid.Row="1" ColumnDefinitions="Auto,*">
-			<Image x:Name="EnemySprite" Width="96" Height="96" Margin="0,0,12,0"/>
-			<StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-				<StackPanel Orientation="Horizontal" Spacing="8">
-					<TextBlock x:Name="EnemyName" FontSize="18"/>
-					<Border x:Name="EnemyStatus" CornerRadius="4" Padding="6,1" IsVisible="False" VerticalAlignment="Center"/>
-				</StackPanel>
-				<ProgressBar x:Name="EnemyHp" Height="16"/>
-				<StackPanel x:Name="EnemyTeamPanel" Orientation="Horizontal"/>
-				<WrapPanel x:Name="EnemyStats"/>
-			</StackPanel>
-		</Grid>
-
-		<Grid Grid.Row="2" ColumnDefinitions="Auto,*" Margin="0,24,0,0">
-			<Image x:Name="MySprite" Width="96" Height="96" Margin="0,0,12,0"/>
-			<StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-				<StackPanel Orientation="Horizontal" Spacing="8">
-					<TextBlock x:Name="MyName" FontSize="18"/>
-					<Border x:Name="MyStatus" CornerRadius="4" Padding="6,1" IsVisible="False" VerticalAlignment="Center"/>
-				</StackPanel>
-				<ProgressBar x:Name="MyHp" Height="16"/>
-				<StackPanel x:Name="MyTeamPanel" Orientation="Horizontal"/>
-				<WrapPanel x:Name="MyStats"/>
-			</StackPanel>
-		</Grid>
-
-		<TextBlock Grid.Row="3" x:Name="PromptText" Margin="0,24,0,4" FontWeight="Bold"/>
-		<WrapPanel Grid.Row="4" x:Name="ChoicePanel"/>
-
-		<ListBox Grid.Row="5" x:Name="LogList" Margin="0,16,0,0"/>
-	</Grid>
+        Title="PokeFactory" Width="700" Height="680">
+  <ContentControl x:Name="Host"/>
 </Window>

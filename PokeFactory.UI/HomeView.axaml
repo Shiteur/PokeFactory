@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PokeFactory.UI.HomeView">
+  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
+    <TextBlock Text="PokeFactory" FontSize="48" FontWeight="Bold" HorizontalAlignment="Center"/>
+    <Button x:Name="DemoButton" Content="Combat de démo" Width="260"
+            HorizontalContentAlignment="Center" Click="OnDemoClick"/>
+    <Button x:Name="QuitButton" Content="Quitter" Width="260"
+            HorizontalContentAlignment="Center" Click="OnQuitClick"/>
+  </StackPanel>
+</UserControl>

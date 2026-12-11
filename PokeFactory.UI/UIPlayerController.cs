@@ -9,12 +9,12 @@ namespace PokeFactory.UI;
 
 class UIPlayerController : IBattleController
 {
-    private readonly MainWindow _window;
+    private readonly BattleView _window;
 
     public string Name { get; }
     public Team Team { get; }
 
-    public UIPlayerController(string name, Team team, MainWindow window)
+    public UIPlayerController(string name, Team team, BattleView window)
     {
         Name = name;
         Team = team;

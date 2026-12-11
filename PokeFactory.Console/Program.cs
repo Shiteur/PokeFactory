@@ -17,9 +17,12 @@ class Game
         PokemonSet poke5 = PokemonSetDatabase.Get("Geodude Set Training");
         PokemonSet poke6 = PokemonSetDatabase.Get("Yanma Set Training");
 
+        PokemonSet poke7 = PokemonSetDatabase.Get("Hippopotas Set Training");
+        PokemonSet poke8 = PokemonSetDatabase.Get("Grookey Set Training");
+
         //Create two team of two pokemon:
-        Team player = new Team(new[]{PokemonFactory.CreateFromSet(poke1),PokemonFactory.CreateFromSet(poke3),PokemonFactory.CreateFromSet(poke5)},true);
-        Team IA = new Team(new[]{PokemonFactory.CreateFromSet(poke2),PokemonFactory.CreateFromSet(poke4),PokemonFactory.CreateFromSet(poke6)},true);
+        Team player = new Team(new[] { PokemonFactory.CreateFromSet(poke8), PokemonFactory.CreateFromSet(poke3), PokemonFactory.CreateFromSet(poke5), PokemonFactory.CreateFromSet(poke7) }, true);
+        Team IA = new Team(new[] { PokemonFactory.CreateFromSet(poke1), PokemonFactory.CreateFromSet(poke2), PokemonFactory.CreateFromSet(poke4), PokemonFactory.CreateFromSet(poke6) }, true);
 
         //Controller
         PlayerController cPlayer = new PlayerController("PlayerTest1",player);

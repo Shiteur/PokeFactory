@@ -75,6 +75,7 @@ class Battle
             if (pokemon.Pv > 0)  //Security
             {     
                 pokemon.OnTurnEnd(field);
+                if (pokemon.Pv <= 0) continue; //Security
                 if (field.CurrentTerrain is GrassyTerrain && !pokemon.IsFlying())
                 {
                     pokemon.Heal(pokemon.MaxPv / 16);
